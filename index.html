@@ -1,0 +1,5159 @@
+<!doctype html>
+<html lang="uz">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#11110f" />
+    <meta
+      name="description"
+      content="571 Burger — menyu, taomlar va buyurtma."
+    />
+    <title>571 Burger | Ta'mni his qil</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Oswald:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #121817;
+        --panel: #1b2421;
+        --panel2: #25302b;
+        --white: #f7f1e6;
+        --muted: #b8b9ad;
+        --orange: #f06b3f;
+        --gold: #e9bd72;
+        --line: #f7f1e61c;
+        --green: #9bc6a1;
+        --shadow: 0 24px 80px #0009;
+        --cream: #eee2cc;
+        --deep: #0b1110;
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        background: var(--bg);
+        color: var(--white);
+        font-family: Manrope, Arial, sans-serif;
+        overflow-x: hidden;
+      }
+      body.lock {
+        overflow: hidden;
+      }
+      button,
+      input,
+      textarea,
+      select {
+        font: inherit;
+      }
+      button {
+        cursor: pointer;
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+      img,
+      video {
+        max-width: 100%;
+        display: block;
+      }
+      ::selection {
+        background: var(--orange);
+        color: #fff;
+      }
+      .loader {
+        position: fixed;
+        z-index: 9999;
+        inset: 0;
+        background: #0b0b09;
+        display: grid;
+        place-items: center;
+        transition: 0.65s;
+      }
+      .loader.hide {
+        opacity: 0;
+        visibility: hidden;
+      }
+      .loader-inner {
+        text-align: center;
+      }
+      .loader-mark {
+        width: 92px;
+        height: 92px;
+        animation: beat 0.8s ease-in-out infinite alternate;
+      }
+      .loader-name {
+        font: 600 18px Oswald;
+        letter-spacing: 5px;
+        margin-top: 15px;
+      }
+      .loadbar {
+        width: 160px;
+        height: 2px;
+        background: #34342e;
+        margin: 19px auto;
+        overflow: hidden;
+      }
+      .loadbar:after {
+        content: "";
+        display: block;
+        width: 40%;
+        height: 100%;
+        background: var(--orange);
+        animation: loading 1s infinite;
+      }
+      @keyframes beat {
+        to {
+          transform: scale(1.07) rotate(5deg);
+        }
+      }
+      @keyframes loading {
+        from {
+          transform: translateX(-120%);
+        }
+        to {
+          transform: translateX(400%);
+        }
+      }
+      .noise {
+        position: fixed;
+        inset: 0;
+        z-index: 80;
+        pointer-events: none;
+        opacity: 0.025;
+        background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      }
+      .header {
+        height: 78px;
+        position: fixed;
+        z-index: 100;
+        top: 0;
+        left: 0;
+        right: 0;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 5vw;
+        background: #11110fe8;
+        border-bottom: 1px solid var(--line);
+        backdrop-filter: blur(18px);
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        min-width: 170px;
+      }
+      .brand svg {
+        width: 47px;
+        height: 47px;
+        filter: drop-shadow(0 5px 16px #ff572244);
+      }
+      .brand strong {
+        font: 600 26px Oswald;
+        letter-spacing: 1px;
+      }
+      .brand strong span {
+        color: var(--orange);
+      }
+      .nav {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+      }
+      .nav button {
+        border: 0;
+        background: none;
+        color: #d0ccc1;
+        font-size: 10px;
+        font-weight: 800;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        padding: 12px 0;
+        position: relative;
+      }
+      .nav button:after {
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: 3px;
+        width: 0;
+        height: 2px;
+        background: var(--orange);
+        transition: 0.25s;
+      }
+      .nav button:hover,
+      .nav button.active {
+        color: #fff;
+      }
+      .nav button.active:after,
+      .nav button:hover:after {
+        width: 100%;
+      }
+      .header-right {
+        display: flex;
+        gap: 9px;
+        align-items: center;
+      }
+      .cart-trigger,
+      .mobile-trigger {
+        border: 1px solid var(--line);
+        background: #ffffff09;
+        color: #fff;
+        padding: 11px 14px;
+        border-radius: 30px;
+        font-size: 11px;
+        font-weight: 800;
+      }
+      .count {
+        background: var(--orange);
+        border-radius: 20px;
+        padding: 3px 7px;
+        margin-left: 4px;
+      }
+      .mobile-trigger {
+        display: none;
+        font-size: 17px;
+      }
+      main {
+        padding-top: 78px;
+      }
+      .page {
+        display: none;
+        min-height: 80vh;
+        animation: pageShow 0.45s ease;
+      }
+      .page.active {
+        display: block;
+      }
+      @keyframes pageShow {
+        from {
+          opacity: 0;
+          transform: translateY(10px);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+      .hero {
+        min-height: calc(100svh - 78px);
+        position: relative;
+        display: flex;
+        align-items: center;
+        overflow: hidden;
+        background: #17130f;
+      }
+      .hero-video {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        opacity: 0.48;
+        filter: brightness(0.72) saturate(0.82);
+        transform: scale(1.05);
+        animation: cinema 22s ease-in-out infinite alternate;
+      }
+      @keyframes cinema {
+        to {
+          transform: scale(1.14) translateX(-1%);
+        }
+      }
+      .hero-shade {
+        position: absolute;
+        inset: 0;
+        background:
+          linear-gradient(90deg, #11110f 0%, #11110fe8 32%, #11110f35 80%),
+          linear-gradient(0deg, #11110f, transparent 27%, #0003);
+      }
+      .hero-copy {
+        position: relative;
+        z-index: 2;
+        margin-left: 9vw;
+        max-width: 690px;
+        padding: 75px 0;
+      }
+      .eyebrow {
+        color: var(--gold);
+        font-size: 10px;
+        font-weight: 800;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 23px;
+      }
+      .eyebrow:before {
+        content: "";
+        width: 35px;
+        height: 1px;
+        background: var(--orange);
+      }
+      .hero h1 {
+        font: 700 clamp(68px, 10.5vw, 142px)/0.83 Oswald;
+        text-transform: uppercase;
+        letter-spacing: -2px;
+      }
+      .hero h1 span {
+        color: var(--orange);
+        display: block;
+        text-shadow: 0 12px 55px #ff572233;
+      }
+      .hero-copy p {
+        color: #d0cabe;
+        font-size: 14px;
+        line-height: 1.9;
+        max-width: 440px;
+        margin: 27px 0;
+      }
+      .actions {
+        display: flex;
+        gap: 11px;
+        flex-wrap: wrap;
+      }
+      .btn {
+        border: 0;
+        border-radius: 40px;
+        padding: 14px 22px;
+        background: var(--orange);
+        color: white;
+        font-size: 11px;
+        font-weight: 800;
+        box-shadow: 0 10px 30px #ff57222b;
+        transition: 0.25s;
+      }
+      .btn:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 15px 35px #ff572255;
+      }
+      .btn.outline {
+        background: #ffffff10;
+        border: 1px solid #ffffff50;
+        box-shadow: none;
+        backdrop-filter: blur(12px);
+      }
+      .hero-seal {
+        position: absolute;
+        right: 9%;
+        bottom: 16%;
+        z-index: 2;
+        width: 135px;
+        height: 135px;
+        border: 1px solid #ffffff66;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        text-align: center;
+        backdrop-filter: blur(9px);
+        animation: sealSpin 30s linear infinite;
+        font: 500 13px/1.3 Oswald;
+        letter-spacing: 2px;
+      }
+      .hero-seal b {
+        display: block;
+        color: var(--gold);
+        font-size: 31px;
+      }
+      @keyframes sealSpin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+      .hero-meta {
+        position: absolute;
+        bottom: 28px;
+        left: 9vw;
+        right: 9vw;
+        z-index: 2;
+        display: flex;
+        justify-content: space-between;
+        color: #c8c1b5;
+        font-size: 9px;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+      }
+      .live:before {
+        content: "";
+        display: inline-block;
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: var(--green);
+        margin-right: 9px;
+        box-shadow: 0 0 0 5px #88d6a022;
+      }
+      .marquee {
+        background: var(--orange);
+        color: #1c130e;
+        overflow: hidden;
+        padding: 14px 0;
+        transform: rotate(-1deg) scale(1.02);
+        margin: 0 0 35px;
+      }
+      .marquee-track {
+        display: flex;
+        width: max-content;
+        gap: 35px;
+        white-space: nowrap;
+        animation: marq 28s linear infinite;
+        font: 600 18px Oswald;
+        letter-spacing: 2px;
+      }
+      .marquee-track span {
+        display: flex;
+        gap: 35px;
+        align-items: center;
+      }
+      .marquee i {
+        font-style: normal;
+        color: white;
+      }
+      @keyframes marq {
+        to {
+          transform: translateX(-50%);
+        }
+      }
+      .container {
+        width: min(1180px, 88%);
+        margin: auto;
+        padding: 72px 0;
+      }
+      .section-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: end;
+        gap: 25px;
+        margin-bottom: 30px;
+      }
+      .kicker {
+        color: var(--orange);
+        font-size: 10px;
+        font-weight: 800;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        margin-bottom: 12px;
+      }
+      .heading {
+        font: 600 clamp(40px, 6vw, 70px)/0.94 Oswald;
+        text-transform: uppercase;
+      }
+      .heading em {
+        font-style: normal;
+        color: var(--orange);
+      }
+      .muted {
+        color: var(--muted);
+        font-size: 12px;
+        line-height: 1.9;
+        max-width: 410px;
+      }
+      .food-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 17px;
+      }
+      .food-card {
+        border: 1px solid #ffffff10;
+        border-radius: 19px;
+        overflow: hidden;
+        background: var(--panel);
+        transition: 0.32s;
+      }
+      .food-card:hover {
+        transform: translateY(-7px);
+        border-color: #ff572277;
+      }
+      .food-photo {
+        height: 225px;
+        position: relative;
+        overflow: hidden;
+        background: #29251f;
+      }
+      .food-photo img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: 0.65s;
+      }
+      .food-card:hover img {
+        transform: scale(1.08);
+      }
+      .tag {
+        position: absolute;
+        top: 13px;
+        left: 13px;
+        border-radius: 25px;
+        padding: 6px 10px;
+        background: var(--gold);
+        color: #20170d;
+        font-size: 9px;
+        font-weight: 900;
+        text-transform: uppercase;
+      }
+      .fav {
+        position: absolute;
+        right: 13px;
+        top: 13px;
+        border: 0;
+        border-radius: 50%;
+        width: 34px;
+        height: 34px;
+        background: #111c;
+        color: #fff;
+        font-size: 17px;
+      }
+      .fav.on {
+        color: #ff6262;
+      }
+      .food-info {
+        padding: 17px;
+      }
+      .food-title {
+        display: flex;
+        justify-content: space-between;
+        gap: 10px;
+        align-items: start;
+      }
+      .food-title h3 {
+        font: 600 23px Oswald;
+        text-transform: uppercase;
+      }
+      .price {
+        color: var(--gold);
+        font-size: 12px;
+        font-weight: 800;
+        white-space: nowrap;
+      }
+      .food-info p {
+        font-size: 11px;
+        line-height: 1.7;
+        color: var(--muted);
+        margin: 9px 0 14px;
+        min-height: 38px;
+      }
+      .food-actions {
+        display: flex;
+        gap: 8px;
+      }
+      .add {
+        flex: 1;
+        border: 1px solid #ffffff24;
+        background: #ffffff08;
+        color: #fff;
+        border-radius: 10px;
+        padding: 11px 8px;
+        font-size: 10px;
+        font-weight: 800;
+      }
+      .add:hover {
+        background: var(--orange);
+        border-color: var(--orange);
+      }
+      .details {
+        border: 1px solid var(--line);
+        background: transparent;
+        color: #ddd;
+        border-radius: 10px;
+        padding: 10px 12px;
+        font-size: 10px;
+        font-weight: 800;
+      }
+      .filters {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        margin: 20px 0 27px;
+      }
+      .filter {
+        border: 1px solid var(--line);
+        background: none;
+        color: #d4d0c5;
+        border-radius: 30px;
+        padding: 10px 15px;
+        font-size: 10px;
+        font-weight: 800;
+      }
+      .filter.active,
+      .filter:hover {
+        background: var(--orange);
+        border-color: var(--orange);
+        color: white;
+      }
+      .promo {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        background: #1b1a16;
+        min-height: 460px;
+        overflow: hidden;
+      }
+      .promo-media {
+        position: relative;
+        min-height: 350px;
+      }
+      .promo-media video {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        filter: brightness(0.72);
+      }
+      .promo-text {
+        align-self: center;
+        padding: 60px 7vw 60px 5vw;
+      }
+      .promo-text h2 {
+        font: 600 clamp(43px, 5.7vw, 68px)/0.95 Oswald;
+        text-transform: uppercase;
+      }
+      .promo-text h2 span {
+        color: var(--orange);
+      }
+      .promo-text p {
+        color: var(--muted);
+        font-size: 12px;
+        line-height: 1.9;
+        margin: 19px 0;
+      }
+      .stats {
+        display: flex;
+        gap: 27px;
+        margin: 22px 0;
+      }
+      .stats b {
+        display: block;
+        font: 600 29px Oswald;
+        color: var(--gold);
+      }
+      .stats small {
+        font-size: 9px;
+        color: var(--muted);
+        text-transform: uppercase;
+      }
+      .steps {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 14px;
+        margin-top: 28px;
+      }
+      .step {
+        border: 1px solid var(--line);
+        border-radius: 17px;
+        padding: 24px;
+        background: linear-gradient(140deg, #ffffff0a, transparent);
+      }
+      .step b {
+        font: 600 40px Oswald;
+        color: var(--orange);
+      }
+      .step h3 {
+        font: 600 21px Oswald;
+        text-transform: uppercase;
+        margin: 8px 0;
+      }
+      .step p {
+        color: var(--muted);
+        font-size: 11px;
+        line-height: 1.8;
+      }
+      .inner-hero {
+        padding: 85px 0 45px;
+        background:
+          radial-gradient(ellipse at 78% 20%, #ff57221b, transparent 42%),
+          #151512;
+      }
+      .inner-hero .container {
+        padding: 22px 0;
+      }
+      .inner-hero h1 {
+        font: 600 clamp(55px, 9vw, 100px)/0.9 Oswald;
+        text-transform: uppercase;
+      }
+      .inner-hero h1 span {
+        color: var(--orange);
+      }
+      .inner-hero p {
+        color: var(--muted);
+        font-size: 13px;
+        line-height: 1.8;
+        max-width: 560px;
+        margin-top: 20px;
+      }
+      .about-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 35px;
+        align-items: center;
+      }
+      .about-grid video {
+        width: 100%;
+        height: 420px;
+        object-fit: cover;
+        border-radius: 19px;
+      }
+      .about-grid p {
+        color: var(--muted);
+        font-size: 12px;
+        line-height: 1.9;
+        margin: 15px 0;
+      }
+      .branch-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 17px;
+      }
+      .branch {
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        overflow: hidden;
+      }
+      .branch img {
+        height: 215px;
+        width: 100%;
+        object-fit: cover;
+      }
+      .branch-body {
+        padding: 19px;
+      }
+      .branch-body h3 {
+        font: 600 23px Oswald;
+        text-transform: uppercase;
+      }
+      .branch-body p {
+        color: var(--muted);
+        font-size: 11px;
+        line-height: 1.8;
+        margin: 8px 0;
+      }
+      .branch-body a {
+        color: var(--gold);
+        font-size: 10px;
+        font-weight: 800;
+      }
+      .contact-grid {
+        display: grid;
+        grid-template-columns: 0.8fr 1.2fr;
+        gap: 25px;
+        align-items: center;
+      }
+      .contact-card {
+        border: 1px solid var(--line);
+        background: var(--panel);
+        border-radius: 18px;
+        padding: 25px;
+      }
+      .contact-row {
+        padding: 14px 0;
+        border-bottom: 1px solid var(--line);
+      }
+      .contact-row:last-child {
+        border: 0;
+      }
+      .contact-row small {
+        display: block;
+        color: var(--muted);
+        font-size: 9px;
+        margin-bottom: 5px;
+      }
+      .contact-row b {
+        font-size: 13px;
+      }
+      .map {
+        height: 380px;
+        border-radius: 18px;
+        overflow: hidden;
+        position: relative;
+        background: #263128;
+      }
+      .map iframe {
+        width: 100%;
+        height: 100%;
+        border: 0;
+        filter: grayscale(0.7) invert(0.85) contrast(0.85);
+      }
+      .map-label {
+        position: absolute;
+        bottom: 13px;
+        left: 13px;
+        background: #11110ee8;
+        padding: 12px 14px;
+        border-radius: 10px;
+        font-size: 10px;
+      }
+      .review-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 15px;
+      }
+      .review {
+        border: 1px solid var(--line);
+        background: var(--panel);
+        border-radius: 17px;
+        padding: 22px;
+      }
+      .stars {
+        color: var(--gold);
+        letter-spacing: 3px;
+      }
+      .review p {
+        font-size: 12px;
+        line-height: 1.8;
+        color: #d4d0c5;
+        margin: 12px 0;
+      }
+      .review small {
+        color: var(--muted);
+        font-size: 10px;
+      }
+      .gallery {
+        display: grid;
+        grid-template-columns: 1.2fr 0.8fr 0.8fr;
+        grid-template-rows: 190px 190px;
+        gap: 12px;
+      }
+      .gallery img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        border-radius: 14px;
+      }
+      .gallery img:first-child {
+        grid-row: span 2;
+      }
+      .faq {
+        max-width: 850px;
+      }
+      .faq details {
+        border-bottom: 1px solid var(--line);
+        padding: 17px 0;
+      }
+      .faq summary {
+        cursor: pointer;
+        font-size: 13px;
+        font-weight: 800;
+      }
+      .faq details p {
+        font-size: 11px;
+        line-height: 1.8;
+        color: var(--muted);
+        padding-top: 12px;
+      }
+      .footer {
+        background: #090908;
+        border-top: 1px solid var(--line);
+        padding: 50px 6vw 22px;
+      }
+      .footer-main {
+        display: flex;
+        justify-content: space-between;
+        gap: 30px;
+        flex-wrap: wrap;
+        padding-bottom: 32px;
+      }
+      .footer p {
+        color: var(--muted);
+        font-size: 10px;
+        line-height: 1.8;
+        max-width: 270px;
+        margin-top: 10px;
+      }
+      .footer-links {
+        display: flex;
+        gap: 50px;
+      }
+      .footer-links div {
+        display: grid;
+        gap: 10px;
+      }
+      .footer-links b {
+        font: 600 16px Oswald;
+        text-transform: uppercase;
+      }
+      .footer-links a {
+        font-size: 10px;
+        color: var(--muted);
+      }
+      .copyright {
+        border-top: 1px solid var(--line);
+        padding-top: 17px;
+        color: #777268;
+        font-size: 9px;
+        display: flex;
+        justify-content: space-between;
+        gap: 15px;
+      }
+      .reveal {
+        opacity: 0;
+        transform: translateY(25px);
+        transition: 0.7s;
+      }
+      .reveal.visible {
+        opacity: 1;
+        transform: none;
+      }
+      .cart-dim,
+      .modal-dim {
+        position: fixed;
+        z-index: 180;
+        inset: 0;
+        background: #000b;
+        opacity: 0;
+        visibility: hidden;
+        transition: 0.25s;
+      }
+      .cart-dim.show,
+      .modal-dim.show {
+        opacity: 1;
+        visibility: visible;
+      }
+      .cart {
+        position: fixed;
+        z-index: 190;
+        right: -440px;
+        top: 0;
+        height: 100vh;
+        width: min(420px, 100%);
+        background: #1a1a17;
+        border-left: 1px solid var(--line);
+        padding: 23px;
+        display: flex;
+        flex-direction: column;
+        transition: 0.35s;
+      }
+      .cart.show {
+        right: 0;
+      }
+      .cart-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-bottom: 1px solid var(--line);
+        padding-bottom: 15px;
+      }
+      .cart-head h2 {
+        font: 600 27px Oswald;
+      }
+      .close {
+        width: 34px;
+        height: 34px;
+        border: 1px solid var(--line);
+        background: none;
+        color: white;
+        border-radius: 50%;
+      }
+      .cart-list {
+        flex: 1;
+        overflow: auto;
+        padding: 12px 0;
+      }
+      .cart-line {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 13px 0;
+        border-bottom: 1px solid var(--line);
+        font-size: 11px;
+      }
+      .cart-line small {
+        display: block;
+        color: var(--muted);
+        margin-top: 5px;
+      }
+      .qty {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-top: 8px;
+      }
+      .qty button {
+        width: 23px;
+        height: 23px;
+        border: 1px solid var(--line);
+        border-radius: 50%;
+        background: #ffffff0b;
+        color: white;
+      }
+      .remove {
+        border: 0;
+        background: none;
+        color: #ff7b58;
+        font-size: 10px;
+        margin-top: 6px;
+      }
+      .cart-bottom {
+        border-top: 1px solid var(--line);
+        padding-top: 15px;
+      }
+      .total {
+        display: flex;
+        justify-content: space-between;
+        font-weight: 800;
+        margin-bottom: 14px;
+      }
+      .modal {
+        position: fixed;
+        z-index: 210;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -45%) scale(0.96);
+        opacity: 0;
+        visibility: hidden;
+        transition: 0.25s;
+        width: min(520px, 92vw);
+        max-height: 88vh;
+        overflow: auto;
+        background: #1a1a17;
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        padding: 24px;
+        box-shadow: var(--shadow);
+      }
+      .modal.show {
+        opacity: 1;
+        visibility: visible;
+        transform: translate(-50%, -50%) scale(1);
+      }
+      .modal-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 18px;
+      }
+      .modal h2 {
+        font: 600 27px Oswald;
+        text-transform: uppercase;
+      }
+      .field {
+        display: grid;
+        gap: 6px;
+        margin: 12px 0;
+      }
+      .field label {
+        font-size: 10px;
+        color: #d2cdbf;
+        font-weight: 800;
+      }
+      .field input,
+      .field textarea,
+      .field select {
+        width: 100%;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        background: #11110f;
+        color: #fff;
+        padding: 12px;
+        outline: none;
+        font-size: 12px;
+      }
+      .field input:focus,
+      .field textarea:focus {
+        border-color: var(--orange);
+      }
+      .field textarea {
+        min-height: 70px;
+        resize: vertical;
+      }
+      .modal-note {
+        font-size: 10px;
+        line-height: 1.7;
+        color: var(--muted);
+        margin: 10px 0;
+      }
+      .product-modal {
+        width: min(650px, 94vw);
+      }
+      .product-modal img {
+        width: 100%;
+        height: 230px;
+        object-fit: cover;
+        border-radius: 13px;
+        margin-bottom: 15px;
+      }
+      .product-modal p {
+        color: var(--muted);
+        font-size: 12px;
+        line-height: 1.8;
+        margin: 10px 0 16px;
+      }
+      .toast {
+        position: fixed;
+        z-index: 400;
+        bottom: 22px;
+        left: 50%;
+        transform: translate(-50%, 20px);
+        opacity: 0;
+        pointer-events: none;
+        background: #f6f0e6;
+        color: #17130e;
+        padding: 12px 18px;
+        border-radius: 30px;
+        font-size: 10px;
+        font-weight: 800;
+        transition: 0.25s;
+      }
+      .toast.show {
+        opacity: 1;
+        transform: translate(-50%, 0);
+      }
+      @media (max-width: 980px) {
+        .nav {
+          display: none;
+          position: absolute;
+          top: 77px;
+          left: 0;
+          right: 0;
+          background: #11110f;
+          padding: 18px 6vw;
+          align-items: stretch;
+          flex-direction: column;
+          gap: 4px;
+        }
+        .nav.open {
+          display: flex;
+        }
+        .nav button {
+          text-align: left;
+        }
+        .mobile-trigger {
+          display: block;
+        }
+        .hero-copy {
+          margin-left: 7vw;
+        }
+        .food-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .promo {
+          grid-template-columns: 1fr;
+        }
+        .promo-media {
+          min-height: 310px;
+        }
+        .promo-text {
+          padding: 42px 7vw 55px;
+        }
+        .contact-grid {
+          grid-template-columns: 1fr;
+        }
+        .about-grid {
+          grid-template-columns: 1fr;
+        }
+        .about-grid video {
+          height: 330px;
+        }
+      }
+      @media (max-width: 600px) {
+        .header {
+          height: 70px;
+          padding: 0 4vw;
+        }
+        .brand svg {
+          width: 40px;
+          height: 40px;
+        }
+        .brand strong {
+          font-size: 23px;
+        }
+        .cart-trigger {
+          padding: 10px 11px;
+        }
+        main {
+          padding-top: 70px;
+        }
+        .hero {
+          min-height: 760px;
+        }
+        .hero-copy {
+          margin: 0 6vw;
+          padding-bottom: 100px;
+        }
+        .hero h1 {
+          font-size: clamp(65px, 17vw, 96px);
+        }
+        .hero-copy p {
+          font-size: 12px;
+        }
+        .hero-seal {
+          display: none;
+        }
+        .hero-meta {
+          left: 6vw;
+          right: 6vw;
+          font-size: 8px;
+        }
+        .container {
+          width: 88%;
+          padding: 55px 0;
+        }
+        .section-head {
+          display: block;
+        }
+        .section-head .muted {
+          margin-top: 13px;
+        }
+        .food-grid {
+          grid-template-columns: 1fr;
+        }
+        .food-photo {
+          height: 245px;
+        }
+        .steps {
+          grid-template-columns: 1fr;
+        }
+        .branch-grid {
+          grid-template-columns: 1fr;
+        }
+        .gallery {
+          grid-template-columns: 1fr 1fr;
+          grid-template-rows: 160px 160px;
+        }
+        .gallery img:first-child {
+          grid-row: auto;
+          grid-column: span 2;
+        }
+        .footer-links {
+          gap: 25px;
+        }
+        .copyright {
+          display: block;
+          line-height: 2;
+        }
+        .map {
+          height: 290px;
+        }
+        .stats {
+          gap: 17px;
+        }
+        .stats b {
+          font-size: 24px;
+        }
+        .inner-hero {
+          padding: 55px 0 25px;
+        }
+        .modal {
+          padding: 19px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *:before,
+        *:after {
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+          scroll-behavior: auto !important;
+          transition-duration: 0.01ms !important;
+        }
+      }
+
+      /* 571 ROHAT — extended premium visual system */
+      body {
+        background:
+          radial-gradient(ellipse at 80% 0%, #27352d 0%, transparent 34%),
+          var(--bg);
+      }
+      .header {
+        background: #101816ed;
+        border-bottom-color: #e9bd7226;
+        box-shadow: 0 8px 35px #0002;
+      }
+      .brand strong {
+        letter-spacing: 1.5px;
+      }
+      .brand strong span {
+        color: var(--gold);
+      }
+      .nav button:after {
+        background: var(--gold);
+      }
+      .btn {
+        background: linear-gradient(135deg, #f0784a, #d94d2d);
+        box-shadow: 0 12px 30px #e45c3530;
+      }
+      .btn:hover {
+        box-shadow: 0 17px 38px #e45c3550;
+      }
+      .btn.outline {
+        border-color: #e9bd7266;
+        color: var(--cream);
+      }
+      .hero {
+        background: #111a17;
+      }
+      .hero-video {
+        opacity: 0.42;
+        filter: brightness(0.68) saturate(0.72);
+      }
+      .hero-shade {
+        background:
+          linear-gradient(90deg, #101816 0%, #101816ed 32%, #10181636 82%),
+          linear-gradient(0deg, #121817, transparent 28%, #0004);
+      }
+      .hero h1 span,
+      .heading em,
+      .inner-hero h1 span {
+        color: var(--gold);
+        text-shadow: 0 10px 45px #e9bd7220;
+      }
+      .eyebrow,
+      .kicker {
+        color: var(--gold);
+      }
+      .eyebrow:before {
+        background: var(--orange);
+      }
+      .marquee {
+        background: var(--gold);
+        color: #17201c;
+      }
+      .marquee i {
+        color: #fff;
+      }
+      .food-card {
+        background: linear-gradient(150deg, #202c27, #17211e);
+        border-color: #e9bd7220;
+        box-shadow: 0 12px 40px #0002;
+      }
+      .food-card:hover {
+        border-color: #e9bd7280;
+        box-shadow: 0 20px 48px #0004;
+      }
+      .tag {
+        background: var(--gold);
+        color: #18211d;
+      }
+      .price,
+      .stats b {
+        color: var(--gold);
+      }
+      .add:hover,
+      .filter.active,
+      .filter:hover {
+        background: var(--orange);
+        border-color: var(--orange);
+      }
+      .promo {
+        background: linear-gradient(120deg, #202b26, #121a17);
+        border-block: 1px solid #e9bd7222;
+      }
+      .step,
+      .contact-card,
+      .branch,
+      .review {
+        background: linear-gradient(145deg, #202b26, #17211e);
+        border-color: #e9bd7222;
+      }
+      .inner-hero {
+        background:
+          radial-gradient(ellipse at 80% 20%, #e9bd7218, transparent 42%),
+          #151f1b;
+      }
+      .footer {
+        background: #0b1210;
+        border-top: 1px solid #e9bd7228;
+      }
+      .footer .brand strong span {
+        color: var(--gold);
+      }
+      .branch {
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        overflow: hidden;
+        transition: 0.3s;
+      }
+      .branch:hover {
+        transform: translateY(-5px);
+        border-color: #e9bd7277;
+      }
+      .branch-body a {
+        color: var(--gold);
+      }
+      .review-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
+      }
+      .review {
+        border: 1px solid var(--line);
+        padding: 26px;
+        border-radius: 18px;
+      }
+      .review .stars {
+        color: var(--gold);
+        letter-spacing: 3px;
+      }
+      .review p {
+        font-size: 13px;
+        line-height: 1.8;
+        margin: 13px 0;
+        color: var(--cream);
+      }
+      .review small {
+        font-size: 10px;
+        color: var(--muted);
+      }
+      .experience {
+        display: grid;
+        grid-template-columns: 1.05fr 0.95fr;
+        gap: 18px;
+        align-items: stretch;
+        margin-top: 20px;
+      }
+      .experience-card {
+        position: relative;
+        min-height: 350px;
+        border-radius: 22px;
+        overflow: hidden;
+        background: #1b2822;
+        border: 1px solid var(--line);
+      }
+      .experience-card img {
+        width: 100%;
+        height: 100%;
+        position: absolute;
+        inset: 0;
+        object-fit: cover;
+        opacity: 0.55;
+        transition: 0.7s;
+      }
+      .experience-card:hover img {
+        transform: scale(1.06);
+      }
+      .experience-card:after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(0deg, #101816ed, transparent 80%);
+      }
+      .experience-copy {
+        position: absolute;
+        z-index: 1;
+        left: 28px;
+        right: 28px;
+        bottom: 27px;
+      }
+      .experience-copy h3 {
+        font: 600 36px/0.98 Oswald;
+        text-transform: uppercase;
+      }
+      .experience-copy p {
+        font-size: 11px;
+        color: #d1d1c6;
+        line-height: 1.8;
+        margin-top: 10px;
+        max-width: 380px;
+      }
+      .feature-stack {
+        display: grid;
+        gap: 14px;
+      }
+      .feature {
+        padding: 23px;
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        background: linear-gradient(140deg, #202b26, #17211e);
+      }
+      .feature b {
+        display: block;
+        color: var(--gold);
+        font: 600 27px Oswald;
+        margin-bottom: 7px;
+      }
+      .feature h3 {
+        font: 600 20px Oswald;
+        text-transform: uppercase;
+      }
+      .feature p {
+        font-size: 11px;
+        color: var(--muted);
+        line-height: 1.8;
+        margin-top: 7px;
+      }
+      .branch-badge {
+        display: inline-block;
+        background: var(--gold);
+        color: #17201c;
+        border-radius: 30px;
+        padding: 6px 10px;
+        font-size: 9px;
+        font-weight: 900;
+        letter-spacing: 1px;
+        margin-bottom: 10px;
+      }
+      @media (max-width: 700px) {
+        .review-grid,
+        .experience {
+          grid-template-columns: 1fr;
+        }
+        .experience-card {
+          min-height: 300px;
+        }
+        .review {
+          padding: 20px;
+        }
+      }
+
+      /* 571 ROHAT / cinematic edition */
+      :root {
+        --bg: #101713;
+        --panel: #1b2821;
+        --panel2: #25372c;
+        --white: #fff6e9;
+        --muted: #b9c2b5;
+        --orange: #f07843;
+        --gold: #efc47d;
+        --line: #f7f1e629;
+        --green: #9bc6a1;
+        --shadow: 0 28px 90px #000b;
+        --cream: #f5e7d0;
+        --deep: #0a100d;
+      }
+      body {
+        background:
+          radial-gradient(ellipse at 80% 5%, #344d3a55, transparent 35%),
+          var(--bg);
+        transition:
+          background 0.35s,
+          color 0.35s;
+      }
+      .header {
+        padding-inline: 4vw;
+        background: rgba(10, 17, 13, 0.82);
+        backdrop-filter: blur(24px) saturate(150%);
+        border-bottom: 1px solid #efc47d30;
+      }
+      .brand {
+        gap: 12px;
+      }
+      .brand svg {
+        width: 52px;
+        height: 52px;
+        filter: drop-shadow(0 7px 20px #f0784350);
+      }
+      .brand strong {
+        font-size: 28px;
+        letter-spacing: 2px;
+      }
+      .brand strong span {
+        color: var(--gold);
+      }
+      .utility-btn {
+        width: 38px;
+        height: 38px;
+        border: 1px solid #efc47d55;
+        border-radius: 50%;
+        background: #ffffff0b;
+        color: var(--cream);
+        font-size: 11px;
+        font-weight: 900;
+        transition: 0.25s;
+      }
+      .utility-btn:hover {
+        background: var(--gold);
+        color: #152019;
+        transform: translateY(-2px);
+      }
+      .theme-btn {
+        font-size: 19px;
+      }
+      .scroll-progress {
+        height: 3px;
+        position: fixed;
+        z-index: 300;
+        top: 0;
+        left: 0;
+        width: 0;
+        background: linear-gradient(90deg, #e94f2e, #efc47d);
+        box-shadow: 0 0 14px #efc47d;
+        pointer-events: none;
+      }
+      .floating-order {
+        position: fixed;
+        z-index: 90;
+        right: 22px;
+        bottom: 22px;
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        padding: 12px 17px;
+        border-radius: 40px;
+        background: linear-gradient(135deg, #f07843, #d8492c);
+        box-shadow: 0 12px 35px #0007;
+        color: white;
+        font-size: 10px;
+        letter-spacing: 1px;
+        transition: 0.25s;
+      }
+      .floating-order span {
+        font-size: 17px;
+      }
+      .floating-order:hover {
+        transform: translateY(-5px) scale(1.03);
+      }
+      .loader {
+        background: radial-gradient(
+          ellipse at center,
+          #263a2d 0%,
+          #101713 58%,
+          #080d0a 100%
+        );
+        overflow: hidden;
+      }
+      .loader:before,
+      .loader:after {
+        content: "";
+        position: absolute;
+        width: 50vw;
+        height: 50vw;
+        border: 1px solid #efc47d1c;
+        border-radius: 50%;
+        animation: loaderPulse 2.4s ease-in-out infinite;
+      }
+      .loader:after {
+        width: 75vw;
+        height: 75vw;
+        animation-delay: 0.6s;
+      }
+      .loader-inner {
+        position: relative;
+        z-index: 1;
+      }
+      .loader-orbit {
+        width: 126px;
+        height: 126px;
+        margin: auto;
+        border: 1px solid #efc47d55;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        box-shadow:
+          0 0 50px #efc47d18,
+          inset 0 0 30px #efc47d12;
+        animation: orbitFloat 1.6s ease-in-out infinite alternate;
+      }
+      .loader-mark {
+        width: 88px;
+        height: 88px;
+        animation: logoTurn 3s cubic-bezier(0.2, 0.8, 0.2, 1) infinite;
+      }
+      .loader-name {
+        font: 700 24px Oswald;
+        letter-spacing: 5px;
+        margin-top: 22px;
+        color: #fff4df;
+      }
+      .loader-name span {
+        color: var(--gold);
+      }
+      .loader-caption {
+        font-size: 8px;
+        letter-spacing: 3px;
+        color: #aeb8a9;
+        margin-top: 8px;
+      }
+      .loadbar {
+        width: 210px;
+        height: 3px;
+        background: #ffffff20;
+        margin: 24px auto 10px;
+        border-radius: 5px;
+      }
+      .loadbar:after {
+        display: none;
+      }
+      .loadbar i {
+        display: block;
+        width: 0;
+        height: 100%;
+        background: linear-gradient(90deg, #e94f2e, #efc47d);
+        box-shadow: 0 0 12px #efc47d;
+        border-radius: 5px;
+        transition: width 0.08s linear;
+      }
+      .loader-percent {
+        font: 500 12px Oswald;
+        color: var(--gold);
+        letter-spacing: 2px;
+      }
+      @keyframes loaderPulse {
+        50% {
+          transform: scale(1.12);
+          opacity: 0.3;
+        }
+      }
+      @keyframes orbitFloat {
+        to {
+          transform: translateY(-7px) rotate(8deg);
+        }
+      }
+      @keyframes logoTurn {
+        0% {
+          transform: rotate(-12deg) scale(0.92);
+        }
+        50% {
+          transform: rotate(8deg) scale(1.04);
+        }
+        100% {
+          transform: rotate(-12deg) scale(0.92);
+        }
+      }
+      .hero {
+        min-height: calc(100svh - 78px);
+        background: #101713;
+      }
+      .hero-video {
+        opacity: 0.55;
+        filter: brightness(0.64) saturate(0.95);
+        transform: scale(1.08);
+        animation: cinema 18s ease-in-out infinite alternate;
+      }
+      .hero-shade {
+        background:
+          linear-gradient(90deg, #0c140fef 0%, #101713dc 35%, #10171330 85%),
+          linear-gradient(0deg, #101713 0%, transparent 32%, #0003);
+      }
+      .hero-copy {
+        max-width: 760px;
+      }
+      .hero h1 {
+        font-size: clamp(72px, 11.8vw, 158px);
+        letter-spacing: -3px;
+        text-shadow: 0 12px 45px #0006;
+      }
+      .hero h1 span {
+        background: linear-gradient(100deg, #f4c982, #f07843 65%, #f7e3b6);
+        background-clip: text;
+        -webkit-background-clip: text;
+        color: transparent;
+        text-shadow: none;
+      }
+      .hero-copy p {
+        font-size: 15px;
+        max-width: 490px;
+      }
+      .hero-seal {
+        border-color: #efc47d88;
+        box-shadow: 0 0 40px #efc47d18;
+        animation: sealSpin 36s linear infinite;
+      }
+      .hero-seal b {
+        color: #efc47d;
+      }
+      .btn {
+        background: linear-gradient(135deg, #f58b50, #d94b2d);
+        border: 1px solid #ffbd8b55;
+        box-shadow: 0 13px 35px #e45c3538;
+      }
+      .btn:hover {
+        filter: brightness(1.12);
+        transform: translateY(-4px) scale(1.025);
+      }
+      .food-card,
+      .feature,
+      .step,
+      .review,
+      .branch {
+        box-shadow: 0 12px 36px #0002;
+      }
+      .food-card {
+        border-radius: 22px;
+      }
+      .food-photo {
+        height: 245px;
+      }
+      .food-photo:after {
+        content: "";
+        position: absolute;
+        inset: 45% 0 0;
+        background: linear-gradient(0deg, #10171366, transparent);
+        pointer-events: none;
+      }
+      .food-photo img {
+        transition:
+          transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1),
+          filter 0.6s;
+      }
+      .food-card:hover .food-photo img {
+        transform: scale(1.1) rotate(-1deg);
+        filter: saturate(1.12);
+      }
+      .section-head {
+        margin-bottom: 38px;
+      }
+      .heading {
+        letter-spacing: 0.5px;
+      }
+      .inner-hero {
+        position: relative;
+        overflow: hidden;
+        background:
+          radial-gradient(ellipse at 85% 30%, #efc47d22, transparent 38%),
+          linear-gradient(120deg, #15231b, #101713);
+      }
+      .inner-hero:after {
+        content: "571";
+        position: absolute;
+        right: 3vw;
+        top: -45px;
+        font: 700 230px Oswald;
+        color: #ffffff05;
+        pointer-events: none;
+      }
+      .promo-media:after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(90deg, #10171322, #10171366);
+        pointer-events: none;
+      }
+      .promo-media video {
+        transition: transform 8s ease;
+        animation: videoDrift 14s ease-in-out infinite alternate;
+      }
+      @keyframes videoDrift {
+        to {
+          transform: scale(1.12) translateX(-1.5%);
+        }
+      }
+      .reveal {
+        transform: translateY(34px) scale(0.985);
+        filter: blur(3px);
+        transition:
+          opacity 0.8s ease,
+          transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1),
+          filter 0.8s;
+      }
+      .reveal.visible {
+        filter: blur(0);
+        transform: none;
+      }
+      .page.active .food-card.reveal:nth-child(2) {
+        transition-delay: 0.08s;
+      }
+      .page.active .food-card.reveal:nth-child(3) {
+        transition-delay: 0.16s;
+      }
+      body.light {
+        --bg: #f4efe5;
+        --panel: #fffaf1;
+        --panel2: #eee4d4;
+        --white: #1b251e;
+        --muted: #69756b;
+        --line: #243b2c24;
+        --cream: #27352b;
+        --deep: #fffaf1;
+        background:
+          radial-gradient(ellipse at 80% 0%, #e7c68c55, transparent 38%),
+          var(--bg);
+        color: var(--white);
+      }
+      body.light .header {
+        background: #fffaf1e8;
+        border-bottom-color: #b28a4b55;
+      }
+      body.light .nav button {
+        color: #48554a;
+      }
+      body.light .nav button.active,
+      body.light .nav button:hover {
+        color: #17251b;
+      }
+      body.light .cart-trigger,
+      body.light .utility-btn {
+        color: #26372a;
+        background: #ffffffa8;
+        border-color: #b28a4b66;
+      }
+      body.light .food-card,
+      body.light .feature,
+      body.light .step,
+      body.light .review,
+      body.light .branch {
+        background: linear-gradient(145deg, #fffdf8, #f1e8d8);
+        color: #1b251e;
+      }
+      body.light .food-info p,
+      body.light .review p {
+        color: #657064;
+      }
+      body.light .inner-hero {
+        background:
+          radial-gradient(ellipse at 85% 20%, #e6b66b44, transparent 42%),
+          #eae2d3;
+      }
+      body.light .hero-shade {
+        background:
+          linear-gradient(90deg, #101713d9 0%, #1017139c 38%, #10171320 85%),
+          linear-gradient(0deg, #10171366, transparent 30%);
+      }
+      body.light .footer {
+        background: #e8dfd0;
+        color: #1b251e;
+      }
+      body.light .footer p,
+      body.light .footer-links a {
+        color: #5c685e;
+      }
+      body.light .modal,
+      body.light .cart {
+        background: #fffaf1;
+        color: #1b251e;
+      }
+      body.light .close,
+      body.light .qty button {
+        color: #1b251e;
+      }
+      body.light .field input,
+      body.light .field textarea,
+      body.light .field select {
+        background: #f2eadc;
+        color: #1b251e;
+        border-color: #c9bda9;
+      }
+      body.light .marquee {
+        color: #17201c;
+      }
+      body.light .map-label {
+        background: #fffaf1;
+        color: #1b251e;
+      }
+      @media (max-width: 980px) {
+        .header-right {
+          gap: 6px;
+        }
+        .utility-btn {
+          width: 34px;
+          height: 34px;
+        }
+        .brand {
+          min-width: 0;
+        }
+        .brand strong {
+          font-size: 24px;
+        }
+      }
+      @media (max-width: 600px) {
+        .header {
+          padding: 0 3vw;
+        }
+        .brand {
+          gap: 6px;
+        }
+        .brand svg {
+          width: 38px;
+          height: 38px;
+        }
+        .brand strong {
+          font-size: 20px;
+          letter-spacing: 1px;
+        }
+        .header-right {
+          gap: 5px;
+        }
+        .utility-btn {
+          width: 31px;
+          height: 31px;
+          font-size: 9px;
+        }
+        .theme-btn {
+          font-size: 16px;
+        }
+        .cart-trigger {
+          font-size: 9px;
+          padding: 9px 8px;
+        }
+        .mobile-trigger {
+          padding: 8px 10px;
+        }
+        .hero {
+          min-height: calc(100svh - 70px);
+          min-height: 720px;
+        }
+        .hero-video {
+          opacity: 0.45;
+        }
+        .hero-copy {
+          margin: 0 6vw;
+          padding: 60px 0 110px;
+        }
+        .hero h1 {
+          font-size: clamp(66px, 17vw, 100px);
+          line-height: 0.88;
+        }
+        .hero-copy p {
+          font-size: 12px;
+          line-height: 1.8;
+        }
+        .hero-meta {
+          bottom: 18px;
+        }
+        .floating-order {
+          right: 12px;
+          bottom: 12px;
+          padding: 11px 14px;
+        }
+        .food-photo {
+          height: 235px;
+        }
+        .inner-hero:after {
+          font-size: 140px;
+          top: -10px;
+        }
+        .loader-orbit {
+          width: 112px;
+          height: 112px;
+        }
+        .loader-mark {
+          width: 78px;
+          height: 78px;
+        }
+      }
+      @media (hover: none) {
+        .food-card:hover {
+          transform: none;
+        }
+        .food-card:hover .food-photo img {
+          transform: none;
+        }
+      }
+
+      body.light .nav {
+        background: #fffaf1;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .loader-mark,
+        .loader-orbit,
+        .hero-video,
+        .promo-media video {
+          animation: none !important;
+        }
+      }
+
+      /* ULTRA MOTION / RESPONSIVE EXPERIENCE */
+      :root {
+        --bg: #101715;
+        --panel: #19231f;
+        --panel2: #24332b;
+        --orange: #f27a45;
+        --gold: #e9c68a;
+        --cream: #f5eddf;
+        --green: #a9c9a9;
+      }
+      body {
+        background:
+          radial-gradient(ellipse at 80% 8%, #26372d 0, transparent 32%),
+          var(--bg);
+      }
+      .page {
+        animation: pageEnter 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+      }
+      @keyframes pageEnter {
+        from {
+          opacity: 0;
+          transform: translateY(22px);
+          filter: blur(8px);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+          filter: blur(0);
+        }
+      }
+      .hero-video {
+        transform: scale(1.06);
+        animation: heroDrift 22s ease-in-out infinite alternate;
+      }
+      @keyframes heroDrift {
+        to {
+          transform: scale(1.17) translate3d(-1.5%, 1%, 0);
+        }
+      }
+      .hero h1,
+      .inner-hero h1 {
+        animation: headlineIn 1s 0.12s both;
+      }
+      @keyframes headlineIn {
+        from {
+          opacity: 0;
+          transform: translateY(45px);
+          letter-spacing: -0.12em;
+          filter: blur(10px);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+          letter-spacing: normal;
+          filter: none;
+        }
+      }
+      .mega-world {
+        position: relative;
+        overflow: hidden;
+        background: var(--bg);
+      }
+      .reveal {
+        opacity: 0;
+        transform: translateY(55px) scale(0.985);
+        filter: blur(5px);
+        transition:
+          opacity 0.9s ease,
+          transform 0.9s cubic-bezier(0.2, 0.75, 0.2, 1),
+          filter 0.9s;
+      }
+      .reveal.is-visible {
+        opacity: 1;
+        transform: none;
+        filter: none;
+      }
+      .motion-banner {
+        position: relative;
+        min-height: 690px;
+        margin: 90px 5vw 130px;
+        border-radius: 26px;
+        overflow: hidden;
+        isolation: isolate;
+        display: flex;
+        align-items: center;
+        padding: clamp(35px, 8vw, 120px);
+        background: #111;
+      }
+      .motion-video-wrap,
+      .motion-video-wrap:after {
+        position: absolute;
+        inset: 0;
+        z-index: -2;
+      }
+      .motion-video-wrap video {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        opacity: 0.72;
+        filter: saturate(0.8);
+        animation: videoScale 18s ease-in-out infinite alternate;
+      }
+      @keyframes videoScale {
+        to {
+          transform: scale(1.12);
+        }
+      }
+      .motion-video-wrap:after {
+        content: "";
+        background: linear-gradient(
+          90deg,
+          #090e0cef 0%,
+          #0b100db8 48%,
+          #0b100d20 100%
+        );
+        z-index: 1;
+      }
+      .motion-banner-copy {
+        max-width: 650px;
+        position: relative;
+        z-index: 2;
+      }
+      .eyebrow {
+        font:
+          700 11px Oswald,
+          sans-serif;
+        letter-spacing: 3px;
+        color: var(--gold);
+        display: block;
+        margin-bottom: 23px;
+      }
+      .motion-banner h2,
+      .signature-heading h2,
+      .steps-title h2,
+      .rohat-copy h2,
+      .final-call h2 {
+        font:
+          600 clamp(56px, 8vw, 112px)/0.88 Oswald,
+          sans-serif;
+        letter-spacing: -2px;
+      }
+      .motion-banner h2 i,
+      .signature-heading h2 em,
+      .steps-title h2 em,
+      .rohat-copy h2 em,
+      .final-call h2 em {
+        font-style: normal;
+        color: var(--orange);
+      }
+      .motion-banner-copy p,
+      .signature-heading > p,
+      .rohat-copy p,
+      .final-call p {
+        color: #d1d0c5;
+        line-height: 1.9;
+        max-width: 430px;
+        margin: 25px 0 32px;
+      }
+      .motion-cta,
+      .final-call > a {
+        display: inline-flex;
+        gap: 30px;
+        align-items: center;
+        padding: 17px 22px;
+        border: 1px solid #f5eddf66;
+        border-radius: 3px;
+        font: 700 12px Oswald;
+        letter-spacing: 1.8px;
+        transition: 0.35s;
+        background: #f5eddf0b;
+      }
+      .motion-cta:hover,
+      .final-call > a:hover {
+        background: var(--orange);
+        border-color: var(--orange);
+        transform: translateY(-5px);
+        box-shadow: 0 15px 40px #f27a4540;
+      }
+      .motion-orbit {
+        position: absolute;
+        border: 1px solid #e9c68a55;
+        border-radius: 50%;
+        width: 420px;
+        height: 420px;
+        right: 8%;
+        top: 20%;
+        animation: orbit 20s linear infinite;
+        pointer-events: none;
+      }
+      .motion-orbit:after {
+        content: "";
+        position: absolute;
+        width: 14px;
+        height: 14px;
+        border-radius: 50%;
+        background: var(--orange);
+        top: 18%;
+        left: 10%;
+        box-shadow: 0 0 30px var(--orange);
+      }
+      .orbit-two {
+        width: 550px;
+        height: 550px;
+        right: 3%;
+        top: 10%;
+        animation-direction: reverse;
+        opacity: 0.35;
+      }
+      @keyframes orbit {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+      .signature-section,
+      .steps-section {
+        padding: 0 7vw 130px;
+      }
+      .section-topline {
+        display: flex;
+        justify-content: space-between;
+        border-top: 1px solid var(--line);
+        padding: 18px 0;
+        color: #aaa99e;
+        font: 600 10px Oswald;
+        letter-spacing: 2px;
+      }
+      .signature-heading {
+        display: flex;
+        align-items: end;
+        justify-content: space-between;
+        gap: 35px;
+        margin: 55px 0;
+      }
+      .signature-heading > p {
+        margin: 0 0 8px;
+        max-width: 360px;
+      }
+      .signature-grid {
+        display: grid;
+        grid-template-columns: 1.25fr 1fr 1fr;
+        gap: 18px;
+      }
+      .sig-card {
+        height: 490px;
+        position: relative;
+        overflow: hidden;
+        border-radius: 9px;
+        background: #202923;
+        isolation: isolate;
+        transition: transform 0.5s;
+      }
+      .sig-card:after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(0deg, #080b09ed, transparent 65%);
+        z-index: -1;
+      }
+      .sig-card img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        z-index: -2;
+        transition:
+          transform 1s cubic-bezier(0.2, 0.7, 0.2, 1),
+          filter 0.6s;
+        filter: saturate(0.8);
+      }
+      .sig-card:hover {
+        transform: translateY(-12px);
+      }
+      .sig-card:hover img {
+        transform: scale(1.12) rotate(-1deg);
+        filter: saturate(1.15);
+      }
+      .sig-card > div {
+        position: absolute;
+        bottom: 32px;
+        left: 30px;
+      }
+      .sig-card small {
+        font: 700 10px Oswald;
+        letter-spacing: 3px;
+        color: var(--gold);
+      }
+      .sig-card h3 {
+        font: 600 43px/0.95 Oswald;
+        margin: 12px 0;
+      }
+      .sig-card a {
+        font: 700 10px Oswald;
+        letter-spacing: 1.5px;
+        color: var(--gold);
+      }
+      .sig-number {
+        position: absolute;
+        top: 25px;
+        right: 25px;
+        font: 500 13px Oswald;
+        color: #fff;
+      }
+      .sig-large {
+        height: 560px;
+      }
+      .ticker-band {
+        overflow: hidden;
+        border-top: 1px solid #e9c68a44;
+        border-bottom: 1px solid #e9c68a44;
+        padding: 23px 0;
+        background: var(--orange);
+        color: #111a15;
+        transform: rotate(-1deg) scale(1.02);
+        margin: 25px 0 125px;
+      }
+      .ticker-track {
+        display: flex;
+        align-items: center;
+        justify-content: space-around;
+        gap: 45px;
+        width: max-content;
+        white-space: nowrap;
+        animation: tickerMove 24s linear infinite;
+        font: 600 36px Oswald;
+        letter-spacing: 2px;
+      }
+      .ticker-track b {
+        font-size: 25px;
+      }
+      @keyframes tickerMove {
+        to {
+          transform: translateX(-50%);
+        }
+      }
+      .steps-title {
+        margin: 55px 0;
+      }
+      .steps-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        border-top: 1px solid var(--line);
+        border-bottom: 1px solid var(--line);
+      }
+      .steps-grid article {
+        padding: 38px 30px 45px;
+        position: relative;
+        border-right: 1px solid var(--line);
+        transition:
+          background 0.4s,
+          transform 0.4s;
+      }
+      .steps-grid article:last-child {
+        border: 0;
+      }
+      .steps-grid article:hover {
+        background: #e9c68a0b;
+        transform: translateY(-7px);
+      }
+      .steps-grid article > span {
+        color: var(--gold);
+        font: 600 12px Oswald;
+      }
+      .steps-grid article > i {
+        display: block;
+        font-style: normal;
+        font-size: 48px;
+        color: var(--orange);
+        margin: 30px 0;
+      }
+      .steps-grid h3 {
+        font: 500 25px Oswald;
+        margin-bottom: 10px;
+      }
+      .steps-grid p {
+        color: var(--muted);
+        line-height: 1.7;
+        font-size: 13px;
+      }
+      .rohat-feature {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        min-height: 650px;
+        margin: 0 7vw 130px;
+        gap: 8vw;
+        align-items: center;
+      }
+      .rohat-image {
+        height: 600px;
+        position: relative;
+        border-radius: 8px;
+        overflow: hidden;
+      }
+      .rohat-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 1.2s;
+      }
+      .rohat-feature:hover .rohat-image img {
+        transform: scale(1.06);
+      }
+      .rohat-stamp {
+        position: absolute;
+        right: 25px;
+        bottom: 25px;
+        background: var(--orange);
+        color: #101715;
+        width: 105px;
+        height: 105px;
+        border-radius: 50%;
+        display: grid;
+        place-content: center;
+        text-align: center;
+        font: 700 19px/0.95 Oswald;
+        transform: rotate(-12deg);
+        box-shadow: 0 10px 40px #0007;
+      }
+      .rohat-copy h2 {
+        font-size: clamp(50px, 6vw, 85px);
+      }
+      .rohat-copy p {
+        max-width: 460px;
+      }
+      .final-call {
+        margin: 0 5vw 100px;
+        min-height: 530px;
+        border: 1px solid #e9c68a44;
+        border-radius: 12px;
+        position: relative;
+        overflow: hidden;
+        text-align: center;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+        padding: 65px;
+        background: linear-gradient(135deg, #1b2a22, #101715 60%, #2b211a);
+      }
+      .final-call h2 {
+        font-size: clamp(65px, 10vw, 135px);
+        position: relative;
+        z-index: 1;
+      }
+      .final-call p {
+        margin: 22px 0;
+      }
+      .final-glow {
+        position: absolute;
+        width: 500px;
+        height: 500px;
+        border-radius: 50%;
+        background: #f27a4524;
+        filter: blur(90px);
+        animation: glowPulse 5s ease-in-out infinite alternate;
+      }
+      @keyframes glowPulse {
+        to {
+          transform: scale(1.5);
+          opacity: 0.4;
+        }
+      }
+      .final-watermark {
+        position: absolute;
+        right: -3%;
+        bottom: -35%;
+        font: 700 400px Oswald;
+        color: #ffffff05;
+        pointer-events: none;
+      }
+      .motion-banner,
+      .rohat-image,
+      .sig-card {
+        box-shadow: 0 30px 90px #0003;
+      }
+      button,
+      a {
+        -webkit-tap-highlight-color: transparent;
+      }
+      a:focus-visible,
+      button:focus-visible {
+        outline: 2px solid var(--gold);
+        outline-offset: 4px;
+      }
+      @media (max-width: 900px) {
+        .motion-banner {
+          min-height: 570px;
+          margin: 55px 18px 90px;
+          padding: 45px 30px;
+        }
+        .motion-orbit {
+          right: -28%;
+          opacity: 0.4;
+        }
+        .signature-section,
+        .steps-section {
+          padding: 0 22px 85px;
+        }
+        .signature-heading {
+          display: block;
+        }
+        .signature-heading > p {
+          margin-top: 25px;
+        }
+        .signature-grid {
+          grid-template-columns: 1fr 1fr;
+        }
+        .sig-large {
+          grid-row: span 2;
+          height: 600px;
+        }
+        .sig-card {
+          height: 290px;
+        }
+        .sig-large {
+          height: 600px;
+        }
+        .rohat-feature {
+          margin: 0 22px 90px;
+          gap: 35px;
+          min-height: 0;
+        }
+        .rohat-image {
+          height: 480px;
+        }
+        .steps-grid article {
+          padding: 25px 18px;
+        }
+      }
+      @media (max-width: 600px) {
+        .motion-banner {
+          min-height: 570px;
+          border-radius: 13px;
+          margin: 35px 12px 75px;
+          padding: 35px 22px;
+          align-items: end;
+        }
+        .motion-banner h2 {
+          font-size: 62px;
+        }
+        .motion-video-wrap:after {
+          background: linear-gradient(0deg, #090e0cf5, #0b100d65 100%);
+        }
+        .motion-orbit {
+          width: 260px;
+          height: 260px;
+          right: -100px;
+          top: 6%;
+        }
+        .orbit-two {
+          width: 330px;
+          height: 330px;
+          right: -130px;
+          top: 0;
+        }
+        .signature-section,
+        .steps-section {
+          padding-left: 16px;
+          padding-right: 16px;
+        }
+        .signature-heading h2,
+        .steps-title h2 {
+          font-size: 64px;
+        }
+        .signature-grid {
+          grid-template-columns: 1fr;
+          gap: 13px;
+        }
+        .sig-card,
+        .sig-large {
+          height: 390px;
+          grid-row: auto;
+        }
+        .ticker-band {
+          margin: 0 0 75px;
+          padding: 17px 0;
+        }
+        .ticker-track {
+          font-size: 26px;
+          gap: 25px;
+        }
+        .steps-grid {
+          grid-template-columns: 1fr;
+        }
+        .steps-grid article {
+          border-right: 0;
+          border-bottom: 1px solid var(--line);
+          padding: 25px 15px;
+        }
+        .steps-grid article > i {
+          margin: 13px 0;
+          font-size: 38px;
+        }
+        .rohat-feature {
+          grid-template-columns: 1fr;
+          margin: 0 16px 75px;
+          gap: 30px;
+        }
+        .rohat-image {
+          height: 420px;
+        }
+        .rohat-copy h2 {
+          font-size: 65px;
+        }
+        .final-call {
+          margin: 0 12px 60px;
+          min-height: 440px;
+          padding: 35px 15px;
+        }
+        .final-call h2 {
+          font-size: 72px;
+        }
+        .final-watermark {
+          font-size: 230px;
+        }
+        .section-topline {
+          font-size: 8px;
+          letter-spacing: 1px;
+        }
+        .eyebrow {
+          font-size: 9px;
+          letter-spacing: 2px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *:before,
+        *:after {
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+          scroll-behavior: auto !important;
+          transition-duration: 0.01ms !important;
+        }
+      }
+
+      /* 571 ROHAT V4 — immersive motion system */
+      :root {
+        --v4-lime: #c5d69b;
+        --v4-ink: #0b100e;
+        --v4-glass: rgba(255, 255, 255, 0.075);
+      }
+      body {
+        background-image:
+          radial-gradient(
+            ellipse at 82% 12%,
+            rgba(197, 214, 155, 0.075),
+            transparent 28%
+          ),
+          radial-gradient(
+            ellipse at 8% 48%,
+            rgba(240, 107, 63, 0.07),
+            transparent 26%
+          );
+      }
+      .header {
+        transition:
+          height 0.35s ease,
+          background 0.35s ease,
+          box-shadow 0.35s ease;
+      }
+      .header.v4-scrolled {
+        height: 65px;
+        background: rgba(8, 13, 11, 0.94);
+        box-shadow: 0 12px 45px #0005;
+      }
+      a,
+      button,
+      .food-card,
+      .menu-card,
+      .sig-card {
+        transition:
+          transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1),
+          filter 0.35s,
+          box-shadow 0.35s;
+      }
+      a:focus-visible,
+      button:focus-visible {
+        outline: 2px solid var(--v4-lime);
+        outline-offset: 4px;
+      }
+      .v4-world {
+        min-height: 690px;
+        position: relative;
+        isolation: isolate;
+        overflow: hidden;
+        margin: 100px 4vw 50px;
+        border-radius: 28px;
+        background:
+          linear-gradient(
+            105deg,
+            rgba(8, 13, 11, 0.98),
+            rgba(12, 21, 17, 0.72) 58%,
+            rgba(8, 13, 11, 0.28)
+          ),
+          url("https://images.pexels.com/photos/1639557/pexels-photo-1639557.jpeg?auto=compress&cs=tinysrgb&w=1800")
+            center/cover;
+        border: 1px solid #d2dfb322;
+        display: flex;
+        align-items: center;
+        padding: clamp(30px, 7vw, 100px);
+        box-shadow: 0 35px 100px #0006;
+      }
+      .v4-world:after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        background: linear-gradient(
+          0deg,
+          #08100ddd,
+          transparent 40%,
+          #08100d66
+        );
+      }
+      .v4-world-top,
+      .v4-world-bottom {
+        position: absolute;
+        left: clamp(25px, 4vw, 60px);
+        right: clamp(25px, 4vw, 60px);
+        display: flex;
+        justify-content: space-between;
+        gap: 15px;
+        color: #e9e8d2a8;
+        font-size: 10px;
+        letter-spacing: 2px;
+        font-weight: 800;
+      }
+      .v4-world-top {
+        top: 30px;
+      }
+      .v4-world-bottom {
+        bottom: 28px;
+      }
+      .v4-world-copy {
+        position: relative;
+        z-index: 2;
+        max-width: 760px;
+      }
+      .v4-kicker {
+        font-size: 11px;
+        letter-spacing: 3px;
+        color: var(--v4-lime);
+        font-weight: 800;
+        margin-bottom: 22px;
+      }
+      .v4-world h2,
+      .v4-lab h2 {
+        font:
+          700 clamp(48px, 8vw, 112px)/0.94 Oswald,
+          sans-serif;
+        letter-spacing: -2px;
+      }
+      .v4-world h2 em,
+      .v4-lab h2 em {
+        font-style: normal;
+        color: var(--v4-lime);
+      }
+      .v4-world-copy > p:not(.v4-kicker) {
+        max-width: 450px;
+        color: #e2e5d7b8;
+        line-height: 1.8;
+        margin: 26px 0 30px;
+      }
+      .v4-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 28px;
+        padding: 17px 23px;
+        border-radius: 50px;
+        background: var(--v4-lime);
+        color: #11180f;
+        font-size: 11px;
+        font-weight: 900;
+        letter-spacing: 1px;
+      }
+      .v4-pill b {
+        font-size: 19px;
+      }
+      .v4-world-stamp {
+        position: absolute;
+        right: 8%;
+        top: 50%;
+        transform: translateY(-50%) rotate(11deg);
+        width: 155px;
+        height: 155px;
+        border: 1px solid #d4e4a866;
+        border-radius: 50%;
+        display: grid;
+        place-content: center;
+        text-align: center;
+        color: var(--v4-lime);
+        font: 700 52px Oswald;
+        box-shadow:
+          0 0 0 12px #d4e4a80a,
+          0 0 0 24px #d4e4a805;
+        animation: v4Spin 22s linear infinite;
+      }
+      .v4-world-stamp small {
+        font: 800 10px Manrope;
+        letter-spacing: 4px;
+      }
+      .v4-orbit {
+        position: absolute;
+        width: 480px;
+        height: 480px;
+        border: 1px solid #d4e4a81c;
+        border-radius: 50%;
+        right: 1%;
+        top: 15%;
+        animation: v4Spin 36s linear infinite;
+      }
+      .v4-orbit:before,
+      .v4-orbit:after {
+        content: "";
+        position: absolute;
+        width: 13px;
+        height: 13px;
+        border-radius: 50%;
+        background: var(--v4-lime);
+        box-shadow: 0 0 25px var(--v4-lime);
+      }
+      .v4-orbit:before {
+        top: 13%;
+        left: 18%;
+      }
+      .v4-orbit:after {
+        right: 8%;
+        bottom: 25%;
+        width: 7px;
+        height: 7px;
+      }
+      .v4-lab {
+        padding: clamp(55px, 9vw, 120px) 6vw;
+        position: relative;
+      }
+      .v4-lab-head {
+        display: flex;
+        align-items: end;
+        justify-content: space-between;
+        gap: 35px;
+        margin-bottom: 42px;
+      }
+      .v4-lab-head > p {
+        max-width: 360px;
+        color: var(--muted);
+        line-height: 1.8;
+      }
+      .v4-lab-grid {
+        display: grid;
+        grid-template-columns: 1.2fr 1fr 1fr;
+        gap: 16px;
+      }
+      .v4-tile {
+        min-height: 360px;
+        border-radius: 22px;
+        overflow: hidden;
+        position: relative;
+        padding: 27px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        background-size: cover;
+        background-position: center;
+        border: 1px solid #ffffff18;
+        isolation: isolate;
+      }
+      .v4-tile:before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        background: linear-gradient(0deg, #080d0bea, rgba(8, 13, 11, 0.05) 80%);
+      }
+      .v4-tile-a {
+        background-image: url("https://images.pexels.com/photos/1639557/pexels-photo-1639557.jpeg?auto=compress&cs=tinysrgb&w=900");
+      }
+      .v4-tile-b {
+        background-image: url("https://images.pexels.com/photos/1639557/pexels-photo-1639557.jpeg?auto=compress&cs=tinysrgb&w=900");
+        background-color: #2a3529;
+      }
+      .v4-tile-c {
+        background-image: url("https://images.pexels.com/photos/1639557/pexels-photo-1639557.jpeg?auto=compress&cs=tinysrgb&w=900");
+      }
+      .v4-tile span {
+        font-size: 10px;
+        letter-spacing: 2px;
+        color: #e9e8d2b8;
+        font-weight: 800;
+      }
+      .v4-tile strong {
+        font: 700 clamp(30px, 4vw, 52px)/0.95 Oswald;
+        color: #fff;
+      }
+      .v4-tile b {
+        font-size: 10px;
+        letter-spacing: 1.5px;
+        color: var(--v4-lime);
+      }
+      .v4-tile:hover {
+        transform: translateY(-9px) scale(1.01);
+        box-shadow: 0 25px 60px #0006;
+      }
+      .v4-reveal {
+        opacity: 0;
+        transform: translateY(35px) scale(0.985);
+        transition:
+          opacity 0.8s ease,
+          transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+      }
+      .v4-reveal.v4-in {
+        opacity: 1;
+        transform: none;
+      }
+      .v4-glow {
+        position: fixed;
+        z-index: 75;
+        pointer-events: none;
+        width: 320px;
+        height: 320px;
+        border-radius: 50%;
+        background: radial-gradient(
+          circle,
+          rgba(197, 214, 155, 0.075),
+          transparent 68%
+        );
+        transform: translate(-50%, -50%);
+        mix-blend-mode: screen;
+      }
+      .v4-progress {
+        position: fixed;
+        z-index: 120;
+        top: 0;
+        left: 0;
+        height: 3px;
+        width: 0;
+        background: linear-gradient(90deg, var(--orange), var(--v4-lime));
+        box-shadow: 0 0 12px #c5d69b88;
+      }
+      .v4-float {
+        animation: v4Float 5s ease-in-out infinite;
+      }
+      @keyframes v4Float {
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(-13px);
+        }
+      }
+      @keyframes v4Spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+      @media (max-width: 850px) {
+        .v4-world {
+          min-height: 610px;
+          margin: 65px 14px 30px;
+          padding: 34px 25px;
+          background-position: 58% center;
+        }
+        .v4-world-stamp {
+          width: 95px;
+          height: 95px;
+          right: 8%;
+          top: 74%;
+          font-size: 34px;
+        }
+        .v4-orbit {
+          width: 260px;
+          height: 260px;
+          right: -10%;
+          top: 42%;
+        }
+        .v4-lab-head {
+          display: block;
+        }
+        .v4-lab-head > p {
+          margin-top: 20px;
+        }
+        .v4-lab-grid {
+          grid-template-columns: 1fr;
+        }
+        .v4-tile {
+          min-height: 290px;
+        }
+        .v4-world-top,
+        .v4-world-bottom {
+          font-size: 8px;
+          letter-spacing: 1px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *:before,
+        *:after {
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+          scroll-behavior: auto !important;
+          transition-duration: 0.01ms !important;
+        }
+      }
+      body.light .v4-world {
+        background-image:
+          linear-gradient(
+            105deg,
+            rgba(8, 13, 11, 0.92),
+            rgba(12, 21, 17, 0.58)
+          ),
+          url("https://images.pexels.com/photos/1639557/pexels-photo-1639557.jpeg?auto=compress&cs=tinysrgb&w=1800");
+      }
+    </style>
+
+    <style id="571-mobile-polish">
+      /* Mobile-first refinement layer: keeps the original site and its features intact. */
+      :root {
+        --mobile-card-radius: 18px;
+      }
+      html {
+        scroll-padding-top: 82px;
+      }
+      body {
+        overflow-x: hidden;
+      }
+      img {
+        max-width: 100%;
+      }
+      @media (max-width: 760px) {
+        .container,
+        .wrap,
+        .section-inner {
+          width: min(100% - 28px, 620px) !important;
+        }
+        header,
+        .site-header,
+        .main-header {
+          backdrop-filter: blur(16px);
+        }
+        nav a {
+          white-space: nowrap;
+        }
+        h1 {
+          letter-spacing: -0.045em;
+          line-height: 1.02;
+        }
+        h2 {
+          letter-spacing: -0.035em;
+          line-height: 1.1;
+        }
+        section {
+          scroll-margin-top: 78px;
+        }
+        .hero,
+        .hero-section,
+        .home-hero {
+          padding-top: 24px !important;
+          padding-bottom: 28px !important;
+        }
+        .hero-grid,
+        .hero-content-grid {
+          grid-template-columns: 1fr !important;
+          gap: 20px !important;
+        }
+        .hero img,
+        .hero-media img,
+        .hero-visual img {
+          max-height: 340px;
+          object-fit: cover;
+        }
+        .menu-grid,
+        .products-grid,
+        .product-grid,
+        .cards-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+          gap: 10px !important;
+        }
+        .product-card,
+        .menu-card,
+        .food-card,
+        .card {
+          min-width: 0;
+          border-radius: var(--mobile-card-radius) !important;
+          overflow: hidden;
+        }
+        .product-card img,
+        .menu-card img,
+        .food-card img {
+          width: 100%;
+          aspect-ratio: 1.12;
+          object-fit: cover;
+        }
+        .product-card h3,
+        .menu-card h3,
+        .food-card h3 {
+          font-size: clamp(12px, 3.4vw, 15px);
+          line-height: 1.25;
+        }
+        .product-card p,
+        .menu-card p,
+        .food-card p {
+          font-size: 10px;
+          line-height: 1.45;
+        }
+        .product-card button,
+        .menu-card button,
+        .food-card button {
+          min-height: 35px;
+        }
+        .section-heading,
+        .section-head {
+          gap: 8px;
+          align-items: flex-start;
+        }
+        .section-heading p,
+        .section-head p {
+          max-width: 100%;
+        }
+        .feature-grid,
+        .advantages-grid {
+          grid-template-columns: 1fr !important;
+        }
+        .branch-grid,
+        .branches-grid {
+          grid-template-columns: 1fr !important;
+        }
+        .promo-grid,
+        .promo-box {
+          grid-template-columns: 1fr !important;
+        }
+        .promo img {
+          max-height: 190px;
+          object-fit: cover;
+        }
+        .footer-grid {
+          grid-template-columns: 1fr 1fr !important;
+        }
+        .modal,
+        .modal-content {
+          max-width: calc(100vw - 24px);
+        }
+        input,
+        textarea,
+        select {
+          font-size: 16px !important;
+        }
+      }
+      @media (max-width: 420px) {
+        .container,
+        .wrap,
+        .section-inner {
+          width: calc(100% - 24px) !important;
+        }
+        .menu-grid,
+        .products-grid,
+        .product-grid,
+        .cards-grid {
+          gap: 8px !important;
+        }
+        .product-card,
+        .menu-card,
+        .food-card,
+        .card {
+          padding: 8px !important;
+        }
+        .product-card img,
+        .menu-card img,
+        .food-card img {
+          aspect-ratio: 1.05;
+        }
+        .footer-grid {
+          grid-template-columns: 1fr !important;
+        }
+        .hero h1 {
+          font-size: clamp(36px, 11vw, 48px) !important;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          scroll-behavior: auto !important;
+          animation-duration: 0.01ms !important;
+          transition-duration: 0.01ms !important;
+        }
+      }
+    </style>
+
+    <style id="571-v6-mobile-and-brand-polish">
+      /* Brand typography + mobile layout refinements for the existing 571 site */
+      .brand-wordmark {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        min-width: 0 !important;
+        text-decoration: none;
+      }
+      .brand-wordmark .brand-571 {
+        display: grid;
+        place-items: center;
+        width: 48px;
+        height: 48px;
+        flex: none;
+        border: 2px solid var(--gold);
+        border-radius: 13px;
+        color: var(--gold);
+        font:
+          700 21px/1 Oswald,
+          sans-serif;
+        letter-spacing: -1px;
+        background: linear-gradient(145deg, #2a342c, #101713);
+        box-shadow:
+          0 5px 20px #0004,
+          inset 0 0 0 3px #efc47d18;
+      }
+      .brand-wordmark strong {
+        font:
+          600 26px/1 Oswald,
+          sans-serif;
+        letter-spacing: 1.7px;
+        color: #fff6e9;
+      }
+      .brand-wordmark strong span {
+        color: var(--gold);
+      }
+      /* Desktop cards: balanced proportions and readable text */
+      .food-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 18px;
+      }
+      .food-card {
+        min-width: 0;
+        border-radius: 20px;
+        background: linear-gradient(155deg, #202d25, #17211c);
+        border-color: #efc47d20;
+      }
+      .food-photo {
+        height: 220px;
+      }
+      .food-info {
+        padding: 17px 17px 18px;
+      }
+      .food-title h3 {
+        font-size: clamp(18px, 1.5vw, 23px);
+        line-height: 1.15;
+        overflow-wrap: anywhere;
+      }
+      .food-info p {
+        font-size: 12px;
+        line-height: 1.65;
+        min-height: 40px;
+      }
+      .food-actions {
+        align-items: center;
+        flex-wrap: wrap;
+      }
+      .food-actions button {
+        min-height: 42px;
+      }
+      .food-card .price {
+        font-size: 13px;
+      }
+      /* Mobile header: keep brand, cart, theme and menu from colliding */
+      @media (max-width: 600px) {
+        .header {
+          height: 64px !important;
+          padding: 0 12px !important;
+          gap: 8px;
+        }
+        .brand-wordmark {
+          gap: 7px;
+        }
+        .brand-wordmark .brand-571 {
+          width: 37px;
+          height: 37px;
+          border-radius: 10px;
+          font-size: 17px;
+        }
+        .brand-wordmark strong {
+          font-size: 19px;
+          letter-spacing: 1px;
+        }
+        .header-right {
+          gap: 5px;
+          min-width: 0;
+        }
+        .utility-btn {
+          width: 32px;
+          height: 32px;
+          flex: none;
+        }
+        .cart-trigger {
+          font-size: 9px;
+          padding: 9px 9px;
+          white-space: nowrap;
+        }
+        .mobile-trigger {
+          padding: 8px 9px;
+          white-space: nowrap;
+        }
+        main {
+          padding-top: 64px !important;
+        }
+        .hero {
+          min-height: 650px !important;
+          min-height: calc(100svh - 64px) !important;
+        }
+        .hero-copy {
+          margin: 0 5vw !important;
+          padding: 44px 0 100px !important;
+        }
+        .hero h1 {
+          font-size: clamp(48px, 13.5vw, 76px) !important;
+          line-height: 0.94 !important;
+          letter-spacing: -0.045em;
+        }
+        .hero-copy p {
+          font-size: 12px !important;
+          line-height: 1.7 !important;
+          max-width: 440px;
+        }
+        .hero-meta {
+          left: 5vw !important;
+          right: 5vw !important;
+          bottom: 14px !important;
+        }
+        .container {
+          width: 92% !important;
+          padding: 42px 0 !important;
+        }
+        .section-head {
+          margin-bottom: 20px;
+        }
+        .section-head h2,
+        .heading h2 {
+          font-size: clamp(30px, 8vw, 42px);
+          line-height: 1.04;
+        }
+        .section-head .muted {
+          font-size: 11px;
+          line-height: 1.65;
+        }
+        .food-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+          gap: 10px !important;
+        }
+        .food-card {
+          border-radius: 15px !important;
+          min-width: 0;
+        }
+        .food-photo {
+          height: auto !important;
+          aspect-ratio: 1.12;
+          min-height: 0;
+        }
+        .food-photo img {
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+        }
+        .tag {
+          top: 8px;
+          left: 8px;
+          padding: 5px 8px;
+          font-size: 8px;
+        }
+        .fav {
+          top: 8px;
+          right: 8px;
+          width: 29px;
+          height: 29px;
+          font-size: 14px;
+        }
+        .food-info {
+          padding: 10px 9px 11px !important;
+        }
+        .food-title {
+          display: block !important;
+        }
+        .food-title h3 {
+          font-size: clamp(12px, 3.6vw, 15px) !important;
+          line-height: 1.22 !important;
+          margin: 0 0 5px;
+        }
+        .food-title .price {
+          display: block;
+          font-size: 10px !important;
+          margin-top: 4px;
+        }
+        .food-info p {
+          font-size: 9px !important;
+          line-height: 1.45 !important;
+          min-height: 0 !important;
+          margin: 6px 0 9px !important;
+        }
+        .food-actions {
+          gap: 6px !important;
+        }
+        .food-actions button {
+          min-height: 34px !important;
+          padding: 8px 9px !important;
+          font-size: 9px !important;
+          flex: 1 1 auto;
+        }
+        .food-actions .btn {
+          border-radius: 9px;
+        }
+        .steps,
+        .steps-grid {
+          grid-template-columns: 1fr !important;
+        }
+        .branch-grid {
+          grid-template-columns: 1fr !important;
+        }
+        .gallery {
+          gap: 8px;
+        }
+        .footer-links {
+          gap: 15px;
+        }
+        .modal {
+          padding: 12px !important;
+        }
+        .modal-content {
+          width: min(100%, 440px) !important;
+          max-height: 88svh;
+          overflow: auto;
+        }
+      }
+      @media (max-width: 370px) {
+        .brand-wordmark {
+          gap: 5px;
+        }
+        .brand-wordmark .brand-571 {
+          width: 33px;
+          height: 33px;
+          font-size: 15px;
+        }
+        .brand-wordmark strong {
+          font-size: 17px;
+        }
+        .header {
+          padding: 0 8px !important;
+        }
+        .cart-trigger {
+          padding: 8px 7px;
+          font-size: 8px;
+        }
+        .food-grid {
+          gap: 8px !important;
+        }
+        .food-info {
+          padding: 9px 8px 10px !important;
+        }
+        .food-title h3 {
+          font-size: 11px !important;
+        }
+        .food-actions button {
+          font-size: 8px !important;
+          padding: 7px 6px !important;
+        }
+      }
+      @media (hover: none) {
+        .food-card:hover {
+          transform: none !important;
+        }
+        .food-card:hover .food-photo img {
+          transform: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body class="lock">
+    <div class="loader" id="loader">
+      <div class="loader-inner">
+        <div class="loader-orbit">
+          <svg class="loader-mark" viewBox="0 0 120 120">
+            <defs>
+              <linearGradient id="lg" x1="0" y1="0" x2="1" y2="1">
+                <stop stop-color="#ffb15c" />
+                <stop offset="1" stop-color="#e64d2e" />
+              </linearGradient>
+            </defs>
+            <path d="M60 5 108 32v56L60 115 12 88V32Z" fill="url(#lg)" />
+            <path
+              d="M60 15 98 37v46L60 105 22 83V37Z"
+              fill="#14201b"
+              stroke="#f8d69b"
+              stroke-width="2"
+            />
+            <path d="M34 34h52M34 86h52" stroke="#f8d69b" stroke-width="3" />
+            <text
+              x="60"
+              y="70"
+              text-anchor="middle"
+              fill="#fff4df"
+              font-family="Oswald"
+              font-size="35"
+              font-weight="700"
+            >
+              571
+            </text>
+          </svg>
+        </div>
+        <div class="loader-name">571 <span>ROHAT</span></div>
+        <div class="loader-caption">TAM VAQTIDA. TAM MAZALI.</div>
+        <div class="loadbar"><i></i></div>
+        <div class="loader-percent" id="loaderPercent">0%</div>
+      </div>
+    </div>
+    <div class="scroll-progress" id="scrollProgress"></div>
+    <a
+      class="floating-order"
+      href="https://t.me/Bekw_72"
+      target="_blank"
+      rel="noopener"
+      aria-label="Telegram orqali bog‘lanish"
+      ><span>↗</span><b>BUYURTMA</b></a
+    >
+    <div class="noise"></div>
+    <header class="header">
+      <a
+        href="#"
+        class="brand brand-wordmark"
+        data-page="home"
+        aria-label="571 Burger bosh sahifa"
+      >
+        <span class="brand-571">571</span><strong>BURGER<span>.</span></strong>
+      </a>
+      <nav class="nav" id="nav">
+        <button class="active" data-page="home">Bosh sahifa</button
+        ><button data-page="menu">Menyu</button
+        ><button data-page="about">Biz haqimizda</button
+        ><button data-page="delivery">Yetkazib berish</button
+        ><button data-page="gallery">Galereya</button
+        ><button data-page="branches">Filiallar</button
+        ><button data-page="contact">Aloqa</button>
+      </nav>
+      <div class="header-right">
+        <button
+          class="utility-btn"
+          id="langToggle"
+          aria-label="Tilni almashtirish"
+        >
+          RU</button
+        ><button
+          class="utility-btn theme-btn"
+          id="themeToggle"
+          aria-label="Tun va kun rejimi"
+        >
+          ☼</button
+        ><button class="cart-trigger" id="openCart">
+          Savat <span class="count" id="cartCount">0</span></button
+        ><button
+          class="mobile-trigger"
+          id="mobileTrigger"
+          aria-label="Menyuni ochish"
+        >
+          ☰
+        </button>
+      </div>
+    </header>
+    <main>
+      <section class="page active" id="home">
+        <div class="hero">
+          <video
+            class="hero-video"
+            autoplay
+            muted
+            loop
+            playsinline
+            poster="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=1800&q=85"
+          >
+            <source
+              src="https://videos.pexels.com/video-files/4253315/4253315-hd_1920_1080_25fps.mp4"
+              type="video/mp4"
+            />
+          </video>
+          <div class="hero-shade"></div>
+          <div class="hero-copy">
+            <div class="eyebrow">Mazali lahzalar shu yerdan boshlanadi</div>
+            <h1>TA'MNI<br /><span>HIS QIL.</span><br />571 BILAN.</h1>
+            <p>
+              Yangi tayyorlangan taomlar, o‘ziga xos ta'm va yoqimli kayfiyat.
+              Sevimli taomingizni tanlang — qolganini bizga qo‘ying.
+            </p>
+            <div class="actions">
+              <button class="btn" data-go="menu">MENYUNI KO'RISH ↗</button
+              ><button class="btn outline" data-go="about">
+                BIZ HAQIMIZDA
+              </button>
+            </div>
+          </div>
+          <div class="hero-seal">
+            <div><b>571</b>MAZALI<br />LAHZALAR</div>
+          </div>
+          <div class="hero-meta">
+            <span class="live">Yangi tayyorlanadi</span
+            ><span>Yaxshi ta'm. Yaxshi kayfiyat.</span>
+          </div>
+        </div>
+        <div class="marquee">
+          <div class="marquee-track">
+            <span
+              >571 BURGER <i>✳</i> HAR KUNI YANGI <i>✳</i> HAQIQIY TA'M
+              <i>✳</i> SEVIMLI TAOMINGIZ <i>✳</i></span
+            ><span
+              >571 BURGER <i>✳</i> HAR KUNI YANGI <i>✳</i> HAQIQIY TA'M
+              <i>✳</i> SEVIMLI TAOMINGIZ <i>✳</i></span
+            >
+          </div>
+        </div>
+        <div class="container">
+          <div class="section-head reveal">
+            <div>
+              <div class="kicker">Ko'p tanlanadiganlar</div>
+              <h2 class="heading">MENYU <em>HITLARI</em></h2>
+            </div>
+            <p class="muted">
+              Menyudan o‘zingizga yoqqan taomni tanlang. Quyidagi narxlar namuna
+              bo‘lib, restoran tasdig‘idan keyin almashtiriladi.
+            </p>
+          </div>
+          <div class="food-grid" id="homeProducts"></div>
+          <div style="text-align: center; margin-top: 28px">
+            <button class="btn" data-go="menu">
+              BARCHA TAOMLARNI KO'RISH ↗
+            </button>
+          </div>
+        </div>
+        <div class="promo">
+          <div class="promo-media">
+            <video
+              autoplay
+              muted
+              loop
+              playsinline
+              poster="https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=1200&q=85"
+            >
+              <source
+                src="https://videos.pexels.com/video-files/4253315/4253315-hd_1920_1080_25fps.mp4"
+                type="video/mp4"
+              />
+            </video>
+          </div>
+          <div class="promo-text reveal">
+            <div class="kicker">Bizning farqimiz</div>
+            <h2>ODDIY TAOM EMAS.<br /><span>BU — 571.</span></h2>
+            <p>
+              Biz mazali taomni yaxshi kayfiyat bilan birlashtiramiz. Har bir
+              buyurtmada e'tibor, har bir luqmada lazzat bo‘lishini istaymiz.
+            </p>
+            <div class="stats">
+              <div><b>571</b><small>O'ziga xos ruh</small></div>
+              <div><b>FRESH</b><small>Yangi ta'm</small></div>
+              <div><b>LOVE</b><small>E'tibor bilan</small></div>
+            </div>
+            <button class="btn" data-go="about">BIZNI TANING ↗</button>
+          </div>
+        </div>
+        <div class="container">
+          <div class="section-head reveal">
+            <div>
+              <div class="kicker">Mehmonlarimiz fikri</div>
+              <h2 class="heading">YAXSHI TA'M<br /><em>ESDA QOLADI.</em></h2>
+            </div>
+            <p class="muted">
+              Bu yerga haqiqiy mijozlarning tasdiqlangan fikrlarini
+              joylashtirish mumkin. Quyidagilar dizayn namunasi.
+            </p>
+          </div>
+          <div class="review-grid">
+            <article class="review">
+              <div class="stars">★★★★★</div>
+              <p>
+                “Burgerlar va xizmat haqida mijoz fikri shu yerda ko‘rsatiladi.”
+              </p>
+              <small>— Mijoz fikri uchun namuna</small>
+            </article>
+            <article class="review">
+              <div class="stars">★★★★★</div>
+              <p>
+                “Sayt orqali menyuni ko‘rish va buyurtma qilish juda qulay.”
+              </p>
+              <small>— Mijoz fikri uchun namuna</small>
+            </article>
+            <article class="review">
+              <div class="stars">★★★★★</div>
+              <p>“Sevimli taomlarimni bir joydan tanlash imkoniyati yoqdi.”</p>
+              <small>— Mijoz fikri uchun namuna</small>
+            </article>
+          </div>
+        </div>
+        <div class="container">
+          <div class="section-head reveal">
+            <div>
+              <div class="kicker">571 tajribasi</div>
+              <h2 class="heading">BU YERDA<br /><em>TA'M BOSHQACHA.</em></h2>
+            </div>
+            <p class="muted">
+              Har bir tashrif — mazali tanaffus. 571 muhitini kashf qiling va
+              o‘zingizga yoqqan ta'mni toping.
+            </p>
+          </div>
+          <div class="experience">
+            <article class="experience-card">
+              <img
+                loading="lazy"
+                src="https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=1300&q=88"
+                alt="571 uslubidagi burger"
+              />
+              <div class="experience-copy">
+                <span class="branch-badge">SIGNATURE TASTE</span>
+                <h3>MAZALI DAM<br />OLISH VAQTI.</h3>
+                <p>
+                  Do‘stlar bilan uchrashuv, oilaviy tushlik yoki shunchaki
+                  sevimli burgeringiz — 571 har lahzaga mos.
+                </p>
+              </div>
+            </article>
+            <div class="feature-stack">
+              <article class="feature">
+                <b>01 / FRESH</b>
+                <h3>Yangi ta'mga e'tibor</h3>
+                <p>
+                  Taomlar va mahsulotlar haqidagi rasmiy ma'lumotlar restoran
+                  tomonidan tasdiqlanishi kerak.
+                </p>
+              </article>
+              <article class="feature">
+                <b>02 / YOUR CHOICE</b>
+                <h3>O‘zingiz tanlang</h3>
+                <p>
+                  Menyu bo‘ylab erkin harakatlaning, mahsulotlarni solishtiring
+                  va savatingizni o‘zingiz tuzing.
+                </p>
+              </article>
+              <article class="feature">
+                <b>03 / EASY ORDER</b>
+                <h3>Oson buyurtma</h3>
+                <p>
+                  Bir necha qadamda buyurtma ma'lumotlarini tayyorlab, Telegram
+                  orqali yuborishga o‘ting.
+                </p>
+              </article>
+            </div>
+          </div>
+        </div>
+
+        <div class="mega-world">
+          <section class="motion-banner reveal">
+            <div class="motion-video-wrap">
+              <video
+                autoplay
+                muted
+                loop
+                playsinline
+                poster="https://images.unsplash.com/photo-1571091718767-18b5b1457add?auto=format&fit=crop&w=1800&q=85"
+              >
+                <source
+                  src="https://videos.pexels.com/video-files/4253288/4253288-hd_1920_1080_25fps.mp4"
+                  type="video/mp4"
+                />
+              </video>
+              <div class="motion-shade"></div>
+            </div>
+            <div class="motion-banner-copy">
+              <span class="eyebrow">571 EXPERIENCE / 01</span>
+              <h2>ODDIY EMAS.<br /><i>571 TA'MI.</i></h2>
+              <p>
+                Har bir luqmada kayfiyat. Har bir uchrashuvda o‘ziga xos muhit.
+              </p>
+              <a href="#" data-page="menu" class="motion-cta"
+                >MENYUNI KO‘RISH <b>↗</b></a
+              >
+            </div>
+            <div class="motion-orbit orbit-one"></div>
+            <div class="motion-orbit orbit-two"></div>
+          </section>
+          <section class="signature-section reveal">
+            <div class="section-topline">
+              <span>02 — SIGNATURE COLLECTION</span
+              ><span>571 ROHAT • 571 BURGER</span>
+            </div>
+            <div class="signature-heading">
+              <div>
+                <span class="eyebrow">TANLOVINGIZ — SIZNING USLUBINGIZ</span>
+                <h2>HITLAR<br /><em>TO‘PLAMI.</em></h2>
+              </div>
+              <p>
+                Ko‘zingiz tushganidan boshlang. Sevimli ta'mingizni toping va
+                buyurtmangizni savatga qo‘shing.
+              </p>
+            </div>
+            <div class="signature-grid">
+              <article class="sig-card sig-large">
+                <img
+                  loading="lazy"
+                  src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=1100&q=85"
+                /><span class="sig-number">01</span>
+                <div>
+                  <small>THE CLASSIC</small>
+                  <h3>KLASSIK<br />BURGER</h3>
+                  <a href="#" data-page="menu">MENYUDAN TANLASH ↗</a>
+                </div>
+              </article>
+              <article class="sig-card">
+                <img
+                  loading="lazy"
+                  src="https://images.unsplash.com/photo-1553979459-d2229ba7433a?auto=format&fit=crop&w=900&q=85"
+                /><span class="sig-number">02</span>
+                <div>
+                  <small>BIG MOOD</small>
+                  <h3>KATTA<br />KAYFIYAT</h3>
+                  <a href="#" data-page="menu">TANLASH ↗</a>
+                </div>
+              </article>
+              <article class="sig-card">
+                <img
+                  loading="lazy"
+                  src="https://images.unsplash.com/photo-1606755962773-d324e0a13086?auto=format&fit=crop&w=900&q=85"
+                /><span class="sig-number">03</span>
+                <div>
+                  <small>CRISPY TIME</small>
+                  <h3>QARSILDOQ<br />LAZZAT</h3>
+                  <a href="#" data-page="menu">TANLASH ↗</a>
+                </div>
+              </article>
+            </div>
+          </section>
+          <section class="ticker-band" aria-label="571">
+            <div class="ticker-track">
+              <span>BIG TASTE</span><b>✳</b><span>GOOD MOOD</span><b>✳</b
+              ><span>571 ROHAT</span><b>✳</b><span>FRESH MOMENT</span><b>✳</b
+              ><span>BIG TASTE</span><b>✳</b><span>GOOD MOOD</span><b>✳</b
+              ><span>571 ROHAT</span><b>✳</b>
+            </div>
+          </section>
+          <section class="steps-section reveal">
+            <div class="section-topline">
+              <span>03 — HOW IT WORKS</span><span>OSON • TEZ • QULAY</span>
+            </div>
+            <div class="steps-title">
+              <span class="eyebrow">BIR NECHA QADAM</span>
+              <h2>BUYURTMA<br /><em>BERISH OSON.</em></h2>
+            </div>
+            <div class="steps-grid">
+              <article>
+                <span>01</span><i>⌕</i>
+                <h3>Tanlang</h3>
+                <p>Menyudan yoqtirgan taomingizni toping.</p>
+              </article>
+              <article>
+                <span>02</span><i>＋</i>
+                <h3>Savatga qo‘shing</h3>
+                <p>Miqdorini belgilang va buyurtmani tekshiring.</p>
+              </article>
+              <article>
+                <span>03</span><i>↗</i>
+                <h3>Yuboring</h3>
+                <p>Ma'lumotlarni Telegram orqali yuborishga o‘ting.</p>
+              </article>
+            </div>
+          </section>
+          <section class="rohat-feature reveal">
+            <div class="rohat-image">
+              <img
+                loading="lazy"
+                src="https://images.unsplash.com/photo-1555992336-03a23c7b20ee?auto=format&fit=crop&w=1200&q=85"
+                alt="Restoran interyeri"
+              /><span class="rohat-stamp">571<br />ROHAT</span>
+            </div>
+            <div class="rohat-copy">
+              <span class="eyebrow">04 — MEET US</span>
+              <h2>ROHAT<br />MUHITIDA<br /><em>KO‘RISHAMIZ.</em></h2>
+              <p>
+                571 Rohat — do‘stlar bilan uchrashish, mazali tanaffus qilish va
+                yaxshi kayfiyat ulashish uchun maxsus sahifa.
+              </p>
+              <a href="#" data-page="branches" class="motion-cta"
+                >FILIALNI KO‘RISH ↗</a
+              >
+            </div>
+          </section>
+          <section class="final-call reveal">
+            <div class="final-glow"></div>
+            <span class="eyebrow">YOUR NEXT FAVORITE</span>
+            <h2>BUGUN NIMA<br /><em>YEYMIZ?</em></h2>
+            <p>Sevimli ta'mingiz sizni kutmoqda.</p>
+            <a href="#" data-page="menu">MENYUGA O‘TISH <b>↗</b></a>
+            <div class="final-watermark">571</div>
+          </section>
+        </div>
+      </section>
+
+      <section class="page" id="menu">
+        <div class="inner-hero">
+          <div class="container">
+            <div class="kicker">Ta'mlar olamiga xush kelibsiz</div>
+            <h1>MAZALI <span>TANLOV.</span></h1>
+            <p>
+              Qidiruvdan foydalaning, kategoriyani tanlang va yoqtirgan
+              taomingizni savatga qo‘shing.
+            </p>
+          </div>
+        </div>
+        <div class="container">
+          <input
+            id="searchFood"
+            type="search"
+            placeholder="Taom nomini qidiring..."
+            style="
+              width: 100%;
+              max-width: 420px;
+              padding: 13px 16px;
+              border-radius: 12px;
+              border: 1px solid var(--line);
+              background: var(--panel);
+              color: #fff;
+              outline: none;
+            "
+          />
+          <div class="filters" id="filters">
+            <button class="filter active" data-filter="all">Barchasi</button
+            ><button class="filter" data-filter="burger">Burgerlar</button
+            ><button class="filter" data-filter="wrap">Lavash va doner</button
+            ><button class="filter" data-filter="side">Garnirlar</button
+            ><button class="filter" data-filter="drink">Ichimliklar</button>
+          </div>
+          <div class="food-grid" id="allProducts"></div>
+          <p
+            class="muted"
+            id="noResults"
+            style="display: none; margin-top: 20px"
+          >
+            Qidiruvingiz bo‘yicha taom topilmadi.
+          </p>
+        </div>
+      </section>
+
+      <section class="page" id="about">
+        <div class="inner-hero">
+          <div class="container">
+            <div class="kicker">Biz haqimizda</div>
+            <h1>TA'MGA <span>SODIQLIK.</span></h1>
+            <p>
+              571 Burger — mazali taom va yaxshi kayfiyat uchrashadigan joy.
+            </p>
+          </div>
+        </div>
+        <div class="container about-grid">
+          <video
+            autoplay
+            muted
+            loop
+            playsinline
+            poster="https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=1200&q=85"
+          >
+            <source
+              src="https://videos.pexels.com/video-files/4253315/4253315-hd_1920_1080_25fps.mp4"
+              type="video/mp4"
+            />
+          </video>
+          <div class="reveal">
+            <div class="kicker">Bizning yondashuv</div>
+            <h2 class="heading">HAR BIR<br /><em>LUQMA MUHIM.</em></h2>
+            <p>
+              Bizning maqsadimiz — mehmonlarimizga yoqimli taassurot qoldirish.
+              Shu sababli taomlar, xizmat va muhitning har bir jihatiga e'tibor
+              beramiz.
+            </p>
+            <p>
+              Restoranning rasmiy tarixi, qadriyatlari va jamoa haqidagi
+              ma'lumotlar egasi bilan kelishilgach shu yerga kiritiladi.
+            </p>
+            <button class="btn" data-go="menu">MENYUNI KO'RISH ↗</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="page" id="delivery">
+        <div class="inner-hero">
+          <div class="container">
+            <div class="kicker">Buyurtma berish</div>
+            <h1>MAZALI TA'M <span>ESHIGINGIZDA.</span></h1>
+            <p>
+              Sevimli taomingizni tanlang va buyurtmani Telegram orqali
+              yuboring.
+            </p>
+          </div>
+        </div>
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <div class="kicker">Qanday ishlaydi?</div>
+              <h2 class="heading">3 OSON <em>QADAM.</em></h2>
+            </div>
+            <p class="muted">
+              Buyurtma jarayonini sodda va tushunarli qilishga harakat qildik.
+            </p>
+          </div>
+          <div class="steps">
+            <div class="step reveal">
+              <b>01</b>
+              <h3>Taomni tanlang</h3>
+              <p>Menyudan xohlagan taomingizni topib, savatga qo‘shing.</p>
+            </div>
+            <div class="step reveal">
+              <b>02</b>
+              <h3>Ma'lumot kiriting</h3>
+              <p>Ism, telefon va yetkazib berish manzilingizni yozing.</p>
+            </div>
+            <div class="step reveal">
+              <b>03</b>
+              <h3>Telegramga yuboring</h3>
+              <p>
+                Buyurtma matni @Bekw_72 chatiga tayyor holatda ochiladi.
+                Yuborishni Telegramda o‘zingiz tasdiqlaysiz.
+              </p>
+            </div>
+          </div>
+          <div class="contact-card" style="margin-top: 25px">
+            <div class="kicker">Buyurtma qabul qiluvchi</div>
+            <h3 style="font: 600 25px Oswald">@Bekw_72</h3>
+            <p class="muted" style="margin-top: 8px">
+              Eslatma: oddiy HTML sayt Telegram foydalanuvchisiga xabarni
+              avtomatik jo‘nata olmaydi. Sayt Telegram chatini tayyor buyurtma
+              matni bilan ochadi; mijoz “Yuborish” tugmasini bosadi. To‘liq
+              avtomatik qabul qilish uchun Telegram bot va backend kerak.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="page" id="gallery">
+        <div class="inner-hero">
+          <div class="container">
+            <div class="kicker">Bizning muhit</div>
+            <h1>TA'M VA <span>MUHIT.</span></h1>
+            <p>Taomlar, restoran muhiti va mazali lahzalardan lavhalar.</p>
+          </div>
+        </div>
+        <div class="container">
+          <div class="gallery">
+            <img
+              loading="lazy"
+              src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=1000&q=85"
+              alt="Burger"
+            /><img
+              loading="lazy"
+              src="https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=700&q=85"
+              alt="Kartoshka fri"
+            /><img
+              loading="lazy"
+              src="https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=700&q=85"
+              alt="Burger taomi"
+            /><img
+              loading="lazy"
+              src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=700&q=85"
+              alt="Restoran interyeri"
+            /><img
+              loading="lazy"
+              src="https://images.unsplash.com/photo-1544145945-f90425340c7e?auto=format&fit=crop&w=700&q=85"
+              alt="Ichimlik"
+            />
+          </div>
+          <p class="muted" style="margin-top: 18px">
+            Rasmlar namuna sifatida ishlatilgan. Rasmiy 571 Burger fotosuratlari
+            bilan almashtirish tavsiya etiladi.
+          </p>
+        </div>
+      </section>
+
+      <section class="page" id="branches">
+        <div class="inner-hero">
+          <div class="container">
+            <div class="kicker">571 manzillari</div>
+            <h1>571 <span>FILIAL.</span></h1>
+            <p>
+              O‘zingizga yaqin filialni tanlang. Manzillar va ish vaqti rasmiy
+              tasdiqdan keyin yangilanadi.
+            </p>
+          </div>
+        </div>
+        <div class="container branch-grid">
+          <article class="branch">
+            <img
+              loading="lazy"
+              src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1000&q=85"
+              alt="Restoran interyeri"
+            />
+            <div class="branch-body">
+              <span class="branch-badge">TOSHKENT</span>
+              <h3>571 Burger — Toshkent</h3>
+              <p>
+                Jarqo‘rg‘on ko‘chasi, 77, Yashnobod tumani. Bu manzil demo
+                ma'lumot, rasmiy manzil bilan almashtiring.
+              </p>
+              <a
+                href="https://www.google.com/maps/search/?api=1&query=571+Burger+Tashkent"
+                target="_blank"
+                rel="noopener"
+                >XARITADA YO'NALISH ↗</a
+              >
+            </div>
+          </article>
+          <article class="branch">
+            <img
+              loading="lazy"
+              src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=1000&q=85"
+              alt="571 Rohat filialiga mos restoran muhiti"
+            />
+            <div class="branch-body">
+              <span class="branch-badge">ROHAT FILIALI</span>
+              <h3>571 Rohat</h3>
+              <p>
+                571 Rohat filiali. Aniq ko‘cha manzili va xarita havolasi
+                restoran tomonidan tasdiqlangach kiritiladi.
+              </p>
+              <a
+                href="https://www.google.com/maps/search/?api=1&query=571+Rohat"
+                target="_blank"
+                rel="noopener"
+                >571 ROHATNI XARITADAN TOPISH ↗</a
+              >
+            </div>
+          </article>
+          <article class="branch">
+            <img
+              loading="lazy"
+              src="https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=1000&q=85"
+              alt="Restoran jamoasi va muhiti"
+            />
+            <div class="branch-body">
+              <span class="branch-badge">ALOQA</span>
+              <h3>Yangi filiallar</h3>
+              <p>
+                Yangi filiallar, ish vaqti va buyurtma haqida ma'lumot olish
+                uchun bizga yozing.
+              </p>
+              <a href="https://t.me/Bekw_72" target="_blank" rel="noopener"
+                >TELEGRAMGA YOZISH ↗</a
+              >
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="page" id="contact">
+        <div class="inner-hero">
+          <div class="container">
+            <div class="kicker">Savol va takliflar</div>
+            <h1>ALOQADA <span>BO'LAYLIK.</span></h1>
+            <p>Savollaringiz bo‘lsa, biz bilan bog‘laning.</p>
+          </div>
+        </div>
+        <div class="container contact-grid">
+          <div class="contact-card">
+            <div class="kicker">Aloqa ma'lumotlari</div>
+            <div class="contact-row">
+              <small>BUYURTMA TELEGRAMI</small
+              ><b
+                ><a href="https://t.me/Bekw_72" target="_blank" rel="noopener"
+                  >@Bekw_72 ↗</a
+                ></b
+              >
+            </div>
+            <div class="contact-row">
+              <small>TELEFON</small><b>+998 71 291 35 97</b>
+            </div>
+            <div class="contact-row">
+              <small>MANZIL</small><b>Jarqo‘rg‘on ko‘chasi, 77, Toshkent</b>
+            </div>
+            <div class="contact-row">
+              <small>INSTAGRAM</small
+              ><b
+                ><a
+                  href="https://www.instagram.com/burger571uz/"
+                  target="_blank"
+                  rel="noopener"
+                  >@burger571uz ↗</a
+                ></b
+              >
+            </div>
+            <p class="muted" style="margin-top: 14px">
+              Rasmiy telefon, manzil va ish vaqtini saytni topshirishdan oldin
+              tasdiqlang.
+            </p>
+          </div>
+          <div class="map">
+            <iframe
+              title="571 Burger joylashuvi"
+              loading="lazy"
+              src="https://www.google.com/maps?q=Jarqo%27rg%27on%20ko%27chasi%2077%20Tashkent&output=embed"
+            ></iframe>
+            <div class="map-label">571 Burger · Toshkent</div>
+          </div>
+        </div>
+        <div class="container faq">
+          <div class="kicker">Yordam</div>
+          <h2 class="heading">KO'P SO'RALADIGAN <em>SAVOLLAR.</em></h2>
+          <details>
+            <summary>Buyurtmani qanday beraman?</summary>
+            <p>
+              Menyudan mahsulot tanlang, savatga qo‘shing, buyurtma berish
+              tugmasini bosing va ma'lumotlaringizni kiriting. Telegramda xabar
+              tayyor holatda ochiladi.
+            </p>
+          </details>
+          <details>
+            <summary>Buyurtma qayerga yuboriladi?</summary>
+            <p>
+              Telegramda @Bekw_72 chatiga tayyor xabar ochiladi. Xabarni
+              yuborishni foydalanuvchi tasdiqlaydi.
+            </p>
+          </details>
+          <details>
+            <summary>Yetkazib berish narxi qancha?</summary>
+            <p>
+              Yetkazib berish hududi va narxini buyurtmadan oldin Telegram
+              orqali aniqlashtiring.
+            </p>
+          </details>
+          <details>
+            <summary>Menyu narxlari haqiqiymi?</summary>
+            <p>Hozircha demo narxlar. Rasmiy menyu bilan yangilash kerak.</p>
+          </details>
+        </div>
+      </section>
+    </main>
+
+    <section class="v4-world" id="571-world">
+      <div class="v4-orbit" aria-hidden="true"></div>
+      <div class="v4-world-top">
+        <span>571 ROHAT / THE EXPERIENCE</span><span>EST. 571 • TASHKENT</span>
+      </div>
+      <div class="v4-world-copy">
+        <p class="v4-kicker">BIRINCHI LUQMADAN BOSHLANADI</p>
+        <h2>TA'MI BOSHQA.<br /><em>HISSIYOTI BOSHQA.</em></h2>
+        <p>
+          Do‘stlar bilan uchrashuv, sevimli burger va unutilmas kayfiyat —
+          barchasi 571 muhitida.
+        </p>
+        <a href="#menu" class="v4-pill">SEVIMLI TAOMINGIZNI TOPING <b>↗</b></a>
+      </div>
+      <div class="v4-world-stamp">571<br /><small>ROHAT</small></div>
+      <div class="v4-world-bottom">
+        <span>GOOD FOOD. GOOD MOOD.</span
+        ><span>01 — 571 SIGNATURE EXPERIENCE</span>
+      </div>
+    </section>
+    <section class="v4-lab" id="signature-lab">
+      <div class="v4-lab-head">
+        <div>
+          <span class="v4-kicker">TANLOV SIZDAN</span>
+          <h2>BUGUNGI<br /><em>KAYFIYAT.</em></h2>
+        </div>
+        <p>
+          Har bir kayfiyatga mos tanlov. Menyudan o‘zingizga yoqqanini toping va
+          savatga qo‘shing.
+        </p>
+      </div>
+      <div class="v4-lab-grid">
+        <a href="#menu" class="v4-tile v4-tile-a"
+          ><span>01 / CLASSIC</span><strong>KLASSIK<br />LAZZAT</strong
+          ><b>MENYUGA O‘TISH ↗</b></a
+        >
+        <a href="#menu" class="v4-tile v4-tile-b"
+          ><span>02 / CRISPY</span><strong>QARSILDOQ<br />LAHZALAR</strong
+          ><b>MENYUGA O‘TISH ↗</b></a
+        >
+        <a href="#menu" class="v4-tile v4-tile-c"
+          ><span>03 / CHILL</span><strong>MAZALI<br />TANAFFUS</strong
+          ><b>MENYUGA O‘TISH ↗</b></a
+        >
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div class="footer-main">
+        <div>
+          <a class="brand" href="#" data-page="home"
+            ><svg viewBox="0 0 100 100">
+              <path d="M50 3 94 28v44L50 97 6 72V28Z" fill="#ff5722" />
+              <path d="M50 12 85 32v36L50 88 15 68V32Z" fill="#15130f" />
+              <text
+                x="50"
+                y="62"
+                text-anchor="middle"
+                fill="#fff"
+                font-family="Oswald"
+                font-size="31"
+                font-weight="700"
+              >
+                571
+              </text></svg
+            ><strong>BURGER<span>.</span></strong></a
+          >
+          <p>
+            571 Burger — mazali ta'm va yaxshi kayfiyat. Sevimli taomingizni
+            tanlang!
+          </p>
+        </div>
+        <div class="footer-links">
+          <div>
+            <b>Bo'limlar</b><a href="#" data-page="menu">Menyu</a
+            ><a href="#" data-page="about">Biz haqimizda</a
+            ><a href="#" data-page="delivery">Yetkazib berish</a
+            ><a href="#" data-page="gallery">Galereya</a>
+          </div>
+          <div>
+            <b>Aloqa</b><a href="#" data-page="branches">Filiallar</a
+            ><a href="#" data-page="contact">Aloqa</a
+            ><a href="https://t.me/Bekw_72" target="_blank" rel="noopener"
+              >Telegram ↗</a
+            >
+          </div>
+        </div>
+      </div>
+      <div class="copyright">
+        <span>© 2026 571 BURGER · ROHAT FILIALI</span
+        ><span>Rasmiy ma'lumotlar restoran bilan tasdiqlanadi.</span>
+      </div>
+    </footer>
+
+    <div class="cart-dim" id="cartDim"></div>
+    <aside class="cart" id="cart">
+      <div class="cart-head">
+        <h2>SAVATIM</h2>
+        <button class="close" id="closeCart">✕</button>
+      </div>
+      <div class="cart-list" id="cartList"></div>
+      <div class="cart-bottom">
+        <div class="total">
+          <span>Jami</span><span id="cartTotal">0 so‘m</span>
+        </div>
+        <button class="btn" id="checkout" style="width: 100%">
+          BUYURTMA BERISH ↗
+        </button>
+      </div>
+    </aside>
+
+    <div class="modal-dim" id="modalDim"></div>
+    <section class="modal" id="orderModal" aria-modal="true" role="dialog">
+      <div class="modal-head">
+        <h2>BUYURTMA MA'LUMOTLARI</h2>
+        <button class="close" data-close-modal>✕</button>
+      </div>
+      <form id="orderForm">
+        <div class="field">
+          <label for="customerName">Ismingiz *</label
+          ><input
+            id="customerName"
+            name="name"
+            required
+            maxlength="60"
+            placeholder="Ismingizni kiriting"
+          />
+        </div>
+        <div class="field">
+          <label for="customerPhone">Telefon raqamingiz *</label
+          ><input
+            id="customerPhone"
+            name="phone"
+            required
+            type="tel"
+            placeholder="+998 90 123 45 67"
+          />
+        </div>
+        <div class="field">
+          <label for="customerAddress">Yetkazib berish manzili *</label
+          ><textarea
+            id="customerAddress"
+            name="address"
+            required
+            maxlength="250"
+            placeholder="Tuman, ko'cha, uy..."
+          ></textarea>
+        </div>
+        <div class="field">
+          <label for="orderComment">Qo'shimcha izoh (ixtiyoriy)</label
+          ><textarea
+            id="orderComment"
+            name="comment"
+            maxlength="250"
+            placeholder="Masalan: achchiq sous qo'shmang"
+          ></textarea>
+        </div>
+        <p class="modal-note">
+          “Telegramga yuborish” tugmasi @Bekw_72 chatini buyurtma matni bilan
+          ochadi. Xabarni Telegram ichida o‘zingiz yuborasiz.
+        </p>
+        <button class="btn" type="submit" style="width: 100%">
+          TELEGRAMGA YUBORISH ↗
+        </button>
+      </form>
+    </section>
+    <section
+      class="modal product-modal"
+      id="productModal"
+      aria-modal="true"
+      role="dialog"
+    >
+      <div class="modal-head">
+        <h2 id="detailName">TAOM</h2>
+        <button class="close" data-close-modal>✕</button>
+      </div>
+      <img id="detailImage" alt="" />
+      <p id="detailDescription"></p>
+      <div
+        style="
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 15px;
+        "
+      >
+        <b id="detailPrice" style="color: var(--gold)"></b
+        ><button class="btn" id="detailAdd">SAVATGA QO'SHISH</button>
+      </div>
+    </section>
+    <div class="toast" id="toast"></div>
+
+    <script>
+      const TELEGRAM_USER = "Bekw_72";
+      const products = [
+        {
+          id: 1,
+          name: "Double 571",
+          price: 49000,
+          cat: "burger",
+          tag: "Ko‘p tanlangan",
+          desc: "Ikki qavat go‘sht, pishloq, yangi salat va maxsus sous.",
+          img: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=900&q=85",
+        },
+        {
+          id: 2,
+          name: "Classic Smash",
+          price: 39000,
+          cat: "burger",
+          tag: "Klassik",
+          desc: "Qarsildoq chetli kotlet, pishloq va klassik sous.",
+          img: "https://images.unsplash.com/photo-1553979459-d2229ba7433a?auto=format&fit=crop&w=900&q=85",
+        },
+        {
+          id: 3,
+          name: "Fire Burger",
+          price: 45000,
+          cat: "burger",
+          tag: "Achchiq",
+          desc: "Achchiq sous, piyoz va shirali go‘sht uyg‘unligi.",
+          img: "https://images.unsplash.com/photo-1586190848861-99aa4a171e90?auto=format&fit=crop&w=900&q=85",
+        },
+        {
+          id: 4,
+          name: "571 Lavash",
+          price: 35000,
+          cat: "wrap",
+          tag: "Yangi",
+          desc: "Yumshoq lavash, go‘sht, sabzavot va maxsus sous.",
+          img: "https://images.unsplash.com/photo-1626700051175-6818013e1d4f?auto=format&fit=crop&w=900&q=85",
+        },
+        {
+          id: 5,
+          name: "Doner",
+          price: 33000,
+          cat: "wrap",
+          tag: "Mazali",
+          desc: "Go‘sht, yangi sabzavot va mazali sous bilan.",
+          img: "https://images.unsplash.com/photo-1529006557810-274b9b2fc783?auto=format&fit=crop&w=900&q=85",
+        },
+        {
+          id: 6,
+          name: "Qarsildoq fri",
+          price: 18000,
+          cat: "side",
+          tag: "Garnir",
+          desc: "Oltinrang, qarsildoq kartoshka fri.",
+          img: "https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=900&q=85",
+        },
+        {
+          id: 7,
+          name: "Pishloqli fri",
+          price: 24000,
+          cat: "side",
+          tag: "Maxsus",
+          desc: "Pishloqli sous bilan kartoshka fri.",
+          img: "https://images.unsplash.com/photo-1630384060421-cb20d0e0649d?auto=format&fit=crop&w=900&q=85",
+        },
+        {
+          id: 8,
+          name: "Sovuq ichimlik",
+          price: 12000,
+          cat: "drink",
+          tag: "Salqin",
+          desc: "Taomingizga mos sovuq ichimlik.",
+          img: "https://images.unsplash.com/photo-1544145945-f90425340c7e?auto=format&fit=crop&w=900&q=85",
+        },
+        {
+          id: 9,
+          name: "Limonad",
+          price: 16000,
+          cat: "drink",
+          tag: "Yangi",
+          desc: "Yengil va tetiklantiruvchi limonad.",
+          img: "https://images.unsplash.com/photo-1513558161293-cdaf765edfd4?auto=format&fit=crop&w=900&q=85",
+        },
+        {
+          id: 10,
+          name: "Cheese Smash",
+          price: 44000,
+          cat: "burger",
+          tag: "Pishloqli",
+          desc: "Ikki xil pishloq, shirali kotlet va maxsus sous.",
+          img: "https://images.unsplash.com/photo-1594212699903-ec8a3eca50f5?auto=format&fit=crop&w=900&q=85",
+        },
+        {
+          id: 11,
+          name: "Chicken Burger",
+          price: 37000,
+          cat: "burger",
+          tag: "Tovuq go‘shti",
+          desc: "Qarsildoq tovuq filesi, salat va yumshoq bulochka.",
+          img: "https://images.unsplash.com/photo-1606755962773-d324e0a13086?auto=format&fit=crop&w=900&q=85",
+        },
+        {
+          id: 12,
+          name: "Nuggets",
+          price: 26000,
+          cat: "side",
+          tag: "Qarsildoq",
+          desc: "Sous bilan tortiladigan qarsildoq tovuq bo‘laklari.",
+          img: "https://images.unsplash.com/photo-1562967914-608f82629710?auto=format&fit=crop&w=900&q=85",
+        },
+        {
+          id: 13,
+          name: "Onion Rings",
+          price: 22000,
+          cat: "side",
+          tag: "Garnir",
+          desc: "Qarsildoq piyoz halqalari.",
+          img: "https://images.unsplash.com/photo-1639024471283-03518883512d?auto=format&fit=crop&w=900&q=85",
+        },
+        {
+          id: 14,
+          name: "Ice Tea",
+          price: 14000,
+          cat: "drink",
+          tag: "Salqin",
+          desc: "Yengil muzli choy, taomingizga mos ichimlik.",
+          img: "https://images.unsplash.com/photo-1556679343-c7306c1976bc?auto=format&fit=crop&w=900&q=85",
+        },
+        {
+          id: 15,
+          name: "Combo 571",
+          price: 69000,
+          cat: "burger",
+          tag: "Set",
+          desc: "Burger, fri va ichimlikdan iborat demo to‘plam.",
+          img: "https://images.unsplash.com/photo-1553979459-d2229ba7433a?auto=format&fit=crop&w=900&q=85",
+        },
+      ];
+      const fmt = (n) => new Intl.NumberFormat("uz-UZ").format(n) + " so‘m";
+      let cart = [],
+        activeFilter = "all",
+        search = "",
+        detailId = null;
+      const $ = (s) => document.querySelector(s);
+      const $$ = (s) => document.querySelectorAll(s);
+      function card(p) {
+        return `<article class="food-card reveal"><div class="food-photo"><img loading="lazy" src="${p.img}" alt="${p.name}"><span class="tag">${p.tag}</span><button class="fav" aria-label="Sevimlilarga qo'shish" data-fav="${p.id}">♡</button></div><div class="food-info"><div class="food-title"><h3>${p.name}</h3><span class="price">${fmt(p.price)}</span></div><p>${p.desc}</p><div class="food-actions"><button class="add" data-add="${p.id}">＋ SAVATGA QO‘SHISH</button><button class="details" data-detail="${p.id}">BATAFSIL</button></div></div></article>`;
+      }
+      function observe() {
+        document
+          .querySelectorAll(".page.active .reveal:not(.visible)")
+          .forEach((el) => revealObserver.observe(el));
+      }
+      const revealObserver = new IntersectionObserver(
+        (entries) =>
+          entries.forEach((e) => {
+            if (e.isIntersecting) {
+              e.target.classList.add("visible", "is-visible");
+              revealObserver.unobserve(e.target);
+            }
+          }),
+        { threshold: 0.1 },
+      );
+      function renderHome() {
+        $("#homeProducts").innerHTML = products.slice(0, 3).map(card).join("");
+        observe();
+      }
+      function renderMenu() {
+        let list = products.filter(
+          (p) =>
+            (activeFilter === "all" || p.cat === activeFilter) &&
+            `${p.name} ${p.desc}`.toLowerCase().includes(search),
+        );
+        $("#allProducts").innerHTML = list.map(card).join("");
+        $("#noResults").style.display = list.length ? "none" : "block";
+        observe();
+      }
+      function toast(s) {
+        let t = $("#toast");
+        t.textContent = s;
+        t.classList.add("show");
+        setTimeout(() => t.classList.remove("show"), 1900);
+      }
+      function addToCart(id) {
+        let p = products.find((x) => x.id === id),
+          old = cart.find((x) => x.id === id);
+        old ? old.qty++ : cart.push({ ...p, qty: 1 });
+        renderCart();
+        toast(p.name + " savatga qo‘shildi");
+      }
+      function renderCart() {
+        $("#cartCount").textContent = cart.reduce((s, p) => s + p.qty, 0);
+        $("#cartList").innerHTML = cart.length
+          ? cart
+              .map(
+                (p) =>
+                  `<div class="cart-line"><div><b>${p.name}</b><small>${fmt(p.price)} · ${fmt(p.price * p.qty)}</small><div class="qty"><button data-qty="-1" data-id="${p.id}">−</button><b>${p.qty}</b><button data-qty="1" data-id="${p.id}">+</button></div></div><button class="remove" data-remove="${p.id}">O'CHIRISH</button></div>`,
+              )
+              .join("")
+          : '<p class="muted" style="padding:20px 0">Savat hozircha bo‘sh. Menyudan taom tanlang.</p>';
+        $("#cartTotal").textContent = fmt(
+          cart.reduce((s, p) => s + p.price * p.qty, 0),
+        );
+      }
+      function showPage(id) {
+        document
+          .querySelectorAll(".page")
+          .forEach((p) => p.classList.toggle("active", p.id === id));
+        document
+          .querySelectorAll(".nav [data-page]")
+          .forEach((b) => b.classList.toggle("active", b.dataset.page === id));
+        $("#nav").classList.remove("open");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        setTimeout(observe, 60);
+      }
+      document.addEventListener("click", (e) => {
+        let page = e.target.closest("[data-page],[data-go]");
+        if (page) {
+          e.preventDefault();
+          showPage(page.dataset.page || page.dataset.go);
+        }
+        let add = e.target.closest("[data-add]");
+        if (add) addToCart(+add.dataset.add);
+        let detail = e.target.closest("[data-detail]");
+        if (detail) openProduct(+detail.dataset.detail);
+        let fav = e.target.closest("[data-fav]");
+        if (fav) {
+          fav.classList.toggle("on");
+          fav.textContent = fav.classList.contains("on") ? "♥" : "♡";
+          toast(
+            fav.classList.contains("on")
+              ? "Sevimlilarga qo‘shildi"
+              : "Sevimlilardan olindi",
+          );
+        }
+        let qty = e.target.closest("[data-qty]");
+        if (qty) {
+          let p = cart.find((x) => x.id === +qty.dataset.id);
+          if (p) {
+            p.qty += +qty.dataset.qty;
+            if (p.qty <= 0) cart = cart.filter((x) => x.id !== p.id);
+            renderCart();
+          }
+        }
+        let remove = e.target.closest("[data-remove]");
+        if (remove) {
+          cart = cart.filter((x) => x.id !== +remove.dataset.remove);
+          renderCart();
+        }
+        if (e.target.closest("[data-close-modal]")) closeModals();
+      });
+      function openProduct(id) {
+        let p = products.find((x) => x.id === id);
+        if (!p) return;
+        detailId = id;
+        $("#detailName").textContent = p.name;
+        $("#detailImage").src = p.img;
+        $("#detailImage").alt = p.name;
+        $("#detailDescription").textContent = p.desc;
+        $("#detailPrice").textContent = fmt(p.price);
+        $("#productModal").classList.add("show");
+        $("#modalDim").classList.add("show");
+      }
+      function closeModals() {
+        $$(".modal").forEach((m) => m.classList.remove("show"));
+        $("#modalDim").classList.remove("show");
+      }
+      $("#detailAdd").onclick = () => {
+        if (detailId) addToCart(detailId);
+        closeModals();
+      };
+      $("#modalDim").onclick = closeModals;
+      $("#openCart").onclick = () => {
+        $("#cart").classList.add("show");
+        $("#cartDim").classList.add("show");
+      };
+      function closeCart() {
+        $("#cart").classList.remove("show");
+        $("#cartDim").classList.remove("show");
+      }
+      $("#closeCart").onclick = closeCart;
+      $("#cartDim").onclick = closeCart;
+      $("#mobileTrigger").onclick = () => $("#nav").classList.toggle("open");
+      $("#filters").addEventListener("click", (e) => {
+        let b = e.target.closest("[data-filter]");
+        if (!b) return;
+        activeFilter = b.dataset.filter;
+        document
+          .querySelectorAll(".filter")
+          .forEach((x) => x.classList.toggle("active", x === b));
+        renderMenu();
+        if (currentLang === "ru") translatePage("ru");
+      });
+      $("#searchFood").addEventListener("input", (e) => {
+        search = e.target.value.trim().toLowerCase();
+        renderMenu();
+        if (currentLang === "ru") translatePage("ru");
+      });
+      $("#checkout").onclick = () => {
+        if (!cart.length) {
+          toast("Avval menyudan taom tanlang");
+          return;
+        }
+        $("#cart").classList.remove("show");
+        $("#cartDim").classList.remove("show");
+        $("#orderModal").classList.add("show");
+        $("#modalDim").classList.add("show");
+      };
+      $("#orderForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        if (!cart.length) {
+          toast("Savat bo‘sh");
+          closeModals();
+          return;
+        }
+        let data = new FormData(e.currentTarget);
+        let total = cart.reduce((s, p) => s + p.price * p.qty, 0);
+        let lines = cart
+          .map((p) => `• ${p.name} — ${p.qty} dona — ${fmt(p.price * p.qty)}`)
+          .join("\n");
+        let msg = `🍔 571 BURGER — YANGI BUYURTMA\n\n${lines}\n\nJami: ${fmt(total)}\n\n👤 Ism: ${data.get("name")}\n📞 Telefon: ${data.get("phone")}\n📍 Manzil: ${data.get("address")}\n📝 Izoh: ${data.get("comment") || "Yo‘q"}\n\nSayt orqali yuborildi.`;
+        let url =
+          "https://t.me/" + TELEGRAM_USER + "?text=" + encodeURIComponent(msg);
+        window.open(url, "_blank", "noopener");
+        closeModals();
+        toast("Telegram chat ochildi — xabarni yuboring");
+      });
+      // Theme switch: day/night
+      const themeToggle = $("#themeToggle");
+      function applyTheme(mode) {
+        document.body.classList.toggle("light", mode === "light");
+        themeToggle.textContent = mode === "light" ? "☾" : "☼";
+        themeToggle.setAttribute(
+          "aria-label",
+          mode === "light" ? "Tun rejimiga o‘tish" : "Kun rejimiga o‘tish",
+        );
+      }
+      let savedTheme = "dark";
+      try {
+        savedTheme = localStorage.getItem("571-theme") || "dark";
+      } catch (e) {}
+      applyTheme(savedTheme);
+      themeToggle.addEventListener("click", () => {
+        let mode = document.body.classList.contains("light") ? "dark" : "light";
+        applyTheme(mode);
+        try {
+          localStorage.setItem("571-theme", mode);
+        } catch (e) {}
+      });
+      // Uzbek / Russian interface text switch. Product names and prices remain unchanged.
+      const translations = {
+        "Bosh sahifa": "Главная",
+        Menyu: "Меню",
+        "Biz haqimizda": "О нас",
+        "Yetkazib berish": "Доставка",
+        Galereya: "Галерея",
+        Filiallar: "Филиалы",
+        Aloqa: "Контакты",
+        Savat: "Корзина",
+        "Mazali lahzalar shu yerdan boshlanadi":
+          "Вкусные моменты начинаются здесь",
+        "TA'MNI": "ПОЧУВСТВУЙ",
+        "HIS QIL.": "ВКУС.",
+        "571 BILAN.": "ВМЕСТЕ С 571.",
+        "Yangi tayyorlangan taomlar, o‘ziga xos ta'm va yoqimli kayfiyat. Sevimli taomingizni tanlang — qolganini bizga qo‘ying.":
+          "Свежие блюда, особенный вкус и отличное настроение. Выберите любимое блюдо — остальное доверьте нам.",
+        "MENYUNI KO'RISH ↗": "СМОТРЕТЬ МЕНЮ ↗",
+        "BIZ HAQIMIZDA": "О НАС",
+        "Yangi tayyorlanadi": "Готовим для вас",
+        "Yaxshi ta'm. Yaxshi kayfiyat.": "Яркий вкус. Отличное настроение.",
+        "Ko'p tanlanadiganlar": "ЧАСТО ВЫБИРАЮТ",
+        MENYU: "МЕНЮ",
+        HITLARI: "ХИТЫ",
+        "BARCHA TAOMLARNI KO'RISH ↗": "СМОТРЕТЬ ВСЁ МЕНЮ ↗",
+        "Bizning farqimiz": "НАШЕ ОТЛИЧИЕ",
+        "ODDIY TAOM EMAS.": "ЭТО НЕ ПРОСТО ЕДА.",
+        "BU — 571.": "ЭТО — 571.",
+        "BIZNI TANING ↗": "УЗНАТЬ О НАС ↗",
+        "Mehmonlarimiz fikri": "ОТЗЫВЫ ГОСТЕЙ",
+        "YAXSHI TA'M": "ХОРОШИЙ ВКУС",
+        "ESDA QOLADI.": "ЗАПОМИНАЕТСЯ.",
+        "Bizning muhit": "НАША АТМОСФЕРА",
+        "MAZALI TANLOV.": "ВКУСНЫЙ ВЫБОР.",
+        Barchasi: "Все",
+        Burgerlar: "Бургеры",
+        "Lavash va doner": "Лаваш и донер",
+        Garnirlar: "Закуски",
+        Ichimliklar: "Напитки",
+        "Taom nomini qidiring...": "Найти блюдо...",
+        "Taomni tanlang": "Выберите блюдо",
+        "Ma'lumot kiriting": "Введите данные",
+        "Telegramga yuboring": "Отправьте в Telegram",
+        "Barcha filiallar": "Все филиалы",
+        "Buyurtma berish": "Оформить заказ",
+        "SAVATGA QO‘SHISH": "В КОРЗИНУ",
+        BATAFSIL: "ПОДРОБНЕЕ",
+        "Bosh sahifaga qaytish": "Вернуться на главную",
+      };
+      // Reliable Uzbek / Russian switch: keep original text so both directions work without reload.
+      let currentLang = "uz";
+      const langToggle = $("#langToggle");
+      const originalTextNodes = new WeakMap();
+      const originalAttributes = new WeakMap();
+      function translatePage(lang) {
+        currentLang = lang;
+        const roots = [
+          document.querySelector("main"),
+          document.querySelector(".header"),
+          document.querySelector(".footer"),
+        ].filter(Boolean);
+        roots.forEach((root) => {
+          const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+          const nodes = [];
+          while (walker.nextNode()) nodes.push(walker.currentNode);
+          nodes.forEach((node) => {
+            if (!originalTextNodes.has(node))
+              originalTextNodes.set(node, node.nodeValue);
+            const original = originalTextNodes.get(node);
+            let value = original;
+            if (lang === "ru")
+              Object.keys(translations).forEach((key) => {
+                if (value.includes(key))
+                  value = value.split(key).join(translations[key]);
+              });
+            node.nodeValue = value;
+          });
+          root
+            .querySelectorAll("input,textarea,[aria-label],[title]")
+            .forEach((el) => {
+              ["placeholder", "aria-label", "title"].forEach((attr) => {
+                if (!el.hasAttribute(attr)) return;
+                let saved = originalAttributes.get(el);
+                if (!saved) {
+                  saved = {};
+                  originalAttributes.set(el, saved);
+                }
+                if (saved[attr] === undefined)
+                  saved[attr] = el.getAttribute(attr);
+                let value = saved[attr];
+                if (
+                  lang === "ru" &&
+                  attr === "placeholder" &&
+                  value === "Taom nomini qidiring..."
+                )
+                  value = "Найти блюдо...";
+                if (
+                  lang === "ru" &&
+                  attr === "aria-label" &&
+                  value === "Tilni almashtirish"
+                )
+                  value = "Сменить язык";
+                el.setAttribute(attr, value);
+              });
+            });
+        });
+        if (langToggle) {
+          langToggle.textContent = lang === "uz" ? "RU" : "UZ";
+          langToggle.setAttribute(
+            "aria-label",
+            lang === "uz" ? "Русский язык" : "O‘zbek tili",
+          );
+        }
+        const searchBox = $("#searchFood");
+        if (searchBox)
+          searchBox.placeholder =
+            lang === "ru" ? "Найти блюдо..." : "Taom nomini qidiring...";
+        const caption = $("#loader .loader-caption");
+        if (caption)
+          caption.textContent =
+            lang === "ru" ? "ВКУСНО. СТИЛЬНО. 571." : "MAZALI. USLUBLI. 571.";
+        document.documentElement.lang = lang;
+        try {
+          localStorage.setItem("571-language", lang);
+        } catch (e) {}
+      }
+      function setLanguage(lang) {
+        translatePage(lang);
+      }
+      if (langToggle) {
+        langToggle.addEventListener("click", () =>
+          setLanguage(currentLang === "uz" ? "ru" : "uz"),
+        );
+      }
+      try {
+        const savedLanguage = localStorage.getItem("571-language");
+        if (savedLanguage === "ru") translatePage("ru");
+      } catch (e) {}
+      // Scroll progress indicator
+      function updateProgress() {
+        let max = document.documentElement.scrollHeight - innerHeight;
+        $("#scrollProgress").style.width =
+          (max > 0 ? (scrollY / max) * 100 : 0) + "%";
+      }
+      window.addEventListener("scroll", updateProgress, { passive: true });
+      renderHome();
+      renderMenu();
+      renderCart();
+      // Branded 3-second intro. The percentage animation and hide time are synchronized.
+      const loaderStart = performance.now();
+      const loaderTimer = setInterval(() => {
+        let pct = Math.min(
+          100,
+          Math.round(((performance.now() - loaderStart) / 3000) * 100),
+        );
+        $("#loaderPercent").textContent = pct + "%";
+        $("#loader .loadbar i").style.width = pct + "%";
+        if (pct >= 100) clearInterval(loaderTimer);
+      }, 30);
+      setTimeout(() => {
+        $("#loaderPercent").textContent = "100%";
+        $("#loader .loadbar i").style.width = "100%";
+        $("#loader").classList.add("hide");
+        document.body.classList.remove("lock");
+      }, 3000);
+
+      // Extra motion effects (unique names to avoid collisions with the base script)
+      const ultraCards = document.querySelectorAll(".sig-card,.rohat-image");
+      ultraCards.forEach((card) => {
+        card.addEventListener("pointermove", (e) => {
+          if (window.innerWidth < 850) return;
+          const r = card.getBoundingClientRect();
+          const x = (e.clientX - r.left) / r.width - 0.5,
+            y = (e.clientY - r.top) / r.height - 0.5;
+          card.style.transform = `perspective(900px) rotateY(${x * 4}deg) rotateX(${-y * 4}deg)`;
+        });
+        card.addEventListener("pointerleave", () => {
+          card.style.transform = "";
+        });
+      });
+      document.querySelectorAll(".motion-cta,.final-call>a").forEach((link) => {
+        link.addEventListener("pointerenter", () => {
+          link.style.letterSpacing = "2.8px";
+        });
+        link.addEventListener("pointerleave", () => {
+          link.style.letterSpacing = "";
+        });
+      });
+    </script>
+    <script>
+      // V4 motion: reveal, scroll progress, subtle cursor light and card tilt.
+      (() => {
+        const d = document,
+          body = d.body;
+        const progress = d.createElement("div");
+        progress.className = "v4-progress";
+        body.appendChild(progress);
+        const glow = d.createElement("div");
+        glow.className = "v4-glow";
+        body.appendChild(glow);
+        const revealTargets = d.querySelectorAll(
+          "main section, .v4-world, .v4-lab, .menu-card, .food-card, .sig-card, .feature-card",
+        );
+        revealTargets.forEach((el, i) => {
+          el.classList.add("v4-reveal");
+          el.style.transitionDelay = (i % 4) * 65 + "ms";
+        });
+        if ("IntersectionObserver" in window) {
+          const io = new IntersectionObserver(
+            (entries) =>
+              entries.forEach((e) => {
+                if (e.isIntersecting) {
+                  e.target.classList.add("v4-in");
+                  io.unobserve(e.target);
+                }
+              }),
+            { threshold: 0.08, rootMargin: "0px 0px -35px 0px" },
+          );
+          revealTargets.forEach((el) => io.observe(el));
+        } else revealTargets.forEach((el) => el.classList.add("v4-in"));
+        let ticking = false;
+        function onScroll() {
+          if (ticking) return;
+          ticking = true;
+          requestAnimationFrame(() => {
+            let max = d.documentElement.scrollHeight - innerHeight;
+            progress.style.width = (max > 0 ? (scrollY / max) * 100 : 0) + "%";
+            let h = d.querySelector(".header");
+            if (h) h.classList.toggle("v4-scrolled", scrollY > 35);
+            ticking = false;
+          });
+        }
+        addEventListener("scroll", onScroll, { passive: true });
+        onScroll();
+        if (matchMedia("(pointer:fine)").matches) {
+          addEventListener(
+            "pointermove",
+            (e) => {
+              glow.style.left = e.clientX + "px";
+              glow.style.top = e.clientY + "px";
+            },
+            { passive: true },
+          );
+          d.querySelectorAll(".v4-tile,.sig-card,.rohat-image").forEach(
+            (card) => {
+              card.addEventListener("pointermove", (e) => {
+                let r = card.getBoundingClientRect(),
+                  x = (e.clientX - r.left) / r.width - 0.5,
+                  y = (e.clientY - r.top) / r.height - 0.5;
+                card.style.transform = `perspective(850px) rotateY(${x * 5}deg) rotateX(${-y * 5}deg) translateY(-5px)`;
+              });
+              card.addEventListener(
+                "pointerleave",
+                () => (card.style.transform = ""),
+              );
+            },
+          );
+        }
+        d.querySelectorAll(".v4-pill").forEach((a) =>
+          a.addEventListener("click", () => {
+            let menu = d.querySelector("#menu");
+            if (menu) menu.scrollIntoView({ behavior: "smooth" });
+          }),
+        );
+      })();
+    </script>
+
+    <style id="571-media-reliability">
+      /* Keep media areas visually complete if a remote asset is temporarily unavailable. */
+      .v4-world,
+      .v4-tile-a,
+      .v4-tile-b,
+      .v4-tile-c {
+        background-color: #18231d;
+      }
+      .media-fallback {
+        background-color: #26352b !important;
+        object-fit: contain !important;
+        padding: 12px;
+      }
+      video.media-fallback {
+        object-fit: cover !important;
+        padding: 0 !important;
+      }
+    </style>
+    <script id="571-media-reliability-js">
+      (() => {
+        const burgerFallback =
+          "data:image/svg+xml;charset=UTF-8," +
+          encodeURIComponent(`
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 650">
+    <defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#26392e"/><stop offset="1" stop-color="#111a15"/></linearGradient><linearGradient id="bun" x2="0" y2="1"><stop stop-color="#ffc66c"/><stop offset="1" stop-color="#c66a27"/></linearGradient></defs>
+    <rect width="900" height="650" fill="url(#bg)"/><circle cx="720" cy="110" r="190" fill="#ff7138" opacity=".12"/><ellipse cx="450" cy="500" rx="300" ry="34" fill="#050806" opacity=".5"/>
+    <path d="M190 350c0-124 116-210 260-210s260 86 260 210H190Z" fill="url(#bun)" stroke="#8b471d" stroke-width="12"/><g fill="#ffe4a3"><ellipse cx="350" cy="235" rx="9" ry="5"/><ellipse cx="430" cy="190" rx="9" ry="5"/><ellipse cx="520" cy="235" rx="9" ry="5"/><ellipse cx="590" cy="285" rx="9" ry="5"/><ellipse cx="280" cy="290" rx="9" ry="5"/></g>
+    <path d="M180 360q55-45 110 0t110 0t110 0t110 0t110 0" fill="none" stroke="#5d9b42" stroke-width="34" stroke-linecap="round"/><path d="M190 395h520l-28 56H218Z" fill="#f1b832"/><path d="M210 455q240-55 480 0l-25 58H235Z" fill="#60311e"/><path d="M195 515q255 75 510 0l-28 38q-225 65-454 0Z" fill="url(#bun)" stroke="#8b471d" stroke-width="9"/>
+    <text x="450" y="610" text-anchor="middle" fill="#f6eee1" font-family="Arial,sans-serif" font-size="24" font-weight="700" letter-spacing="7">571 BURGER</text>
+  </svg>`);
+        function fixImage(img) {
+          if (!img || img.dataset.fallbackApplied === "1") return;
+          img.dataset.fallbackApplied = "1";
+          img.classList.add("media-fallback");
+          img.src = burgerFallback;
+        }
+        document.addEventListener(
+          "error",
+          (e) => {
+            const el = e.target;
+            if (el && el.tagName === "IMG") fixImage(el);
+            if (el && el.tagName === "VIDEO") {
+              el.classList.add("media-fallback");
+              el.pause?.();
+              el.removeAttribute("autoplay");
+              el.style.background =
+                "radial-gradient(circle at 70% 20%,#6b4728,#17251d 65%)";
+              if (el.poster) el.poster = burgerFallback;
+            }
+          },
+          true,
+        );
+        // Probe CSS background photos too; replace only failed URLs with a rich gradient.
+        function checkBackgrounds() {
+          document
+            .querySelectorAll(".v4-world,.v4-tile-a,.v4-tile-b,.v4-tile-c")
+            .forEach((el) => {
+              const bg = getComputedStyle(el).backgroundImage;
+              const match = bg.match(/url\((.*?)\)/i);
+              if (!match) return;
+              const imageUrl = match[1].replace(/^['\"]|['\"]$/g, "");
+              const probe = new Image();
+              probe.onerror = () => {
+                el.style.backgroundImage =
+                  "linear-gradient(135deg,#26392e,#111a15 70%,#442719)";
+              };
+              probe.src = imageUrl;
+            });
+        }
+        if (document.readyState === "loading")
+          document.addEventListener("DOMContentLoaded", checkBackgrounds, {
+            once: true,
+          });
+        else checkBackgrounds();
+      })();
+    </script>
+  </body>
+</html>
