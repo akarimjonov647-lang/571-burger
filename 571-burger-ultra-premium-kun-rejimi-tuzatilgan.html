@@ -1,21 +1,16 @@
-<!doctype html>
+<!DOCTYPE html>
+
 <html lang="uz">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <meta name="theme-color" content="#11110f" />
-    <meta
-      name="description"
-      content="571 Burger — menyu, taomlar va buyurtma."
-    />
-    <title>571 Burger | Ta'mni his qil</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Oswald:wght@400;500;600;700&display=swap"
-      rel="stylesheet"
-    />
-    <style>
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<meta content="#11110f" name="theme-color"/>
+<meta content="571 Burger — menyu, taomlar va buyurtma." name="description"/>
+<title>571 Burger | Ta'mni his qil</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Oswald:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<style>
       :root {
         --bg: #121817;
         --panel: #1b2421;
@@ -245,6 +240,10 @@
         }
       }
       .hero {
+        background-image: url("https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=1600&q=90");
+        background-size: min(62vw, 760px) auto;
+        background-repeat: no-repeat;
+        background-position: right 10% center;
         min-height: calc(100svh - 78px);
         position: relative;
         display: flex;
@@ -2733,8 +2732,7 @@
             rgba(12, 21, 17, 0.72) 58%,
             rgba(8, 13, 11, 0.28)
           ),
-          url("https://images.pexels.com/photos/1639557/pexels-photo-1639557.jpeg?auto=compress&cs=tinysrgb&w=1800")
-            center/cover;
+          linear-gradient(125deg, #071109 0%, #123d1c 58%, #071109 100%);
         border: 1px solid #d2dfb322;
         display: flex;
         align-items: center;
@@ -2913,14 +2911,14 @@
         background: linear-gradient(0deg, #080d0bea, rgba(8, 13, 11, 0.05) 80%);
       }
       .v4-tile-a {
-        background-image: url("https://images.pexels.com/photos/1639557/pexels-photo-1639557.jpeg?auto=compress&cs=tinysrgb&w=900");
+        background-image: url("https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=1800&q=90");
       }
       .v4-tile-b {
-        background-image: url("https://images.pexels.com/photos/1639557/pexels-photo-1639557.jpeg?auto=compress&cs=tinysrgb&w=900");
+        background-image: url("https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1600&q=85");
         background-color: #2a3529;
       }
       .v4-tile-c {
-        background-image: url("https://images.pexels.com/photos/1639557/pexels-photo-1639557.jpeg?auto=compress&cs=tinysrgb&w=900");
+        background-image: url("https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=1600&q=85");
       }
       .v4-tile span {
         font-size: 10px;
@@ -3049,11 +3047,59 @@
             rgba(8, 13, 11, 0.92),
             rgba(12, 21, 17, 0.58)
           ),
-          url("https://images.pexels.com/photos/1639557/pexels-photo-1639557.jpeg?auto=compress&cs=tinysrgb&w=1800");
+          url("");
       }
-    </style>
+    
+/* 571 PHOTO-FIRST VISUAL REFRESH */
+:root{
+  --bg:#07130d!important;--panel:#101f16!important;--panel2:#172a1c!important;
+  --white:#f6f8ef!important;--muted:#b9c7b8!important;
+  --orange:#12c94b!important;--gold:#e8f33a!important;--green:#24d45b!important;
+  --line:#d8f0d522!important;--cream:#eef2e5!important;--deep:#050d08!important;
+}
+::selection{background:#b6e82e;color:#061109}
+body{background:radial-gradient(ellipse at 80% 0%,#12331d 0%,#07130d 48%,#050b07 100%)}
+.header{background:rgba(5,14,8,.92)!important;backdrop-filter:blur(18px);border-bottom:1px solid #c9ed452c!important}
+.btn,.cart-trigger,.order-float,.primary-btn{background:linear-gradient(115deg,#08b943,#b6e82e)!important;color:#071109!important;box-shadow:0 12px 30px #18c94a2e!important}
+.btn:hover,.cart-trigger:hover,.order-float:hover,.primary-btn:hover{transform:translateY(-4px) scale(1.035)!important;box-shadow:0 18px 42px #36df6a55!important}
+/* Hero photo: the previous background shorthand hid the photo. This real image layer fixes it. */
+.hero{min-height:clamp(620px,calc(100svh - 78px),900px)!important;background:#07130d!important;isolation:isolate}
+.hero-photo{position:absolute;z-index:0;right:3.5%;top:8%;bottom:8%;width:min(55%,850px);border-radius:34px;overflow:hidden;background:linear-gradient(145deg,#f5f4e9,#dfe8d6);box-shadow:0 35px 90px #0009,0 0 0 1px #d8ef8a44;transform:rotate(1deg)}
+.hero-photo:before{content:"571 • ORIGINAL MENU";position:absolute;z-index:2;left:22px;top:22px;padding:9px 13px;border-radius:30px;background:#07130de8;color:#e8f33a;font-size:10px;font-weight:900;letter-spacing:2px}
+.hero-photo img{width:100%;height:100%;object-fit:contain;padding:clamp(8px,2vw,28px);mix-blend-mode:multiply;transition:transform 1s cubic-bezier(.2,.8,.2,1),filter .7s}
+.hero:hover .hero-photo img{transform:scale(1.075) rotate(-1.5deg);filter:saturate(1.13) contrast(1.04)}
+.hero-shade{z-index:1!important;background:linear-gradient(90deg,#07130d 0%,#07130df5 25%,#07130dbb 48%,#07130d22 78%,#07130d18 100%),linear-gradient(0deg,#07130d55,transparent 35%)!important;pointer-events:none}
+.hero-copy{z-index:3!important;max-width:590px!important;margin-left:8vw!important}
+.hero h1{font-size:clamp(52px,7.2vw,96px)!important;line-height:.91!important;letter-spacing:-1.5px!important;text-shadow:0 12px 42px #0008}
+.hero h1 span{color:#b6e82e!important;text-shadow:0 0 36px #8ddc2944!important}
+.hero-copy p{font-size:clamp(13px,1.2vw,16px)!important;max-width:390px!important;color:#e0e9dc!important}
+/* Product images sit on a clean warm surface that harmonizes with the dark green site. */
+.food-card,.menu-card,.product-card,.sig-card,.experience-card{border:1px solid #c9ed4524!important;background:linear-gradient(150deg,#13271a,#0b1910)!important;border-radius:22px!important;overflow:hidden;transition:transform .35s ease,box-shadow .35s ease,border-color .35s ease!important}
+.food-photo{background:radial-gradient(ellipse at 50% 42%,#fff 0%,#f2f3e9 68%,#dfe8d7 100%)!important;min-height:230px!important;height:clamp(220px,22vw,285px)!important;padding:14px!important;border-bottom:1px solid #b8d69a55}
+.food-photo .product-photo{object-fit:contain!important;mix-blend-mode:multiply;filter:saturate(1.05) contrast(1.03);padding:5px!important}
+.food-card:hover,.menu-card:hover,.product-card:hover{transform:translateY(-10px)!important;border-color:#b6e82eaa!important;box-shadow:0 25px 55px #0009,0 0 28px #22c55e18!important}
+.food-card:hover .product-photo,.menu-card:hover img,.product-card:hover img{transform:scale(1.09) rotate(-1deg)!important;filter:saturate(1.16) contrast(1.07)!important}
+.food-info{background:linear-gradient(145deg,#14271a,#0c1911)!important}
+.tag{background:#e8f33a!important;color:#07130d!important}
+.gallery{gap:16px!important}
+.gallery img{background:linear-gradient(145deg,#f4f5e9,#dfe8d7)!important;padding:12px!important;border:1px solid #c9ed4538!important;border-radius:20px!important;object-fit:contain!important;transition:transform .4s ease,box-shadow .4s ease!important}
+.gallery img:hover{transform:translateY(-7px) scale(1.025)!important;box-shadow:0 22px 48px #0009!important}
+.sig-card,.experience-card{background:#101f16!important}
+.sig-card img,.experience-card img{background:#f1f3e8!important;object-fit:contain!important;mix-blend-mode:normal}
+.section-heading h2,.heading{letter-spacing:-.5px}
+@media(max-width:760px){
+ .hero{min-height:760px!important;align-items:flex-start!important;padding-top:90px!important}
+ .hero-photo{top:auto;bottom:22px;left:5%;right:5%;width:90%;height:310px;border-radius:24px;transform:none}
+ .hero-copy{margin:0 7vw!important;padding:28px 0 0!important}
+ .hero h1{font-size:clamp(48px,13vw,76px)!important}
+ .hero-shade{background:linear-gradient(180deg,#07130d 0%,#07130df2 36%,#07130d88 58%,#07130d18 100%)!important}
+ .food-photo{height:205px!important;min-height:205px!important}
+ .gallery{grid-template-columns:1fr 1fr!important;grid-template-rows:auto!important}
+ .gallery img:first-child{grid-row:auto!important;grid-column:span 2!important;height:230px!important}
+}
 
-    <style id="571-mobile-polish">
+</style>
+<style id="571-mobile-polish">
       /* Mobile-first refinement layer: keeps the original site and its features intact. */
       :root {
         --mobile-card-radius: 18px;
@@ -3226,8 +3272,7 @@
         }
       }
     </style>
-
-    <style id="571-v6-mobile-and-brand-polish">
+<style id="571-v6-mobile-and-brand-polish">
       /* Brand typography + mobile layout refinements for the existing 571 site */
       .brand-wordmark {
         display: flex;
@@ -3510,447 +3555,603 @@
         }
       }
     </style>
-  </head>
-  <body class="lock">
-    <div class="loader" id="loader">
-      <div class="loader-inner">
-        <div class="loader-orbit">
-          <svg class="loader-mark" viewBox="0 0 120 120">
-            <defs>
-              <linearGradient id="lg" x1="0" y1="0" x2="1" y2="1">
-                <stop stop-color="#ffb15c" />
-                <stop offset="1" stop-color="#e64d2e" />
-              </linearGradient>
-            </defs>
-            <path d="M60 5 108 32v56L60 115 12 88V32Z" fill="url(#lg)" />
-            <path
-              d="M60 15 98 37v46L60 105 22 83V37Z"
-              fill="#14201b"
-              stroke="#f8d69b"
-              stroke-width="2"
-            />
-            <path d="M34 34h52M34 86h52" stroke="#f8d69b" stroke-width="3" />
-            <text
-              x="60"
-              y="70"
-              text-anchor="middle"
-              fill="#fff4df"
-              font-family="Oswald"
-              font-size="35"
-              font-weight="700"
-            >
-              571
-            </text>
-          </svg>
-        </div>
-        <div class="loader-name">571 <span>ROHAT</span></div>
-        <div class="loader-caption">TAM VAQTIDA. TAM MAZALI.</div>
-        <div class="loadbar"><i></i></div>
-        <div class="loader-percent" id="loaderPercent">0%</div>
-      </div>
-    </div>
-    <div class="scroll-progress" id="scrollProgress"></div>
-    <a
-      class="floating-order"
-      href="https://t.me/Bekw_72"
-      target="_blank"
-      rel="noopener"
-      aria-label="Telegram orqali bog‘lanish"
-      ><span>↗</span><b>BUYURTMA</b></a
-    >
-    <div class="noise"></div>
-    <header class="header">
-      <a
-        href="#"
-        class="brand brand-wordmark"
-        data-page="home"
-        aria-label="571 Burger bosh sahifa"
-      >
-        <span class="brand-571">571</span><strong>BURGER<span>.</span></strong>
-      </a>
-      <nav class="nav" id="nav">
-        <button class="active" data-page="home">Bosh sahifa</button
-        ><button data-page="menu">Menyu</button
-        ><button data-page="about">Biz haqimizda</button
-        ><button data-page="delivery">Yetkazib berish</button
-        ><button data-page="gallery">Galereya</button
-        ><button data-page="branches">Filiallar</button
-        ><button data-page="contact">Aloqa</button>
-      </nav>
-      <div class="header-right">
-        <button
-          class="utility-btn"
-          id="langToggle"
-          aria-label="Tilni almashtirish"
-        >
-          RU</button
-        ><button
-          class="utility-btn theme-btn"
-          id="themeToggle"
-          aria-label="Tun va kun rejimi"
-        >
-          ☼</button
-        ><button class="cart-trigger" id="openCart">
-          Savat <span class="count" id="cartCount">0</span></button
-        ><button
-          class="mobile-trigger"
-          id="mobileTrigger"
-          aria-label="Menyuni ochish"
-        >
+<style id="571-original-brand-refresh">
+      :root {
+        --bg: #0c120e;
+        --panel: #151f18;
+        --panel2: #202d22;
+        --white: #f7f8ef;
+        --muted: #b9c5b7;
+        --orange: #13b832;
+        --gold: #ffe52b;
+        --line: #d9f2d526;
+        --green: #18c43b;
+        --cream: #f5f7e9;
+        --deep: #070c08;
+      }
+      body {
+        background: radial-gradient(ellipse at 78% 0%, #12351b 0%, transparent 38%), var(--bg);
+      }
+      .header {
+        background: rgba(7, 15, 9, .88);
+        border-bottom: 1px solid #19bd3b55;
+      }
+      .header-571-logo {
+        width: 112px;
+        height: 58px;
+        object-fit: contain;
+        background: #fff;
+        border-radius: 8px;
+        padding: 3px 5px;
+        box-shadow: 0 5px 22px #00b92d22;
+      }
+      .brand-wordmark { gap: 0; }
+      .brand-wordmark strong { display: none; }
+      .original-571-logo {
+        display: block;
+        width: 112px;
+        height: 112px;
+        object-fit: contain;
+        border-radius: 14px;
+        background: #fff;
+        padding: 3px;
+        box-shadow: 0 12px 35px #00c32f30;
+      }
+      .loader-orbit {
+        width: 148px;
+        height: 148px;
+        border-color: #ffe52b88;
+        background: #ffffff08;
+      }
+      .loader-name span { color: #ffe52b; }
+      .loadbar i { background: linear-gradient(90deg, #00b92e, #ffe52b); }
+      .scroll-progress { background: linear-gradient(90deg, #00b92e, #ffe52b); }
+      .hero h1 span,
+      .heading em,
+      .inner-hero h1 span {
+        background: linear-gradient(100deg, #00c52e, #8ce72c 58%, #ffe52b);
+        background-clip: text;
+        -webkit-background-clip: text;
+        color: transparent;
+        text-shadow: none;
+      }
+      .eyebrow, .kicker, .price, .stats b, .feature b { color: #d9f52d; }
+      .btn, .floating-order {
+        background: linear-gradient(135deg, #00bd31, #078a28);
+        color: #fff;
+        box-shadow: 0 12px 30px #00a82c35;
+      }
+      .btn:hover, .floating-order:hover {
+        box-shadow: 0 16px 38px #00bd3155;
+      }
+      .marquee { background: #d9ef28; color: #10180d; }
+      .tag, .branch-badge { background: #e6f52c; color: #17200d; }
+      .food-card, .feature, .step, .contact-card, .branch, .review {
+        border-color: #36c9572c;
+      }
+      .food-card:hover, .branch:hover { border-color: #19c943aa; }
+      .filter.active, .filter:hover, .add:hover {
+        background: #08ad32;
+        border-color: #08ad32;
+      }
+      .utility-btn { border-color: #37c95766; }
+      .hero-shade {
+        background: linear-gradient(90deg, #08110beF 0%, #0c160edb 35%, #0c160e35 85%),
+          linear-gradient(0deg, #0c120e 0%, transparent 32%, #0003);
+      }
+      .loader { background: radial-gradient(ellipse at center, #17351d 0%, #0c120e 60%, #060a07 100%); }
+      .modal, .cart { border-color: #28c64b55; }
+      .field input:focus, .field textarea:focus, .field select:focus { border-color: #16c33d; }
+      .toast { border: 1px solid #0a9f2c; }
+      body.light {
+        --orange: #079b2b;
+        --gold: #9bb900;
+        --line: #174b2425;
+        background: radial-gradient(ellipse at 80% 0%, #d7f0d455, transparent 38%), #f5f8ef;
+      }
+      body.light .header { border-bottom-color: #0b9d3155; }
+      body.light .btn, body.light .floating-order { color: #fff; }
+      @media (max-width: 600px) {
+        .header-571-logo { width: 82px; height: 46px; }
+        .original-571-logo { width: 92px; height: 92px; }
+        .loader-orbit { width: 126px; height: 126px; }
+        .floating-order { right: 12px; bottom: 12px; padding: 11px 14px; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .original-571-logo { animation: none !important; }
+      }
+    </style>
+<style id="571-hover-edition">
+
+/* 571 BURGER — fresh lime / sunshine palette + richer interaction */
+:root{
+  --bg:#101713; --panel:#19231c; --panel2:#243329;
+  --white:#f7f8ef; --muted:#b7c2b5;
+  --orange:#29c957; --gold:#e8f34a; --green:#35d66b;
+  --line:#e8f34a2b; --cream:#edf3df; --deep:#090f0b;
+  --shadow:0 28px 90px #000b;
+}
+body{background:radial-gradient(ellipse at 82% 0%,#24452c 0%,transparent 34%),radial-gradient(ellipse at 5% 55%,#183322 0%,transparent 32%),var(--bg)}
+::selection{background:#e8f34a;color:#101713}
+.header{background:rgba(8,17,11,.88);border-bottom:1px solid #35d66b55;box-shadow:0 12px 40px #0005}
+.brand svg,.header-571-logo{filter:drop-shadow(0 5px 18px #35d66b55)}
+.brand strong span,.footer .brand strong span{color:#e8f34a}
+.nav button{transition:color .25s,transform .25s,text-shadow .25s}
+.nav button:hover{color:#e8f34a;transform:translateY(-2px);text-shadow:0 0 18px #e8f34a77}
+.nav button:after{height:3px;background:linear-gradient(90deg,#35d66b,#e8f34a);box-shadow:0 0 12px #35d66b88}
+.btn{background:linear-gradient(115deg,#20bd50,#a9e83e);color:#07120a;border:1px solid #baff8a88;box-shadow:0 12px 32px #26cf5a35;transition:transform .28s cubic-bezier(.2,.8,.2,1),box-shadow .28s,filter .28s}
+.btn:hover{transform:translateY(-4px) scale(1.035);filter:saturate(1.2) brightness(1.08);box-shadow:0 18px 42px #35d66b66,0 0 0 5px #35d66b18}
+.btn:active,.add:active,.utility-btn:active{transform:translateY(1px) scale(.97)}
+.btn.outline{background:transparent;color:#e8f34a;border-color:#e8f34a88}
+.btn.outline:hover{background:#e8f34a;color:#101713;box-shadow:0 12px 30px #e8f34a35}
+.utility-btn,.cart-trigger,.mobile-trigger{border-color:#35d66b70;transition:transform .25s,background .25s,color .25s,box-shadow .25s}
+.utility-btn:hover,.cart-trigger:hover,.mobile-trigger:hover{background:#35d66b;color:#07120a;transform:translateY(-3px) rotate(-3deg);box-shadow:0 8px 24px #35d66b55}
+.hero{background:#0b160e}
+.hero-video{filter:brightness(.72) saturate(.9)}
+.hero-shade{background:linear-gradient(90deg,#0b160e 0%,#0b160ee8 28%,#0b160e48 78%),linear-gradient(0deg,#101713,transparent 30%,#0003)}
+.hero h1 span,.heading em,.inner-hero h1 span{color:#e8f34a;text-shadow:0 8px 42px #e8f34a30}
+.eyebrow,.kicker{color:#e8f34a}
+.eyebrow:before{background:#35d66b}
+.marquee{background:linear-gradient(100deg,#35d66b,#e8f34a);color:#0c180e}
+.marquee i{color:#fff}
+.food-card,.sig-card,.step,.contact-card,.review,.feature,.experience-card{border:1px solid #35d66b2b;transition:transform .38s cubic-bezier(.2,.8,.2,1),border-color .3s,box-shadow .35s,background .3s;will-change:transform}
+.food-card{background:linear-gradient(145deg,#223329,#142219);box-shadow:0 12px 38px #0003;position:relative;isolation:isolate}
+.food-card:before,.sig-card:before,.step:before,.contact-card:before,.review:before,.feature:before{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(125deg,#35d66b18,transparent 42%,#e8f34a12);opacity:0;transition:opacity .35s;pointer-events:none}
+.food-card:hover,.sig-card:hover,.step:hover,.contact-card:hover,.review:hover,.feature:hover,.experience-card:hover{transform:translateY(-9px);border-color:#e8f34a99;box-shadow:0 24px 55px #0007,0 0 28px #35d66b1c}
+.food-card:hover:before,.sig-card:hover:before,.step:hover:before,.contact-card:hover:before,.review:hover:before,.feature:hover:before{opacity:1}
+.food-card img,.food-photo img{transition:transform .65s cubic-bezier(.2,.8,.2,1),filter .45s}
+.food-card:hover img,.food-card:hover .food-photo img{transform:scale(1.075) rotate(-1deg);filter:saturate(1.13) contrast(1.04)}
+.tag{background:#e8f34a;color:#111a12;box-shadow:0 5px 18px #e8f34a35}
+.price,.stats b,.feature b{color:#e8f34a}
+.add,.filter{transition:transform .25s,background .25s,border-color .25s,color .25s,box-shadow .25s}
+.add:hover,.filter.active,.filter:hover{background:#35d66b;color:#07120a;border-color:#35d66b;transform:translateY(-3px);box-shadow:0 8px 22px #35d66b3d}
+.filter:hover{letter-spacing:.3px}
+.promo{background:linear-gradient(120deg,#1b3324,#111b14);border-block:1px solid #35d66b35}
+.promo-media,.promo-text{transition:transform .35s}
+.promo:hover .promo-media{transform:scale(1.015)}
+.promo-text h2 span{color:#e8f34a}
+.inner-hero{background:radial-gradient(ellipse at 80% 20%,#35d66b20,transparent 42%),#142219}
+.footer{background:#080f0b;border-top:1px solid #35d66b35}
+.footer a{transition:color .2s,transform .2s}
+.footer a:hover{color:#e8f34a;transform:translateX(4px)}
+.experience-card{overflow:hidden}
+.experience-card img{transition:transform .75s cubic-bezier(.2,.8,.2,1),filter .5s}
+.experience-card:hover img{transform:scale(1.09);filter:saturate(1.18)}
+.experience-card:after{background:linear-gradient(0deg,#08120beF,transparent 82%)}
+.floating-order{transition:transform .3s,box-shadow .3s}
+.floating-order:hover{transform:translateY(-5px) scale(1.04);box-shadow:0 16px 40px #35d66b55}
+.cart-line,.modal,.toast{border-color:#35d66b40}
+.cart-trigger:hover{border-color:#e8f34a}
+.loader{background:radial-gradient(circle at center,#183322,#080e0a 68%)}
+.loadbar:after{background:linear-gradient(90deg,#35d66b,#e8f34a)}
+.loader-name{color:#e8f34a}
+.reveal{transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
+button:focus-visible,a:focus-visible{outline:3px solid #e8f34a;outline-offset:4px}
+@media(hover:none){.food-card:hover,.sig-card:hover,.step:hover,.contact-card:hover,.review:hover,.feature:hover,.experience-card:hover{transform:none}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition-duration:.01ms!important;animation-duration:.01ms!important}}
+</style>
+
+<style id="571-real-photo-refresh">
+.food-photo{position:relative;min-height:220px;height:clamp(205px,22vw,270px);overflow:hidden;background:#f7f7f2;border-radius:18px 18px 0 0;display:grid;place-items:center;padding:10px}
+.food-photo .product-photo{width:100%;height:100%;max-width:100%;object-fit:contain;display:block;transition:transform .65s cubic-bezier(.2,.8,.2,1),filter .45s}
+.food-card:hover .product-photo{transform:scale(1.09) rotate(-1deg);filter:saturate(1.12)}
+.food-photo .tag{z-index:2;position:absolute;left:14px;top:14px}
+.food-photo .fav{z-index:2;position:absolute;right:14px;top:14px}
+.food-card{overflow:hidden}
+.food-info{position:relative}
+.product-modal #detailImage{width:100%;max-height:340px;object-fit:contain;background:#f7f7f2;border-radius:16px;margin-bottom:16px}
+.experience-card img,.sig-card img,.rohat-image img,.gallery img{object-fit:contain;background:#f7f7f2}
+.experience-card img,.sig-card img,.rohat-image img{width:100%;height:100%;transition:transform .7s ease}
+.experience-card:hover img,.sig-card:hover img,.rohat-image:hover img{transform:scale(1.06)}
+.gallery img{width:100%;height:240px;object-fit:contain;border-radius:18px;padding:8px;transition:transform .45s,box-shadow .45s}
+.gallery img:hover{transform:scale(1.04);box-shadow:0 18px 45px #0008}
+.hero{background-color:#0b120d;background-blend-mode:normal}
+.hero-shade{background:linear-gradient(90deg,#071009f8 0%,#0b160de8 34%,#0b160d35 100%),linear-gradient(0deg,#0b120d 0%,transparent 32%,#0003)}
+@media(max-width:700px){.hero{background-size:100% auto;background-position:center bottom 8%;}.food-photo{height:190px;min-height:190px}.gallery img{height:170px}}
+</style>
+
+
+<style id="571-real-photo-experience">
+  /* Real 571 menu photography: make the previously empty cinematic panel visible. */
+  .motion-banner{background:#09110c;min-height:620px;box-shadow:0 28px 90px #0008;border:1px solid #a4d83226}
+  .motion-video-wrap{overflow:hidden}
+  .motion-video-wrap .motion-hero-photo{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover;object-position:center 48%;opacity:.94;filter:brightness(.76) saturate(1.12) contrast(1.05);animation:571HeroDrift 22s ease-in-out infinite alternate;z-index:0}
+  .motion-video-wrap:after{z-index:1;background:linear-gradient(90deg,rgba(5,13,8,.96) 0%,rgba(5,13,8,.78) 38%,rgba(5,13,8,.18) 100%),linear-gradient(0deg,rgba(5,13,8,.6),transparent 50%)}
+  .motion-banner-copy{max-width:600px;text-shadow:0 3px 24px #0009}
+  .motion-banner-copy h2{font-size:clamp(38px,5.4vw,76px);line-height:.98;letter-spacing:-.035em}
+  .motion-orbit{opacity:.16;pointer-events:none}
+  .product-card img,.menu-card img,.food-card img,.product-image img{width:100%;height:100%;object-fit:cover;transition:transform .65s cubic-bezier(.2,.8,.2,1),filter .5s}
+  .product-card:hover img,.menu-card:hover img,.food-card:hover img{transform:scale(1.075);filter:saturate(1.16) contrast(1.06)}
+  .product-card,.menu-card,.food-card,.sig-card,.experience-card{transition:transform .35s ease,box-shadow .35s ease,border-color .35s ease}
+  .product-card:hover,.menu-card:hover,.food-card:hover,.sig-card:hover{transform:translateY(-8px);box-shadow:0 24px 55px #0008;border-color:#a4dc36a6}
+  .sig-card img{object-fit:cover!important;filter:saturate(1.08) contrast(1.04)}
+  .gallery img{object-fit:cover!important;background:#111!important;padding:0!important;filter:saturate(1.08) contrast(1.04)}
+  .gallery img:hover{transform:scale(1.045) rotate(-.4deg);box-shadow:0 20px 50px #0009}
+  .experience-card img{object-fit:cover!important;opacity:.72}
+  .btn,.motion-cta,.floating-order,.add,.cart-trigger{transition:transform .25s ease,box-shadow .25s ease,filter .25s ease}
+  .btn:hover,.motion-cta:hover,.floating-order:hover,.add:hover{transform:translateY(-4px) scale(1.025);filter:brightness(1.12);box-shadow:0 14px 34px #6ecb3344}
+  @keyframes 571HeroDrift{from{transform:scale(1.02) translateX(0)}to{transform:scale(1.12) translateX(-1.2%)}}
+  @media(max-width:700px){.motion-banner{min-height:500px;margin:42px 14px 70px;padding:30px 22px}.motion-video-wrap .motion-hero-photo{object-position:58% center;opacity:.78}.motion-video-wrap:after{background:linear-gradient(90deg,rgba(5,13,8,.9),rgba(5,13,8,.4)),linear-gradient(0deg,rgba(5,13,8,.65),transparent)}.motion-banner-copy h2{font-size:clamp(38px,11vw,58px)}.motion-orbit{display:none}}
+  @media(prefers-reduced-motion:reduce){.motion-video-wrap .motion-hero-photo{animation:none}}
+</style>
+
+
+<style id="571-cohesive-photo-design">
+:root{--photo-plate:#e9eee4;--photo-edge:rgba(174,224,65,.22);--photo-glow:rgba(72,220,70,.16)}
+html{scroll-behavior:smooth}
+body{background:#07110b;color:#f4f6ef}
+.product-card,.menu-card,.food-card,.sig-card,.experience-card{background:linear-gradient(155deg,#14251a 0%,#0c1710 72%);border:1px solid rgba(173,221,63,.18);border-radius:22px;overflow:hidden;box-shadow:0 14px 38px rgba(0,0,0,.24)}
+.product-card .photo-frame,.menu-card .photo-frame,.food-card .photo-frame{background:radial-gradient(ellipse at 50% 44%,#263b2a 0%,#14251a 58%,#0b160f 100%);padding:12px}
+.product-card img,.menu-card img,.food-card img,.product-image img{background:var(--photo-plate);border-radius:16px;object-fit:contain!important;mix-blend-mode:multiply;display:block;transition:transform .65s cubic-bezier(.2,.8,.2,1),filter .45s;}
+.product-card:hover img,.menu-card:hover img,.food-card:hover img{transform:scale(1.07) rotate(-1deg);filter:saturate(1.14) contrast(1.04)}
+.product-card:hover,.menu-card:hover,.food-card:hover,.sig-card:hover,.experience-card:hover{transform:translateY(-9px);border-color:rgba(178,239,48,.72);box-shadow:0 24px 55px rgba(0,0,0,.48),0 0 28px var(--photo-glow)}
+.motion-banner{background:linear-gradient(135deg,#0b1c10,#07110b 65%,#132519);border:1px solid var(--photo-edge);border-radius:30px;overflow:hidden}
+.motion-video-wrap{background:#0a160e;isolation:isolate}
+.motion-video-wrap .motion-hero-photo{object-fit:contain!important;object-position:center!important;padding:24px;background:radial-gradient(ellipse at center,#243d29 0%,#102117 55%,#09130c 100%);filter:saturate(1.13) contrast(1.04);mix-blend-mode:multiply;opacity:1}
+.motion-video-wrap:after{background:linear-gradient(90deg,rgba(5,13,8,.94) 0%,rgba(5,13,8,.76) 35%,rgba(5,13,8,.06) 100%),linear-gradient(0deg,rgba(5,13,8,.3),transparent 55%)}
+.gallery img,.experience-card img,.sig-card img{background:radial-gradient(ellipse,#e9eee4,#d9e3d5)!important;border:1px solid var(--photo-edge);border-radius:18px;object-fit:contain!important;padding:10px!important}
+button,.btn,a{transition:transform .25s ease,box-shadow .25s ease,background .25s ease,color .25s ease}
+button:hover,.btn:hover{transform:translateY(-3px);box-shadow:0 10px 28px rgba(32,210,70,.22)}
+@media(max-width:700px){.motion-banner{min-height:540px}.motion-video-wrap .motion-hero-photo{padding:10px;object-fit:contain!important}.product-card,.menu-card,.food-card{border-radius:16px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+</style>
+
+
+<style id="571-day-mode-premium-fix">
+/* Premium light/day theme: override dark-only premium layer while preserving layout and effects. */
+body.light{
+ --bg:#f6f3e9!important;--panel:#fffdf6!important;--panel2:#eee9dc!important;
+ --white:#17251b!important;--muted:#647267!important;--line:#233d2b24!important;
+ --cream:#203328!important;--deep:#fffdf6!important;
+ background:radial-gradient(ellipse at 82% 0%,#f4d99a66,transparent 36%),linear-gradient(145deg,#faf8f0,#f0eee4 58%,#e9eee5)!important;
+ color:#17251b!important;
+}
+body.light .header,body.light .mobile-nav,body.light .nav-panel{
+ background:rgba(255,253,246,.91)!important;color:#17251b!important;
+ border-color:#b9c9b6!important;box-shadow:0 10px 35px #263b2812!important;
+}
+body.light .brand,body.light .nav button,body.light .header a,body.light .header button{color:#203328!important}
+body.light .nav button.active,body.light .nav button:hover{color:#087b36!important;background:#e4f1e5!important}
+body.light .hero{background:linear-gradient(115deg,#f6f3e9,#e9efe4)!important}
+body.light .hero-shade{background:linear-gradient(90deg,#f6f3e9 0%,#f6f3e9ed 22%,#f6f3e9a8 48%,#f6f3e922 78%)!important}
+body.light .hero h1,body.light .hero-copy,body.light .hero-copy p{color:#17251b!important;text-shadow:none!important}
+body.light .hero h1 span{color:#078b3c!important;text-shadow:0 4px 22px #078b3c20!important}
+body.light .hero-photo{box-shadow:0 25px 65px #344b3226,0 0 0 1px #5a8b5b35!important}
+body.light .food-card,body.light .menu-card,body.light .product-card,body.light .sig-card,body.light .experience-card,
+body.light .feature,body.light .step,body.light .review,body.light .branch{
+ background:linear-gradient(145deg,#fffef9,#f0f3e9)!important;color:#17251b!important;
+ border:1px solid #cbd9c7!important;box-shadow:0 12px 35px #243d2810!important;
+}
+body.light .food-info,body.light .food-info h3,body.light .food-info strong,body.light .food-info span,
+body.light .section-heading h2,body.light .heading,body.light .page h1,body.light .page h2,body.light .page h3{color:#17251b!important}
+body.light .food-info p,body.light .review p,body.light .page p,body.light .muted{color:#617064!important}
+body.light .food-photo,body.light .gallery img,body.light .sig-card img,body.light .experience-card img{background:radial-gradient(ellipse at center,#fff 0%,#edf2e8 78%,#e1eadf 100%)!important}
+body.light .inner-hero,body.light .v4-world{background-color:#e9eee4!important;color:#17251b!important}
+body.light .footer{background:linear-gradient(145deg,#e7ecdf,#f5f1e7)!important;color:#17251b!important;border-top:1px solid #cbd8c5!important}
+body.light .footer p,body.light .footer-links a{color:#59695d!important}
+body.light .modal,body.light .cart{background:#fffdf6!important;color:#17251b!important;border:1px solid #d1ddcb!important;box-shadow:0 25px 80px #17251b30!important}
+body.light .field input,body.light .field textarea,body.light .field select{background:#f4f5ed!important;color:#17251b!important;border:1px solid #c5d2c0!important}
+body.light .close,body.light .qty button,body.light .utility-btn,body.light .cart-trigger{color:#203328!important;background:#fffdf6!important;border-color:#c4d2bf!important}
+body.light .marquee{color:#203328!important;background:#e8eee3!important}
+body.light .map-label{background:#fffdf6!important;color:#17251b!important}
+body.light .tag{background:#d7ef83!important;color:#18321e!important}
+body.light .btn,body.light .primary-btn,body.light .order-float{color:#fff!important;background:linear-gradient(115deg,#087c39,#39a94e)!important}
+body.light .btn:hover,body.light .primary-btn:hover,body.light .order-float:hover{box-shadow:0 16px 38px #087c3933!important}
+body.light .page{color:#17251b!important}
+@media(max-width:760px){body.light .hero-shade{background:linear-gradient(180deg,#f6f3e9 0%,#f6f3e9ed 35%,#f6f3e985 65%,#f6f3e922 100%)!important}}
+</style>
+
+</head>
+<body class="lock">
+<div class="loader" id="loader">
+<div class="loader-inner">
+<div class="loader-orbit">
+<img alt="571 Burger original logotipi" class="loader-mark original-571-logo" src="data:image/webp;base64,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"/>
+</div>
+<div class="loader-name">571 <span>ROHAT</span></div>
+<div class="loader-caption">TAM VAQTIDA. TAM MAZALI.</div>
+<div class="loadbar"><i></i></div>
+<div class="loader-percent" id="loaderPercent">0%</div>
+</div>
+</div>
+<div class="scroll-progress" id="scrollProgress"></div>
+<a aria-label="Menyudan buyurtma berish" class="floating-order" data-page="menu" href="#"><span>＋</span><b>BUYURTMA BERISH</b></a>
+<div class="noise"></div>
+<header class="header">
+<a aria-label="571 Burger bosh sahifa" class="brand brand-wordmark" data-page="home" href="#">
+<img alt="571 Burger logotipi" class="header-571-logo" src="data:image/webp;base64,UklGRiYaAABXRUJQVlA4WAoAAAAgAAAAKwEAKwEASUNDUMgBAAAAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADZWUDggOBgAAJBsAJ0BKiwBLAE+bTKWRyQjIqEnMvr4gA2JYm78MldHyr5Aq+Uhx7/1P9370jL/Xf7T+yn95/cL56rD/Qfvf+WXVKV95iXmP6B/n/u5+Z/+O/z3sO/SX+39wD9fP+N/kPNA9yfmH/XL/v/5v3d/8j+wfuO/qn9v/Xj/j/IB/Pv7p/4OwW/tX/l9gn+b/6r/8+u/+8vwrf2D/k/uN7T3//1h/6L5Q/DH73/V+am9tvkkdMvk33O/V/2/3Lfzf+d8KeAd7G3hcAH1P/4fqA/Ef9f0a+u/sAfq/xq33H/cewR/Mf8D+xvvKf4X7Vepb6u9HYp6A0Y2KKE9+xXT53C3dlFoOSutLjrwYIsGRITbRx3P1KrJ+SqE4qZO/+2vc68geuwNXFoH8xSQhJQ7JwwOaUUyWN4xRaWpwlPtQ05QDUORt2Vrw0RPRaXjSbqNM2e1KO+B6UKPkdak5XnVB3T8Js/QE5940ggP+6jriKHFukC4KxxM8/RGvUxS449afLQHNiqypTgtS4dzmrqGxJcn9uWbpUyGFwKr1TBxnIyjiMauNmLrh22cNXONEKjaTMA5jgGLKqnfwkV9E/KGJAvTrhI5cOY2nlrlDnvhOlrXWZCW4hoBV5fazw4RQJEMfOmvovmXoNJH74AqK6JwOnPXyLvPHX/ePIpoxoP432FPapnXgl/JO3lDaiGMpXxCHXypwFtzrOr+xn2iJV82GCSY6nxt16/QgpTUzi/x3RbAHRjaEPWAk1sh44+jN9wpsTDYME6suVnklYajNLLisNvnC7f9yokMXXrWXEgR/1+6VgDPVhn292MIENGy8bu1pq5tq6VGCkAGevpGuXR36h/DXzOrdsRN1O3lEJJieSIL2iN4oc+qOQXCQq7r5dvbAGzyS3zLf0xxfLY8RX16+5y+6bDuwa3qFoKK6KQCGimoyIu6APYKqmYWVkBm8VjL+PN2jw840ZWxGzHcXSbPJKGZekOqTFdKiC8vTYn8Wpg2aVMsQqvQf/JcMhSTXHCvzdysPK1YfYPsYN6tl5K54f2spSFzoRssecpfXLfzC9wlbkNRcb3TZ6dMBK50wI0nU/59H6eGvovmXoSSg1TQ8eXVzxqC01W6tcFvmXoSAlLQj1nTL9cbhJihE4TCUwYZc/awowiOmmDigARmX0JJhIAA/vGe9d2DxQ0VYhjaYAZcTJmnYHoe3xv3ehoYePJccKvxISxoEdvck6qY5APjMPKTiLOSNpYcmEI6XZxXNlDQ2CqnIvbnBuENcuvWG82AL4SObwC1r+Xdw77lNDY+0+jB7yX6Lrd4A3wBBwW2gl7ndpuOmLAXouuUHW2bYW8qe7k8LI9fSoGTRitcfzzZumcMUeFGsuaPw264AhKM8hL6SzpxRz5ORPzHfl8nS3TAUsf8K89Z4TzNN68IgtRGcLxPbKr2Zp5lQgo7FrjLVnKaV1e0rt2V383vw8c8Jav1iMPNbusEDnvNYmRZ7rUne7mtcFLKK83hfOAzSZvuumMN8mo8r9/udetbBRWh1zNdC/2awyHURpwX/cvCb6mu+au9oXkbmytVeRV8s4PvRlw7OBE1ne1+Ia6AMrn1+sevg6jrbAjLc2fUuq7x2lQ2awsGzDg3ETPerp9DKyOH5YcQ8pcvr3h3yAT+AMG/ookp66k4ZPT7j+0J/HT0KCJHQj/2I1H2v0igUV1RBQWxdeZ72O3hvQ6+lDt1jtPo8Ai4CzdDOQpgnd/C/e53i4GJNWfahNMapii/o7gV0v8hv96SwEHB1WZrSV5fC356QPXRw7XxQaQWSQ5uekAAvIq00At/vmjGMpsQfL6cxPZW/UkohhCFFGuoZ+59eLXhTuDPTbPunQw+A4x/ggJ9KpyUQqsJBfqu9a3AkE/S6Py0fnigUOmDfjT4xynF2lwvWf7ikkWcQe6wx/SBCwNsZuyn1SZakrfQL+Iabdwq/Rp/h6YL1DTPmCHYy3ePpdGYvvBx4gMvuLyIKsvGpDLQN/KZk3mJvtO3ncvM1FlnERafW9Vu1E8iyDOtBUEanQUsmMx4PZKQU+IWTpoQp5O66le1VphVQ/29/bggjpVuS+db5h7538rm2gzFTYkFqhY+YBWVXdZM/iCxLDOtfJZtQ36PoUWJgLZdS3QmX+O8+asqOsHYKz2D28f5/uIkxH5HFwPZ5+/dMdDImfyhtK84aqwf+pcjtwpYFNWW9Y5FZcEXEeJm+PJPYRy8CXUZx+49Aw5n7tZpFULt/JYfmUObhOUoFlskcY7DV+QCBQjWNR17dfm+lvE7fB0bAYsti+WNxdR69/WA4vwxTMD0U5/l9w6Zytwe2nXi939BUGeCoLk4y0SoHVCE7vU6RwVAqjFvSXWsb4H9JEl6fK6b9Gi3POnyT7Ie1eHe7QJPsLM1KZvLiLE0MJqfzoIdXGU767xPEmW3ebTaSpGmHUcqlqlGAbXXxzAh6XO72TcrLDFaKgLX/x4xisxf4PLmUKnMJbE9P53YIZ6pqG4yq5P6WeRJ6du312iJnlnOSJhEhIPpWqtmmHai8k6aFyZF0NuqnYwHM4i8FdeNSZD6FhwU/pfCAjwS/1o95RDB4r/98o16c4d88kYySqxbgDktHR3FWhpYtTa4Z/3DPgw9x+KbhNt7wVntaADGH5EnYZsMM/yKB/RWJWwwzEipCm7Z8f9KmD6qHcz09H3vHVHWBifuimx6vVBQgxEpEWu98zQYl/edDLlmeV5SADoOvi6Zy8U2Qd49GEZqCtvFsVQd8E8rhT/qI6DJcjfLbUJSB1Dr20us7AwB1utIE7k8/YNpIY/ivANBgrdknIvp2l7Gw35oTjRHaDE/udeIWp7/bXrDBj+kMTHg0sYzcMOInLfh57rxXXKzs9v9cpJvRfFczKBliF89WB35yO5MW79LcHFfAbhByvYyFhxukLKdh+Rp/SSVBlPreK21R+mwEYbdbvQYj3CHJ6+7SLbBnft6/g9NZN+j+HHkzxRVotOyh5DdCtNr2pqYt31m3t+1+NCAfoYl54iAjGB/GABV0aGIAZYxBHu4GFiJ/BLoQkMYTmzo7F4oWRuRP1fld9UCHS0RBQd1NnXD3LDPDnB4xtm5KrwUZ9qhcnXyBpx0PkQbQizUXEKe9AnNFRw7U/XtW3awEXCXH9cs0Q1pPugIrWF58CkglcTQWeDnahmfWKrBUDUonwjouB483H+tmj2sItNi7eAEdhzzm80l+3pNyxI/c2dXTZxJkPgrSpHRXpTO/SPOSgFkG5J1QKTPmyUwwe38UYequw4T5SzLcH4ECGIkyOapNLMsLzylwZCNVNILItkLYs5+EF+1X6SA2DtHXat+KTWZ+OS0205cHf0zsUJ/vzDr6q91U+mHhcJbPf4BDVYOfT4Ujo3QqA48tEZy4igKyntvFFMC193bjnb4RyqNVC9ihGH02thHSccLFwv8j/93HN4Nezd3uqRaqJG8Cf8h+GvsXkS8QDfEukd4cRGDxWyu2MvzEM+0Csu3CGxDBgoXnF/9pT6tL4v3/uY3WXdDKxEFSgTx15bDg3430Ao9YcewU3ZuFkjcG3wKJ5Ib16+D8XUrFeXm4DxvVx7gdP8U+KR0nXilHH2a0ARtJv8UH00pFT0hXBenjMqciFF7bCsJsk9DSBAMVYpRowh2eNu6bzO9p2iozeWMislQXfwzkEG1NOxSlwqB5Sw3zwNHsIXO1sBPNyMi+9F9Gp3P3U+yzI7QEeFBU4squlo4b+NpYDN4fR6DgF2ViQZsa+CL8QMA6C/SHSI1UWNR1nvK+NBYZJf9nZfmCtYu7U2r/bsH6dxlZGvE/7Zkd9hhDPKF/rVbdKyoQZadYvfV0CWdWcp2NeFIlfAfT7fzeciUiZpxzJBo9+5PYxeP0SSd4BhjKP5G42DIREfX2T8V/bB/UnqZfMIrWK7DCVvTUZiKOm/SHG93fCkLMdk/4+SEYKzUTHzLQ5iT+BULZdwUB1N8LtDz5PvDapAcwEVIxyMu29LSeNdpb2d1pVyBM7G31qMf0xu01PDzwCk3C9uOF+mSEapQ9QNDo59y+04QHLvMB7cJopC9G60Yg9oQ/61U+kGtm4I0e3hNGJIDyPRRg9oftk8WEwv7qfkR/wDwJbxMqiX5+XmmYUhTsper8ehyGwN4WwRH8hkIO5HluQ3Z7SuPy/xCHwXlQdygmkCwZXCkBj58qnE7x5jI7YUmBZZhaVBSx4CDUmYIkMnNcegdmM4C8jA/IAw3McyJf/xjN5j3rkloMgv1rbnU0Ie7kX18go/W+TwXbs2WWv+kx2p8qgArtBvV2in7Q983mOWE4ZpRVe7D2fySlTLmytuqYyGAg7CwrGLLu8XN1gR96Txq3PESVdZMBarq6P+srEb5xn1J80bUJ0vQ6ZeSfCwz+R7+oYX93AAAAEhGXYnHL0+6u2dbj5OQhLRPPNU9Ev78WjFYGKu0kCxj250XtI3CneqsDH3bLSkd4STC4sZpOT4Rf1MbdmT3ADz0JPaAMf6eCapty7p2pdxqsNlp1tvI/1YkjtcilqZkmYcpkN6ElBEM26S4iGbeMZ+bbLAccP3YybS+PFfUpIAvhJVPKE5yMEoGaiinw3HmMRZrZzxKzuQgWaW6FOIApjfKjs1BchjWCRugphq5OQCFA2WWS8ZjupFcMdJjZ+35i4Al5KpO7Puadf/gFkF5lWrjKU1XoGJWINBIeqjeclJcuciHu9HUUARQSBc0QsEza9ylE+edGykBvLXKTO5G+Ca/uPcDFAn/MRYaw7mw8PNK/0SkFbOL3FUmJIOtwmxAJl2EO4ht+g6VfLJN2mbhrGEjjllbcGLgKS4eBapDpmls1Ia5VZGav9WptnKNZdd3sMqECeibEs1tL4wULKAHVsQAwGyUWPccOLgxDqGDbiUiWg4t4du9NatrEuE/bqo+6tkFcwhX/lSITdZqu/UnAiR4QZ9YNEbWHTsyuM/uoZ4XrCn2ZygiDv7lVKVldNs8U7PyZB2OP3766tpULZtFyjf5CYh7S7nc3npl5APRq5kEOgANJUrSqQs1FqMs2hV0gYKEDa6FgCxeMxnnL1etbf7Kl41DJgL2y7Ll9IqVO48DSl6CRq+tKWvQcrA+9dS/+WePpLW38qPyPyha86PL3QMlpHzedNkclew02VXa2u4qlxBI2I46qFCqDHlEh+YYKxgSDqYw64OekBYGmxkhBMepSmUwz3ERBDWq7uBGJYngAXYclMnEeBTAe4NZjqozSpCoHWA61zP9pvgXUSA8uy91nX8AU/4yWDUn7kz/j6Gia2uvwGov0G2N7yb0ASSrTUml0bH679Lz8BnByTTVtWwBzfWqdDqBmGsdHx/3C+G6HGtS03STyfnP4gpTiDi3N34SnNkNEwgRqS4YxXHhwv9tmnlyZEb2OZM6jHC7I+KWsUn0lyHE5WD83mLSW+Vej7lrwPpzLP+05n8mpwl3YioyCFrdnSVNzzoc1XTV00c/PljGhv7Fmx5Qw+4COe+qP2mfNrErJk/wq9utjCoBLYuZnfegZBsqgfLioKD+bhVTXcIqiJNQAI83mME6eyl/tm/fs4xBjw4Hsi7Nu1JDLosek5VwlXelLZakcTZJMQnH4N2EAApaYNVCM+gjw8D1LeYtFKoXU6VEpBxLEfRFAi4BJA5DayssZN0uNjWP7GRvJbizQ3mvEoz+sAl+YuD8M/7zwppy34DhITDhxjgd4/Tl/xz6njq9551mExYDzwuowkn9ayO1URC4M2OQQKyyvWh8/3onJnqV2mPH0WOScerglh1zzcavpVKM/BXBa5/Nm5FlyTPBRGH/Xdykdq6pvD1MQ6SGOGD/frgz1OPuo9VLz7hxYlGgbaoHZu8K30ZYSJzhy54KUjIo+YS4yXwr0zfuriAU72mMg+KDM2PEiMuR90KTn+iX19jxV6sy6x3ByK36qS4IuFldJH2/2Hv/1nur7Eya1HAZWlVKdkjq7S2GarGc6aVlBYnLTScABE1Vc4yLNvpDGsSMKgsJf/V55QB1jeVUCxwnadSZF722gP/6gUhlE28Ln6SYiMHVt+gvHChpHg7MLms6VFeXyPw2dME41CxC5kwxNHs07SFFDjrMcNbIsI1yfr9N0jypQrByw9VzNg3NDG1oR8iPgUok3fmv7fZjMSRkuRO5yAJJeKJYay0h/5T6TAi0B3q3fzmjfR/UEtem+B9cdliMx+hDaYqrP1hZ3Be3zivBU2bFFB2AjXdgtfnsdD8AWAlfS+VNzpQupDtzYfTV9tSE5GHIisSkxTbCxJ3JmnG09Nbq0EkrlXcKAI3SQfp50U1wBfUOjkr9XT4eHuaKfJShX7ZAgZlF/DxYRKdbMew7Lg37o6BeBxYHQQsvQ+VT/FnqjLRP1EP8KIA6EPE0XK+3H8LT5LfzUSMznsFkt1hjpaweZPmvrryZxCtKJJVfZ/He97WO0q5Pj0L+a3FsXUBRtf/UwII+Jmk8H+9nQolTGJ0rGBnObJfxRUHWHwEb7Y30uBm9dw915rfipLHhKAp18exC2jT/AQ/QgCaCg3kASnKVkg6nD3L3L04z4TEi2+qTUHuhTE0ndpVQt4VhyXt3+5d9zsyZ7lmFH9MahqVRWI2zNzEit6HkOXPnD5gj0kvbtvir5Dk/LAmk8i8oYcLfeKJd8ORz/mFWjxnayYSyWyLcbx183m4B2aPb+cl6kAh39h8O8y3j/asc7UIOaY08oHdBfCdBbnLI7mQPgPJMPkR+ak2uThpsXe0MJt+L/ing0GqgWxpy0IxKPMuvCJCVDw4Qm0lelK9DvXaSd7cOKZVAQRPYj5DC/O9VwHrGGd624291QD4tiKf6x2XX1KMEC/AGRz4mw3wzuY0PRig2vXZ/3KqvH14hwWGIF+NHgz5rviIIAKnQfkLvpheaFdiOHREfUh3KDwdg0w+OOKL7AOiBA7qrsB+m5wqdtbq5aq8JSUtMbqX4ijiiWXFBEaAsJbMpX/oRiKX6Ou3ZcZ2SXejby2FgHO4XklPqZmxwK7PnJC7NtkStAUSjoFKchyyCsZMAk3ouCq/WMzwtCnc/pxecX9COqwmWqYrvDbS4NkwASCHbTyHU2VaOX6lCCx7XYP2m0PK0XJu0xEBy6DQiXzmfI66O9SzcstxFdUH72ooi5/Rc75KQLewabL8NCpL2VX7BKt+3USamQwcSzi+g13otAKcw4Jo7HLX9pGWGoc61mvYAOv63K4nlcYNtfDptnXCFy8tv6OGVK6njxHmLxVNDpq/XgxBHL1aRyMC/G8Z5NrAzUxCDzsjG01ohWggrEyBvvpEM+caJ4v+3S7SEWbhFk0r3slcH+vxYLSxqcekdqJZJwAPHtLWpU8ZlnBm0WBcgGL+Gu4/EBf05Q+nfLCeJ7J5UrMaMi2Q0RNdlNXNzeWfbYaHoR/3/gBAZp/yNi6aYCCvuaEV8BwwjYo8XV9LCAv7xkcblRoWddMkxwKzubQYAgmAi4ANybG/BypEA98mTFswR8HL2K1WajXy3NBuY745/GR59//Hw9+jGFjnSlcVkvQ091V+PWkQmm/VMMFC1p8jezzjCq4+mVsYLhSuVtd02TXGA9yW+HslaulYRAFQNgOpxG/4+jW4RiQWiYTyWz96BIeaT5K1ozHL1tEr0bNnVFIhzoEhBwX+NxeZqeFAccnkab8piDtMmwxLq5RWbTwor1SQwk8lyfzKjvcQMyJQeiPLfNylK50h/VetBKbSDpFKrQ9uI5qTdK91JBAPbt0AAAAHp1Su8J+q/5lXjhD1JGPTJe6p/XuUyhS8ej+BT/DogZjcEfgy0iyraQssgvaltnrwNgWqBnJcqqlk2AakKmMMSo/v38+3tVmShFyREORM7IKnEPYHmwIS6mAAADDNh/y/x8YL2ELsf6Vql7V9aE4AZsYpyKsAw0bz81fEqe94Vg8Q/dsQJnyXvtCO5KBPf/o99MOcY3a0o96x21iFliTwkMOCp+Yx8ggAUIoLG8eMsZzt9jLA2OTFiAFPDCRO+FBO9JXQlgsgADt60sN0/qaNhRN4h6/dAJGgVc0B8d3OlRfFKNvUwPhki4pb8eS1/XlYlwqF0mARd5B0PtN0G3vc684PG8vtTTxvucS08is/qgpnkG6jqbFArvPGKWAHPW2sVpFDx+AAJWnOV830MLm9sCURh+UcsxQra4TgUBZNWql+qUgehnEz33VOCHuNWLlpxnLxVP/+4Y4hUB/OBiSxKpAtTNarmxBEWscDxdkMCrAOBNffxuj92LWCe2XT5yKBnojp5gQneG48mTbwAAAAA"/>
+</a>
+<nav class="nav" id="nav">
+<button class="active" data-page="home">Bosh sahifa</button><button data-page="menu">Menyu</button><button data-page="about">Biz haqimizda</button><button data-page="delivery">Yetkazib berish</button><button data-page="gallery">Galereya</button><button data-page="contact">Aloqa</button>
+</nav>
+<div class="header-right">
+<button aria-label="Tilni almashtirish" class="utility-btn" id="langToggle">
+          RU</button><button aria-label="Tun va kun rejimi" class="utility-btn theme-btn" id="themeToggle">
+          ☼</button><button class="cart-trigger" id="openCart">
+          Savat <span class="count" id="cartCount">0</span></button><button aria-label="Menyuni ochish" class="mobile-trigger" id="mobileTrigger">
           ☰
         </button>
-      </div>
-    </header>
-    <main>
-      <section class="page active" id="home">
-        <div class="hero">
-          <video
-            class="hero-video"
-            autoplay
-            muted
-            loop
-            playsinline
-            poster="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=1800&q=85"
-          >
-            <source
-              src="https://videos.pexels.com/video-files/4253315/4253315-hd_1920_1080_25fps.mp4"
-              type="video/mp4"
-            />
-          </video>
-          <div class="hero-shade"></div>
-          <div class="hero-copy">
-            <div class="eyebrow">Mazali lahzalar shu yerdan boshlanadi</div>
-            <h1>TA'MNI<br /><span>HIS QIL.</span><br />571 BILAN.</h1>
-            <p>
+</div>
+</header>
+<main>
+<section class="page active" id="home">
+<div class="hero">
+<div class="hero-photo" aria-hidden="true"><img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=1600&q=90" alt="571 Burger menyusidagi burger" fetchpriority="high"/></div>
+<div class="hero-shade"></div>
+<div class="hero-copy">
+<div class="eyebrow">Mazali lahzalar shu yerdan boshlanadi</div>
+<h1>TA'MNI<br/><span>HIS QIL.</span><br/>571 BILAN.</h1>
+<p>
               Yangi tayyorlangan taomlar, o‘ziga xos ta'm va yoqimli kayfiyat.
               Sevimli taomingizni tanlang — qolganini bizga qo‘ying.
             </p>
-            <div class="actions">
-              <button class="btn" data-go="menu">MENYUNI KO'RISH ↗</button
-              ><button class="btn outline" data-go="about">
+<div class="actions">
+<button class="btn" data-go="menu">MENYUNI KO'RISH ↗</button><button class="btn outline" data-go="about">
                 BIZ HAQIMIZDA
               </button>
-            </div>
-          </div>
-          <div class="hero-seal">
-            <div><b>571</b>MAZALI<br />LAHZALAR</div>
-          </div>
-          <div class="hero-meta">
-            <span class="live">Yangi tayyorlanadi</span
-            ><span>Yaxshi ta'm. Yaxshi kayfiyat.</span>
-          </div>
-        </div>
-        <div class="marquee">
-          <div class="marquee-track">
-            <span
-              >571 BURGER <i>✳</i> HAR KUNI YANGI <i>✳</i> HAQIQIY TA'M
-              <i>✳</i> SEVIMLI TAOMINGIZ <i>✳</i></span
-            ><span
-              >571 BURGER <i>✳</i> HAR KUNI YANGI <i>✳</i> HAQIQIY TA'M
-              <i>✳</i> SEVIMLI TAOMINGIZ <i>✳</i></span
-            >
-          </div>
-        </div>
-        <div class="container">
-          <div class="section-head reveal">
-            <div>
-              <div class="kicker">Ko'p tanlanadiganlar</div>
-              <h2 class="heading">MENYU <em>HITLARI</em></h2>
-            </div>
-            <p class="muted">
+</div>
+</div>
+<div class="hero-seal">
+<div><b>571</b>MAZALI<br/>LAHZALAR</div>
+</div>
+<div class="hero-meta">
+<span class="live">Yangi tayyorlanadi</span><span>Yaxshi ta'm. Yaxshi kayfiyat.</span>
+</div>
+</div>
+<div class="marquee">
+<div class="marquee-track">
+<span>571 BURGER <i>✳</i> HAR KUNI YANGI <i>✳</i> HAQIQIY TA'M
+              <i>✳</i> SEVIMLI TAOMINGIZ <i>✳</i></span><span>571 BURGER <i>✳</i> HAR KUNI YANGI <i>✳</i> HAQIQIY TA'M
+              <i>✳</i> SEVIMLI TAOMINGIZ <i>✳</i></span>
+</div>
+</div>
+<div class="container">
+<div class="section-head reveal">
+<div>
+<div class="kicker">Ko'p tanlanadiganlar</div>
+<h2 class="heading">MENYU <em>HITLARI</em></h2>
+</div>
+<p class="muted">
               Menyudan o‘zingizga yoqqan taomni tanlang. Quyidagi narxlar namuna
               bo‘lib, restoran tasdig‘idan keyin almashtiriladi.
             </p>
-          </div>
-          <div class="food-grid" id="homeProducts"></div>
-          <div style="text-align: center; margin-top: 28px">
-            <button class="btn" data-go="menu">
+</div>
+<div class="food-grid" id="homeProducts"></div>
+<div style="text-align: center; margin-top: 28px">
+<button class="btn" data-go="menu">
               BARCHA TAOMLARNI KO'RISH ↗
             </button>
-          </div>
-        </div>
-        <div class="promo">
-          <div class="promo-media">
-            <video
-              autoplay
-              muted
-              loop
-              playsinline
-              poster="https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=1200&q=85"
-            >
-              <source
-                src="https://videos.pexels.com/video-files/4253315/4253315-hd_1920_1080_25fps.mp4"
-                type="video/mp4"
-              />
-            </video>
-          </div>
-          <div class="promo-text reveal">
-            <div class="kicker">Bizning farqimiz</div>
-            <h2>ODDIY TAOM EMAS.<br /><span>BU — 571.</span></h2>
-            <p>
+</div>
+</div>
+<div class="promo">
+<div class="promo-media">
+
+</div>
+<div class="promo-text reveal">
+<div class="kicker">Bizning farqimiz</div>
+<h2>ODDIY TAOM EMAS.<br/><span>BU — 571.</span></h2>
+<p>
               Biz mazali taomni yaxshi kayfiyat bilan birlashtiramiz. Har bir
               buyurtmada e'tibor, har bir luqmada lazzat bo‘lishini istaymiz.
             </p>
-            <div class="stats">
-              <div><b>571</b><small>O'ziga xos ruh</small></div>
-              <div><b>FRESH</b><small>Yangi ta'm</small></div>
-              <div><b>LOVE</b><small>E'tibor bilan</small></div>
-            </div>
-            <button class="btn" data-go="about">BIZNI TANING ↗</button>
-          </div>
-        </div>
-        <div class="container">
-          <div class="section-head reveal">
-            <div>
-              <div class="kicker">Mehmonlarimiz fikri</div>
-              <h2 class="heading">YAXSHI TA'M<br /><em>ESDA QOLADI.</em></h2>
-            </div>
-            <p class="muted">
+<div class="stats">
+<div><b>571</b><small>O'ziga xos ruh</small></div>
+<div><b>FRESH</b><small>Yangi ta'm</small></div>
+<div><b>LOVE</b><small>E'tibor bilan</small></div>
+</div>
+<button class="btn" data-go="about">BIZNI TANING ↗</button>
+</div>
+</div>
+<div class="container">
+<div class="section-head reveal">
+<div>
+<div class="kicker">Mehmonlarimiz fikri</div>
+<h2 class="heading">YAXSHI TA'M<br/><em>ESDA QOLADI.</em></h2>
+</div>
+<p class="muted">
               Bu yerga haqiqiy mijozlarning tasdiqlangan fikrlarini
               joylashtirish mumkin. Quyidagilar dizayn namunasi.
             </p>
-          </div>
-          <div class="review-grid">
-            <article class="review">
-              <div class="stars">★★★★★</div>
-              <p>
+</div>
+<div class="review-grid">
+<article class="review">
+<div class="stars">★★★★★</div>
+<p>
                 “Burgerlar va xizmat haqida mijoz fikri shu yerda ko‘rsatiladi.”
               </p>
-              <small>— Mijoz fikri uchun namuna</small>
-            </article>
-            <article class="review">
-              <div class="stars">★★★★★</div>
-              <p>
+<small>— Mijoz fikri uchun namuna</small>
+</article>
+<article class="review">
+<div class="stars">★★★★★</div>
+<p>
                 “Sayt orqali menyuni ko‘rish va buyurtma qilish juda qulay.”
               </p>
-              <small>— Mijoz fikri uchun namuna</small>
-            </article>
-            <article class="review">
-              <div class="stars">★★★★★</div>
-              <p>“Sevimli taomlarimni bir joydan tanlash imkoniyati yoqdi.”</p>
-              <small>— Mijoz fikri uchun namuna</small>
-            </article>
-          </div>
-        </div>
-        <div class="container">
-          <div class="section-head reveal">
-            <div>
-              <div class="kicker">571 tajribasi</div>
-              <h2 class="heading">BU YERDA<br /><em>TA'M BOSHQACHA.</em></h2>
-            </div>
-            <p class="muted">
+<small>— Mijoz fikri uchun namuna</small>
+</article>
+<article class="review">
+<div class="stars">★★★★★</div>
+<p>“Sevimli taomlarimni bir joydan tanlash imkoniyati yoqdi.”</p>
+<small>— Mijoz fikri uchun namuna</small>
+</article>
+</div>
+</div>
+<div class="container">
+<div class="section-head reveal">
+<div>
+<div class="kicker">571 tajribasi</div>
+<h2 class="heading">BU YERDA<br/><em>TA'M BOSHQACHA.</em></h2>
+</div>
+<p class="muted">
               Har bir tashrif — mazali tanaffus. 571 muhitini kashf qiling va
               o‘zingizga yoqqan ta'mni toping.
             </p>
-          </div>
-          <div class="experience">
-            <article class="experience-card">
-              <img
-                loading="lazy"
-                src="https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=1300&q=88"
-                alt="571 uslubidagi burger"
-              />
-              <div class="experience-copy">
-                <span class="branch-badge">SIGNATURE TASTE</span>
-                <h3>MAZALI DAM<br />OLISH VAQTI.</h3>
-                <p>
+</div>
+<div class="experience">
+<article class="experience-card">
+<img alt="571 uslubidagi burger" loading="lazy" src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=1600&q=90"/>
+<div class="experience-copy">
+<span class="branch-badge">SIGNATURE TASTE</span>
+<h3>MAZALI DAM<br/>OLISH VAQTI.</h3>
+<p>
                   Do‘stlar bilan uchrashuv, oilaviy tushlik yoki shunchaki
                   sevimli burgeringiz — 571 har lahzaga mos.
                 </p>
-              </div>
-            </article>
-            <div class="feature-stack">
-              <article class="feature">
-                <b>01 / FRESH</b>
-                <h3>Yangi ta'mga e'tibor</h3>
-                <p>
+</div>
+</article>
+<div class="feature-stack">
+<article class="feature">
+<b>01 / FRESH</b>
+<h3>Yangi ta'mga e'tibor</h3>
+<p>
                   Taomlar va mahsulotlar haqidagi rasmiy ma'lumotlar restoran
                   tomonidan tasdiqlanishi kerak.
                 </p>
-              </article>
-              <article class="feature">
-                <b>02 / YOUR CHOICE</b>
-                <h3>O‘zingiz tanlang</h3>
-                <p>
+</article>
+<article class="feature">
+<b>02 / YOUR CHOICE</b>
+<h3>O‘zingiz tanlang</h3>
+<p>
                   Menyu bo‘ylab erkin harakatlaning, mahsulotlarni solishtiring
                   va savatingizni o‘zingiz tuzing.
                 </p>
-              </article>
-              <article class="feature">
-                <b>03 / EASY ORDER</b>
-                <h3>Oson buyurtma</h3>
-                <p>
+</article>
+<article class="feature">
+<b>03 / EASY ORDER</b>
+<h3>Oson buyurtma</h3>
+<p>
                   Bir necha qadamda buyurtma ma'lumotlarini tayyorlab, Telegram
                   orqali yuborishga o‘ting.
                 </p>
-              </article>
-            </div>
-          </div>
-        </div>
-
-        <div class="mega-world">
-          <section class="motion-banner reveal">
-            <div class="motion-video-wrap">
-              <video
-                autoplay
-                muted
-                loop
-                playsinline
-                poster="https://images.unsplash.com/photo-1571091718767-18b5b1457add?auto=format&fit=crop&w=1800&q=85"
-              >
-                <source
-                  src="https://videos.pexels.com/video-files/4253288/4253288-hd_1920_1080_25fps.mp4"
-                  type="video/mp4"
-                />
-              </video>
-              <div class="motion-shade"></div>
-            </div>
-            <div class="motion-banner-copy">
-              <span class="eyebrow">571 EXPERIENCE / 01</span>
-              <h2>ODDIY EMAS.<br /><i>571 TA'MI.</i></h2>
-              <p>
+</article>
+</div>
+</div>
+</div>
+<div class="mega-world">
+<section class="motion-banner reveal">
+<div class="motion-video-wrap">
+<img class="motion-hero-photo" src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=1600&q=90" alt="571 Burger menyusidagi haqiqiy taom surati" fetchpriority="high" />
+<div class="motion-shade"></div>
+</div>
+<div class="motion-banner-copy">
+<span class="eyebrow">571 EXPERIENCE / 01</span>
+<h2>ODDIY EMAS.<br/><i>571 TA'MI.</i></h2>
+<p>
                 Har bir luqmada kayfiyat. Har bir uchrashuvda o‘ziga xos muhit.
               </p>
-              <a href="#" data-page="menu" class="motion-cta"
-                >MENYUNI KO‘RISH <b>↗</b></a
-              >
-            </div>
-            <div class="motion-orbit orbit-one"></div>
-            <div class="motion-orbit orbit-two"></div>
-          </section>
-          <section class="signature-section reveal">
-            <div class="section-topline">
-              <span>02 — SIGNATURE COLLECTION</span
-              ><span>571 ROHAT • 571 BURGER</span>
-            </div>
-            <div class="signature-heading">
-              <div>
-                <span class="eyebrow">TANLOVINGIZ — SIZNING USLUBINGIZ</span>
-                <h2>HITLAR<br /><em>TO‘PLAMI.</em></h2>
-              </div>
-              <p>
+<a class="motion-cta" data-page="menu" href="#">MENYUNI KO‘RISH <b>↗</b></a>
+</div>
+<div class="motion-orbit orbit-one"></div>
+<div class="motion-orbit orbit-two"></div>
+</section>
+<section class="signature-section reveal">
+<div class="section-topline">
+<span>02 — SIGNATURE COLLECTION</span><span>571 ROHAT • 571 BURGER</span>
+</div>
+<div class="signature-heading">
+<div>
+<span class="eyebrow">TANLOVINGIZ — SIZNING USLUBINGIZ</span>
+<h2>HITLAR<br/><em>TO‘PLAMI.</em></h2>
+</div>
+<p>
                 Ko‘zingiz tushganidan boshlang. Sevimli ta'mingizni toping va
                 buyurtmangizni savatga qo‘shing.
               </p>
-            </div>
-            <div class="signature-grid">
-              <article class="sig-card sig-large">
-                <img
-                  loading="lazy"
-                  src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=1100&q=85"
-                /><span class="sig-number">01</span>
-                <div>
-                  <small>THE CLASSIC</small>
-                  <h3>KLASSIK<br />BURGER</h3>
-                  <a href="#" data-page="menu">MENYUDAN TANLASH ↗</a>
-                </div>
-              </article>
-              <article class="sig-card">
-                <img
-                  loading="lazy"
-                  src="https://images.unsplash.com/photo-1553979459-d2229ba7433a?auto=format&fit=crop&w=900&q=85"
-                /><span class="sig-number">02</span>
-                <div>
-                  <small>BIG MOOD</small>
-                  <h3>KATTA<br />KAYFIYAT</h3>
-                  <a href="#" data-page="menu">TANLASH ↗</a>
-                </div>
-              </article>
-              <article class="sig-card">
-                <img
-                  loading="lazy"
-                  src="https://images.unsplash.com/photo-1606755962773-d324e0a13086?auto=format&fit=crop&w=900&q=85"
-                /><span class="sig-number">03</span>
-                <div>
-                  <small>CRISPY TIME</small>
-                  <h3>QARSILDOQ<br />LAZZAT</h3>
-                  <a href="#" data-page="menu">TANLASH ↗</a>
-                </div>
-              </article>
-            </div>
-          </section>
-          <section class="ticker-band" aria-label="571">
-            <div class="ticker-track">
-              <span>BIG TASTE</span><b>✳</b><span>GOOD MOOD</span><b>✳</b
-              ><span>571 ROHAT</span><b>✳</b><span>FRESH MOMENT</span><b>✳</b
-              ><span>BIG TASTE</span><b>✳</b><span>GOOD MOOD</span><b>✳</b
-              ><span>571 ROHAT</span><b>✳</b>
-            </div>
-          </section>
-          <section class="steps-section reveal">
-            <div class="section-topline">
-              <span>03 — HOW IT WORKS</span><span>OSON • TEZ • QULAY</span>
-            </div>
-            <div class="steps-title">
-              <span class="eyebrow">BIR NECHA QADAM</span>
-              <h2>BUYURTMA<br /><em>BERISH OSON.</em></h2>
-            </div>
-            <div class="steps-grid">
-              <article>
-                <span>01</span><i>⌕</i>
-                <h3>Tanlang</h3>
-                <p>Menyudan yoqtirgan taomingizni toping.</p>
-              </article>
-              <article>
-                <span>02</span><i>＋</i>
-                <h3>Savatga qo‘shing</h3>
-                <p>Miqdorini belgilang va buyurtmani tekshiring.</p>
-              </article>
-              <article>
-                <span>03</span><i>↗</i>
-                <h3>Yuboring</h3>
-                <p>Ma'lumotlarni Telegram orqali yuborishga o‘ting.</p>
-              </article>
-            </div>
-          </section>
-          <section class="rohat-feature reveal">
-            <div class="rohat-image">
-              <img
-                loading="lazy"
-                src="https://images.unsplash.com/photo-1555992336-03a23c7b20ee?auto=format&fit=crop&w=1200&q=85"
-                alt="Restoran interyeri"
-              /><span class="rohat-stamp">571<br />ROHAT</span>
-            </div>
-            <div class="rohat-copy">
-              <span class="eyebrow">04 — MEET US</span>
-              <h2>ROHAT<br />MUHITIDA<br /><em>KO‘RISHAMIZ.</em></h2>
-              <p>
+</div>
+<div class="signature-grid">
+<article class="sig-card sig-large">
+<img loading="lazy" src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=1800&q=90"/><span class="sig-number">01</span>
+<div>
+<small>THE CLASSIC</small>
+<h3>KLASSIK<br/>BURGER</h3>
+<a data-page="menu" href="#">MENYUDAN TANLASH ↗</a>
+</div>
+</article>
+<article class="sig-card">
+<img loading="lazy" src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=1600&q=90"/><span class="sig-number">02</span>
+<div>
+<small>BIG MOOD</small>
+<h3>KATTA<br/>KAYFIYAT</h3>
+<a data-page="menu" href="#">TANLASH ↗</a>
+</div>
+</article>
+<article class="sig-card">
+<img loading="lazy" src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1600&q=85"/><span class="sig-number">03</span>
+<div>
+<small>CRISPY TIME</small>
+<h3>QARSILDOQ<br/>LAZZAT</h3>
+<a data-page="menu" href="#">TANLASH ↗</a>
+</div>
+</article>
+</div>
+</section>
+<section aria-label="571" class="ticker-band">
+<div class="ticker-track">
+<span>BIG TASTE</span><b>✳</b><span>GOOD MOOD</span><b>✳</b><span>571 ROHAT</span><b>✳</b><span>FRESH MOMENT</span><b>✳</b><span>BIG TASTE</span><b>✳</b><span>GOOD MOOD</span><b>✳</b><span>571 ROHAT</span><b>✳</b>
+</div>
+</section>
+<section class="steps-section reveal">
+<div class="section-topline">
+<span>03 — HOW IT WORKS</span><span>OSON • TEZ • QULAY</span>
+</div>
+<div class="steps-title">
+<span class="eyebrow">BIR NECHA QADAM</span>
+<h2>BUYURTMA<br/><em>BERISH OSON.</em></h2>
+</div>
+<div class="steps-grid">
+<article>
+<span>01</span><i>⌕</i>
+<h3>Tanlang</h3>
+<p>Menyudan yoqtirgan taomingizni toping.</p>
+</article>
+<article>
+<span>02</span><i>＋</i>
+<h3>Savatga qo‘shing</h3>
+<p>Miqdorini belgilang va buyurtmani tekshiring.</p>
+</article>
+<article>
+<span>03</span><i>↗</i>
+<h3>Yuboring</h3>
+<p>Ma'lumotlarni Telegram orqali yuborishga o‘ting.</p>
+</article>
+</div>
+</section>
+<section class="rohat-feature reveal">
+<div class="rohat-image">
+<img alt="Pishloqli burger" loading="lazy" src="https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=1600&q=90"/><span class="rohat-stamp">571<br/>ROHAT</span>
+</div>
+<div class="rohat-copy">
+<span class="eyebrow">04 — MEET US</span>
+<h2>ROHAT<br/>MUHITIDA<br/><em>KO‘RISHAMIZ.</em></h2>
+<p>
                 571 Rohat — do‘stlar bilan uchrashish, mazali tanaffus qilish va
                 yaxshi kayfiyat ulashish uchun maxsus sahifa.
               </p>
-              <a href="#" data-page="branches" class="motion-cta"
-                >FILIALNI KO‘RISH ↗</a
-              >
-            </div>
-          </section>
-          <section class="final-call reveal">
-            <div class="final-glow"></div>
-            <span class="eyebrow">YOUR NEXT FAVORITE</span>
-            <h2>BUGUN NIMA<br /><em>YEYMIZ?</em></h2>
-            <p>Sevimli ta'mingiz sizni kutmoqda.</p>
-            <a href="#" data-page="menu">MENYUGA O‘TISH <b>↗</b></a>
-            <div class="final-watermark">571</div>
-          </section>
-        </div>
-      </section>
-
-      <section class="page" id="menu">
-        <div class="inner-hero">
-          <div class="container">
-            <div class="kicker">Ta'mlar olamiga xush kelibsiz</div>
-            <h1>MAZALI <span>TANLOV.</span></h1>
-            <p>
+<a class="motion-cta" data-page="menu" href="#">MENYUNI KO‘RISH ↗</a>
+</div>
+</section>
+<section class="final-call reveal">
+<div class="final-glow"></div>
+<span class="eyebrow">YOUR NEXT FAVORITE</span>
+<h2>BUGUN NIMA<br/><em>YEYMIZ?</em></h2>
+<p>Sevimli ta'mingiz sizni kutmoqda.</p>
+<a data-page="menu" href="#">MENYUGA O‘TISH <b>↗</b></a>
+<div class="final-watermark">571</div>
+</section>
+</div>
+</section>
+<section class="page" id="menu">
+<div class="inner-hero">
+<div class="container">
+<div class="kicker">Ta'mlar olamiga xush kelibsiz</div>
+<h1>MAZALI <span>TANLOV.</span></h1>
+<p>
               Qidiruvdan foydalaning, kategoriyani tanlang va yoqtirgan
               taomingizni savatga qo‘shing.
             </p>
-          </div>
-        </div>
-        <div class="container">
-          <input
-            id="searchFood"
-            type="search"
-            placeholder="Taom nomini qidiring..."
-            style="
+</div>
+</div>
+<div class="container">
+<input id="searchFood" placeholder="Taom nomini qidiring..." style="
               width: 100%;
               max-width: 420px;
               padding: 13px 16px;
@@ -3959,647 +4160,331 @@
               background: var(--panel);
               color: #fff;
               outline: none;
-            "
-          />
-          <div class="filters" id="filters">
-            <button class="filter active" data-filter="all">Barchasi</button
-            ><button class="filter" data-filter="burger">Burgerlar</button
-            ><button class="filter" data-filter="wrap">Lavash va doner</button
-            ><button class="filter" data-filter="side">Garnirlar</button
-            ><button class="filter" data-filter="drink">Ichimliklar</button>
-          </div>
-          <div class="food-grid" id="allProducts"></div>
-          <p
-            class="muted"
-            id="noResults"
-            style="display: none; margin-top: 20px"
-          >
+            " type="search"/>
+<div class="filters" id="filters">
+<button class="filter active" data-filter="all">Barchasi</button><button class="filter" data-filter="burger">Burgerlar</button><button class="filter" data-filter="wrap">Lavash va doner</button><button class="filter" data-filter="side">Garnirlar</button><button class="filter" data-filter="drink">Ichimliklar</button>
+</div>
+<div class="food-grid" id="allProducts"></div>
+<p class="muted" id="noResults" style="display: none; margin-top: 20px">
             Qidiruvingiz bo‘yicha taom topilmadi.
           </p>
-        </div>
-      </section>
-
-      <section class="page" id="about">
-        <div class="inner-hero">
-          <div class="container">
-            <div class="kicker">Biz haqimizda</div>
-            <h1>TA'MGA <span>SODIQLIK.</span></h1>
-            <p>
+</div>
+</section>
+<section class="page" id="about">
+<div class="inner-hero">
+<div class="container">
+<div class="kicker">Biz haqimizda</div>
+<h1>TA'MGA <span>SODIQLIK.</span></h1>
+<p>
               571 Burger — mazali taom va yaxshi kayfiyat uchrashadigan joy.
             </p>
-          </div>
-        </div>
-        <div class="container about-grid">
-          <video
-            autoplay
-            muted
-            loop
-            playsinline
-            poster="https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=1200&q=85"
-          >
-            <source
-              src="https://videos.pexels.com/video-files/4253315/4253315-hd_1920_1080_25fps.mp4"
-              type="video/mp4"
-            />
-          </video>
-          <div class="reveal">
-            <div class="kicker">Bizning yondashuv</div>
-            <h2 class="heading">HAR BIR<br /><em>LUQMA MUHIM.</em></h2>
-            <p>
+</div>
+</div>
+<div class="container about-grid">
+
+<div class="reveal">
+<div class="kicker">Bizning yondashuv</div>
+<h2 class="heading">HAR BIR<br/><em>LUQMA MUHIM.</em></h2>
+<p>
               Bizning maqsadimiz — mehmonlarimizga yoqimli taassurot qoldirish.
               Shu sababli taomlar, xizmat va muhitning har bir jihatiga e'tibor
               beramiz.
             </p>
-            <p>
+<p>
               Restoranning rasmiy tarixi, qadriyatlari va jamoa haqidagi
               ma'lumotlar egasi bilan kelishilgach shu yerga kiritiladi.
             </p>
-            <button class="btn" data-go="menu">MENYUNI KO'RISH ↗</button>
-          </div>
-        </div>
-      </section>
-
-      <section class="page" id="delivery">
-        <div class="inner-hero">
-          <div class="container">
-            <div class="kicker">Buyurtma berish</div>
-            <h1>MAZALI TA'M <span>ESHIGINGIZDA.</span></h1>
-            <p>
+<button class="btn" data-go="menu">MENYUNI KO'RISH ↗</button>
+</div>
+</div>
+</section>
+<section class="page" id="delivery">
+<div class="inner-hero">
+<div class="container">
+<div class="kicker">Buyurtma berish</div>
+<h1>MAZALI TA'M <span>ESHIGINGIZDA.</span></h1>
+<p>
               Sevimli taomingizni tanlang va buyurtmani Telegram orqali
               yuboring.
             </p>
-          </div>
-        </div>
-        <div class="container">
-          <div class="section-head">
-            <div>
-              <div class="kicker">Qanday ishlaydi?</div>
-              <h2 class="heading">3 OSON <em>QADAM.</em></h2>
-            </div>
-            <p class="muted">
+</div>
+</div>
+<div class="container">
+<div class="section-head">
+<div>
+<div class="kicker">Qanday ishlaydi?</div>
+<h2 class="heading">3 OSON <em>QADAM.</em></h2>
+</div>
+<p class="muted">
               Buyurtma jarayonini sodda va tushunarli qilishga harakat qildik.
             </p>
-          </div>
-          <div class="steps">
-            <div class="step reveal">
-              <b>01</b>
-              <h3>Taomni tanlang</h3>
-              <p>Menyudan xohlagan taomingizni topib, savatga qo‘shing.</p>
-            </div>
-            <div class="step reveal">
-              <b>02</b>
-              <h3>Ma'lumot kiriting</h3>
-              <p>Ism, telefon va yetkazib berish manzilingizni yozing.</p>
-            </div>
-            <div class="step reveal">
-              <b>03</b>
-              <h3>Telegramga yuboring</h3>
-              <p>
+</div>
+<div class="steps">
+<div class="step reveal">
+<b>01</b>
+<h3>Taomni tanlang</h3>
+<p>Menyudan xohlagan taomingizni topib, savatga qo‘shing.</p>
+</div>
+<div class="step reveal">
+<b>02</b>
+<h3>Ma'lumot kiriting</h3>
+<p>Ism, telefon va yetkazib berish manzilingizni yozing.</p>
+</div>
+<div class="step reveal">
+<b>03</b>
+<h3>Telegramga yuboring</h3>
+<p>
                 Buyurtma matni @Bekw_72 chatiga tayyor holatda ochiladi.
                 Yuborishni Telegramda o‘zingiz tasdiqlaysiz.
               </p>
-            </div>
-          </div>
-          <div class="contact-card" style="margin-top: 25px">
-            <div class="kicker">Buyurtma qabul qiluvchi</div>
-            <h3 style="font: 600 25px Oswald">@Bekw_72</h3>
-            <p class="muted" style="margin-top: 8px">
+</div>
+</div>
+<div class="contact-card" style="margin-top: 25px">
+<div class="kicker">Buyurtma qabul qiluvchi</div>
+<h3 style="font: 600 25px Oswald">@Bekw_72</h3>
+<p class="muted" style="margin-top: 8px">
               Eslatma: oddiy HTML sayt Telegram foydalanuvchisiga xabarni
               avtomatik jo‘nata olmaydi. Sayt Telegram chatini tayyor buyurtma
               matni bilan ochadi; mijoz “Yuborish” tugmasini bosadi. To‘liq
               avtomatik qabul qilish uchun Telegram bot va backend kerak.
             </p>
-          </div>
-        </div>
-      </section>
-
-      <section class="page" id="gallery">
-        <div class="inner-hero">
-          <div class="container">
-            <div class="kicker">Bizning muhit</div>
-            <h1>TA'M VA <span>MUHIT.</span></h1>
-            <p>Taomlar, restoran muhiti va mazali lahzalardan lavhalar.</p>
-          </div>
-        </div>
-        <div class="container">
-          <div class="gallery">
-            <img
-              loading="lazy"
-              src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=1000&q=85"
-              alt="Burger"
-            /><img
-              loading="lazy"
-              src="https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=700&q=85"
-              alt="Kartoshka fri"
-            /><img
-              loading="lazy"
-              src="https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=700&q=85"
-              alt="Burger taomi"
-            /><img
-              loading="lazy"
-              src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=700&q=85"
-              alt="Restoran interyeri"
-            /><img
-              loading="lazy"
-              src="https://images.unsplash.com/photo-1544145945-f90425340c7e?auto=format&fit=crop&w=700&q=85"
-              alt="Ichimlik"
-            />
-          </div>
-          <p class="muted" style="margin-top: 18px">
-            Rasmlar namuna sifatida ishlatilgan. Rasmiy 571 Burger fotosuratlari
-            bilan almashtirish tavsiya etiladi.
+</div>
+</div>
+</section>
+<section class="page" id="gallery">
+<div class="inner-hero">
+<div class="container">
+<div class="kicker">Bizning muhit</div>
+<h1>TA'M VA <span>MUHIT.</span></h1>
+<p>Taomlar, restoran muhiti va mazali lahzalardan lavhalar.</p>
+</div>
+</div>
+<div class="container">
+<div class="gallery">
+<img alt="Burger" loading="lazy" src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=1800&q=90"/><img alt="Kartoshka fri" loading="lazy" src="https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=1600&q=90"/><img alt="Burger taomi" loading="lazy" src="https://images.unsplash.com/photo-1553979459-d2229ba7433a?auto=format&fit=crop&w=1600&q=90"/><img alt="Pishloqli burger" loading="lazy" src="https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=1600&q=90"/><img alt="Sovuq ichimlik" loading="lazy" src="https://images.unsplash.com/photo-1513558161293-cdeb7e8e09c8?auto=format&fit=crop&w=1600&q=90"/>
+</div>
+<p class="muted" style="margin-top: 18px">
+            571 Burger menyusida e'lon qilingan taom fotosuratlari.
           </p>
-        </div>
-      </section>
-
-      <section class="page" id="branches">
-        <div class="inner-hero">
-          <div class="container">
-            <div class="kicker">571 manzillari</div>
-            <h1>571 <span>FILIAL.</span></h1>
-            <p>
-              O‘zingizga yaqin filialni tanlang. Manzillar va ish vaqti rasmiy
-              tasdiqdan keyin yangilanadi.
-            </p>
-          </div>
-        </div>
-        <div class="container branch-grid">
-          <article class="branch">
-            <img
-              loading="lazy"
-              src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1000&q=85"
-              alt="Restoran interyeri"
-            />
-            <div class="branch-body">
-              <span class="branch-badge">TOSHKENT</span>
-              <h3>571 Burger — Toshkent</h3>
-              <p>
-                Jarqo‘rg‘on ko‘chasi, 77, Yashnobod tumani. Bu manzil demo
-                ma'lumot, rasmiy manzil bilan almashtiring.
-              </p>
-              <a
-                href="https://www.google.com/maps/search/?api=1&query=571+Burger+Tashkent"
-                target="_blank"
-                rel="noopener"
-                >XARITADA YO'NALISH ↗</a
-              >
-            </div>
-          </article>
-          <article class="branch">
-            <img
-              loading="lazy"
-              src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=1000&q=85"
-              alt="571 Rohat filialiga mos restoran muhiti"
-            />
-            <div class="branch-body">
-              <span class="branch-badge">ROHAT FILIALI</span>
-              <h3>571 Rohat</h3>
-              <p>
-                571 Rohat filiali. Aniq ko‘cha manzili va xarita havolasi
-                restoran tomonidan tasdiqlangach kiritiladi.
-              </p>
-              <a
-                href="https://www.google.com/maps/search/?api=1&query=571+Rohat"
-                target="_blank"
-                rel="noopener"
-                >571 ROHATNI XARITADAN TOPISH ↗</a
-              >
-            </div>
-          </article>
-          <article class="branch">
-            <img
-              loading="lazy"
-              src="https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=1000&q=85"
-              alt="Restoran jamoasi va muhiti"
-            />
-            <div class="branch-body">
-              <span class="branch-badge">ALOQA</span>
-              <h3>Yangi filiallar</h3>
-              <p>
-                Yangi filiallar, ish vaqti va buyurtma haqida ma'lumot olish
-                uchun bizga yozing.
-              </p>
-              <a href="https://t.me/Bekw_72" target="_blank" rel="noopener"
-                >TELEGRAMGA YOZISH ↗</a
-              >
-            </div>
-          </article>
-        </div>
-      </section>
-
-      <section class="page" id="contact">
-        <div class="inner-hero">
-          <div class="container">
-            <div class="kicker">Savol va takliflar</div>
-            <h1>ALOQADA <span>BO'LAYLIK.</span></h1>
-            <p>Savollaringiz bo‘lsa, biz bilan bog‘laning.</p>
-          </div>
-        </div>
-        <div class="container contact-grid">
-          <div class="contact-card">
-            <div class="kicker">Aloqa ma'lumotlari</div>
-            <div class="contact-row">
-              <small>BUYURTMA TELEGRAMI</small
-              ><b
-                ><a href="https://t.me/Bekw_72" target="_blank" rel="noopener"
-                  >@Bekw_72 ↗</a
-                ></b
-              >
-            </div>
-            <div class="contact-row">
-              <small>TELEFON</small><b>+998 71 291 35 97</b>
-            </div>
-            <div class="contact-row">
-              <small>MANZIL</small><b>Jarqo‘rg‘on ko‘chasi, 77, Toshkent</b>
-            </div>
-            <div class="contact-row">
-              <small>INSTAGRAM</small
-              ><b
-                ><a
-                  href="https://www.instagram.com/burger571uz/"
-                  target="_blank"
-                  rel="noopener"
-                  >@burger571uz ↗</a
-                ></b
-              >
-            </div>
-            <p class="muted" style="margin-top: 14px">
+</div>
+</section>
+<section class="page" id="contact">
+<div class="inner-hero">
+<div class="container">
+<div class="kicker">Savol va takliflar</div>
+<h1>ALOQADA <span>BO'LAYLIK.</span></h1>
+<p>Savollaringiz bo‘lsa, biz bilan bog‘laning.</p>
+</div>
+</div>
+<div class="container contact-grid">
+<div class="contact-card">
+<div class="kicker">Aloqa ma'lumotlari</div>
+<div class="contact-row">
+<small>BUYURTMA TELEGRAMI</small><b><a href="https://t.me/Bekw_72" rel="noopener" target="_blank">@Bekw_72 ↗</a></b>
+</div>
+<div class="contact-row">
+<small>TELEFON</small><b>+998 71 291 35 97</b>
+</div>
+<div class="contact-row">
+<small>MANZIL</small><b>Jarqo‘rg‘on ko‘chasi, 77, Toshkent</b>
+</div>
+<div class="contact-row">
+<small>INSTAGRAM</small><b><a href="https://www.instagram.com/burger571uz/" rel="noopener" target="_blank">@burger571uz ↗</a></b>
+</div>
+<p class="muted" style="margin-top: 14px">
               Rasmiy telefon, manzil va ish vaqtini saytni topshirishdan oldin
               tasdiqlang.
             </p>
-          </div>
-          <div class="map">
-            <iframe
-              title="571 Burger joylashuvi"
-              loading="lazy"
-              src="https://www.google.com/maps?q=Jarqo%27rg%27on%20ko%27chasi%2077%20Tashkent&output=embed"
-            ></iframe>
-            <div class="map-label">571 Burger · Toshkent</div>
-          </div>
-        </div>
-        <div class="container faq">
-          <div class="kicker">Yordam</div>
-          <h2 class="heading">KO'P SO'RALADIGAN <em>SAVOLLAR.</em></h2>
-          <details>
-            <summary>Buyurtmani qanday beraman?</summary>
-            <p>
+</div>
+<div class="map">
+<iframe loading="lazy" src="https://www.google.com/maps?q=Jarqo%27rg%27on%20ko%27chasi%2077%20Tashkent&amp;output=embed" title="571 Burger joylashuvi"></iframe>
+<div class="map-label">571 Burger · Toshkent</div>
+</div>
+</div>
+<div class="container faq">
+<div class="kicker">Yordam</div>
+<h2 class="heading">KO'P SO'RALADIGAN <em>SAVOLLAR.</em></h2>
+<details>
+<summary>Buyurtmani qanday beraman?</summary>
+<p>
               Menyudan mahsulot tanlang, savatga qo‘shing, buyurtma berish
               tugmasini bosing va ma'lumotlaringizni kiriting. Telegramda xabar
               tayyor holatda ochiladi.
             </p>
-          </details>
-          <details>
-            <summary>Buyurtma qayerga yuboriladi?</summary>
-            <p>
+</details>
+<details>
+<summary>Buyurtma qayerga yuboriladi?</summary>
+<p>
               Telegramda @Bekw_72 chatiga tayyor xabar ochiladi. Xabarni
               yuborishni foydalanuvchi tasdiqlaydi.
             </p>
-          </details>
-          <details>
-            <summary>Yetkazib berish narxi qancha?</summary>
-            <p>
+</details>
+<details>
+<summary>Yetkazib berish narxi qancha?</summary>
+<p>
               Yetkazib berish hududi va narxini buyurtmadan oldin Telegram
               orqali aniqlashtiring.
             </p>
-          </details>
-          <details>
-            <summary>Menyu narxlari haqiqiymi?</summary>
-            <p>Hozircha demo narxlar. Rasmiy menyu bilan yangilash kerak.</p>
-          </details>
-        </div>
-      </section>
-    </main>
-
-    <section class="v4-world" id="571-world">
-      <div class="v4-orbit" aria-hidden="true"></div>
-      <div class="v4-world-top">
-        <span>571 ROHAT / THE EXPERIENCE</span><span>EST. 571 • TASHKENT</span>
-      </div>
-      <div class="v4-world-copy">
-        <p class="v4-kicker">BIRINCHI LUQMADAN BOSHLANADI</p>
-        <h2>TA'MI BOSHQA.<br /><em>HISSIYOTI BOSHQA.</em></h2>
-        <p>
+</details>
+<details>
+<summary>Menyu narxlari haqiqiymi?</summary>
+<p>Hozircha demo narxlar. Rasmiy menyu bilan yangilash kerak.</p>
+</details>
+</div>
+</section>
+</main>
+<section class="v4-world" id="571-world">
+<div aria-hidden="true" class="v4-orbit"></div>
+<div class="v4-world-top">
+<span>571 ROHAT / THE EXPERIENCE</span><span>EST. 571 • TASHKENT</span>
+</div>
+<div class="v4-world-copy">
+<p class="v4-kicker">BIRINCHI LUQMADAN BOSHLANADI</p>
+<h2>TA'MI BOSHQA.<br/><em>HISSIYOTI BOSHQA.</em></h2>
+<p>
           Do‘stlar bilan uchrashuv, sevimli burger va unutilmas kayfiyat —
           barchasi 571 muhitida.
         </p>
-        <a href="#menu" class="v4-pill">SEVIMLI TAOMINGIZNI TOPING <b>↗</b></a>
-      </div>
-      <div class="v4-world-stamp">571<br /><small>ROHAT</small></div>
-      <div class="v4-world-bottom">
-        <span>GOOD FOOD. GOOD MOOD.</span
-        ><span>01 — 571 SIGNATURE EXPERIENCE</span>
-      </div>
-    </section>
-    <section class="v4-lab" id="signature-lab">
-      <div class="v4-lab-head">
-        <div>
-          <span class="v4-kicker">TANLOV SIZDAN</span>
-          <h2>BUGUNGI<br /><em>KAYFIYAT.</em></h2>
-        </div>
-        <p>
+<a class="v4-pill" href="#menu">SEVIMLI TAOMINGIZNI TOPING <b>↗</b></a>
+</div>
+<div class="v4-world-stamp">571<br/><small>ROHAT</small></div>
+<div class="v4-world-bottom">
+<span>GOOD FOOD. GOOD MOOD.</span><span>01 — 571 SIGNATURE EXPERIENCE</span>
+</div>
+</section>
+<section class="v4-lab" id="signature-lab">
+<div class="v4-lab-head">
+<div>
+<span class="v4-kicker">TANLOV SIZDAN</span>
+<h2>BUGUNGI<br/><em>KAYFIYAT.</em></h2>
+</div>
+<p>
           Har bir kayfiyatga mos tanlov. Menyudan o‘zingizga yoqqanini toping va
           savatga qo‘shing.
         </p>
-      </div>
-      <div class="v4-lab-grid">
-        <a href="#menu" class="v4-tile v4-tile-a"
-          ><span>01 / CLASSIC</span><strong>KLASSIK<br />LAZZAT</strong
-          ><b>MENYUGA O‘TISH ↗</b></a
-        >
-        <a href="#menu" class="v4-tile v4-tile-b"
-          ><span>02 / CRISPY</span><strong>QARSILDOQ<br />LAHZALAR</strong
-          ><b>MENYUGA O‘TISH ↗</b></a
-        >
-        <a href="#menu" class="v4-tile v4-tile-c"
-          ><span>03 / CHILL</span><strong>MAZALI<br />TANAFFUS</strong
-          ><b>MENYUGA O‘TISH ↗</b></a
-        >
-      </div>
-    </section>
-
-    <footer class="footer">
-      <div class="footer-main">
-        <div>
-          <a class="brand" href="#" data-page="home"
-            ><svg viewBox="0 0 100 100">
-              <path d="M50 3 94 28v44L50 97 6 72V28Z" fill="#ff5722" />
-              <path d="M50 12 85 32v36L50 88 15 68V32Z" fill="#15130f" />
-              <text
-                x="50"
-                y="62"
-                text-anchor="middle"
-                fill="#fff"
-                font-family="Oswald"
-                font-size="31"
-                font-weight="700"
-              >
+</div>
+<div class="v4-lab-grid">
+<a class="v4-tile v4-tile-a" href="#menu"><span>01 / CLASSIC</span><strong>KLASSIK<br/>LAZZAT</strong><b>MENYUGA O‘TISH ↗</b></a>
+<a class="v4-tile v4-tile-b" href="#menu"><span>02 / CRISPY</span><strong>QARSILDOQ<br/>LAHZALAR</strong><b>MENYUGA O‘TISH ↗</b></a>
+<a class="v4-tile v4-tile-c" href="#menu"><span>03 / CHILL</span><strong>MAZALI<br/>TANAFFUS</strong><b>MENYUGA O‘TISH ↗</b></a>
+</div>
+</section>
+<footer class="footer">
+<div class="footer-main">
+<div>
+<a class="brand" data-page="home" href="#"><svg viewbox="0 0 100 100">
+<path d="M50 3 94 28v44L50 97 6 72V28Z" fill="#ff5722"></path>
+<path d="M50 12 85 32v36L50 88 15 68V32Z" fill="#15130f"></path>
+<text fill="#fff" font-family="Oswald" font-size="31" font-weight="700" text-anchor="middle" x="50" y="62">
                 571
-              </text></svg
-            ><strong>BURGER<span>.</span></strong></a
-          >
-          <p>
+              </text></svg><strong>BURGER<span>.</span></strong></a>
+<p>
             571 Burger — mazali ta'm va yaxshi kayfiyat. Sevimli taomingizni
             tanlang!
           </p>
-        </div>
-        <div class="footer-links">
-          <div>
-            <b>Bo'limlar</b><a href="#" data-page="menu">Menyu</a
-            ><a href="#" data-page="about">Biz haqimizda</a
-            ><a href="#" data-page="delivery">Yetkazib berish</a
-            ><a href="#" data-page="gallery">Galereya</a>
-          </div>
-          <div>
-            <b>Aloqa</b><a href="#" data-page="branches">Filiallar</a
-            ><a href="#" data-page="contact">Aloqa</a
-            ><a href="https://t.me/Bekw_72" target="_blank" rel="noopener"
-              >Telegram ↗</a
-            >
-          </div>
-        </div>
-      </div>
-      <div class="copyright">
-        <span>© 2026 571 BURGER · ROHAT FILIALI</span
-        ><span>Rasmiy ma'lumotlar restoran bilan tasdiqlanadi.</span>
-      </div>
-    </footer>
-
-    <div class="cart-dim" id="cartDim"></div>
-    <aside class="cart" id="cart">
-      <div class="cart-head">
-        <h2>SAVATIM</h2>
-        <button class="close" id="closeCart">✕</button>
-      </div>
-      <div class="cart-list" id="cartList"></div>
-      <div class="cart-bottom">
-        <div class="total">
-          <span>Jami</span><span id="cartTotal">0 so‘m</span>
-        </div>
-        <button class="btn" id="checkout" style="width: 100%">
+</div>
+<div class="footer-links">
+<div>
+<b>Bo'limlar</b><a data-page="menu" href="#">Menyu</a><a data-page="about" href="#">Biz haqimizda</a><a data-page="delivery" href="#">Yetkazib berish</a><a data-page="gallery" href="#">Galereya</a>
+</div>
+<div>
+<b>Aloqa</b><a data-page="contact" href="#">Biz bilan bog‘lanish</a><a href="https://t.me/Bekw_72" rel="noopener" target="_blank">Telegram ↗</a>
+</div>
+</div>
+</div>
+<div class="copyright">
+<span>© 2026 571 BURGER · RASMIY SAYT</span><span>Rasmiy ma'lumotlar restoran bilan tasdiqlanadi.</span>
+</div>
+</footer>
+<div class="cart-dim" id="cartDim"></div>
+<aside class="cart" id="cart">
+<div class="cart-head">
+<h2>SAVATIM</h2>
+<button class="close" id="closeCart">✕</button>
+</div>
+<div class="cart-list" id="cartList"></div>
+<div class="cart-bottom">
+<div class="total">
+<span>Jami</span><span id="cartTotal">0 so‘m</span>
+</div>
+<button class="btn" id="checkout" style="width: 100%">
           BUYURTMA BERISH ↗
         </button>
-      </div>
-    </aside>
-
-    <div class="modal-dim" id="modalDim"></div>
-    <section class="modal" id="orderModal" aria-modal="true" role="dialog">
-      <div class="modal-head">
-        <h2>BUYURTMA MA'LUMOTLARI</h2>
-        <button class="close" data-close-modal>✕</button>
-      </div>
-      <form id="orderForm">
-        <div class="field">
-          <label for="customerName">Ismingiz *</label
-          ><input
-            id="customerName"
-            name="name"
-            required
-            maxlength="60"
-            placeholder="Ismingizni kiriting"
-          />
-        </div>
-        <div class="field">
-          <label for="customerPhone">Telefon raqamingiz *</label
-          ><input
-            id="customerPhone"
-            name="phone"
-            required
-            type="tel"
-            placeholder="+998 90 123 45 67"
-          />
-        </div>
-        <div class="field">
-          <label for="customerAddress">Yetkazib berish manzili *</label
-          ><textarea
-            id="customerAddress"
-            name="address"
-            required
-            maxlength="250"
-            placeholder="Tuman, ko'cha, uy..."
-          ></textarea>
-        </div>
-        <div class="field">
-          <label for="orderComment">Qo'shimcha izoh (ixtiyoriy)</label
-          ><textarea
-            id="orderComment"
-            name="comment"
-            maxlength="250"
-            placeholder="Masalan: achchiq sous qo'shmang"
-          ></textarea>
-        </div>
-        <p class="modal-note">
+</div>
+</aside>
+<div class="modal-dim" id="modalDim"></div>
+<section aria-modal="true" class="modal" id="orderModal" role="dialog">
+<div class="modal-head">
+<h2>BUYURTMA MA'LUMOTLARI</h2>
+<button class="close" data-close-modal="">✕</button>
+</div>
+<form id="orderForm">
+<div class="field">
+<label for="customerName">Ismingiz *</label><input id="customerName" maxlength="60" name="name" placeholder="Ismingizni kiriting" required=""/>
+</div>
+<div class="field">
+<label for="customerPhone">Telefon raqamingiz *</label><input id="customerPhone" name="phone" placeholder="+998 90 123 45 67" required="" type="tel"/>
+</div>
+<div class="field">
+<label for="customerAddress">Yetkazib berish manzili *</label><textarea id="customerAddress" maxlength="250" name="address" placeholder="Tuman, ko'cha, uy..." required=""></textarea>
+</div>
+<div class="field">
+<label for="orderComment">Qo'shimcha izoh (ixtiyoriy)</label><textarea id="orderComment" maxlength="250" name="comment" placeholder="Masalan: achchiq sous qo'shmang"></textarea>
+</div>
+<p class="modal-note">
           “Telegramga yuborish” tugmasi @Bekw_72 chatini buyurtma matni bilan
           ochadi. Xabarni Telegram ichida o‘zingiz yuborasiz.
         </p>
-        <button class="btn" type="submit" style="width: 100%">
+<button class="btn" style="width: 100%" type="submit">
           TELEGRAMGA YUBORISH ↗
         </button>
-      </form>
-    </section>
-    <section
-      class="modal product-modal"
-      id="productModal"
-      aria-modal="true"
-      role="dialog"
-    >
-      <div class="modal-head">
-        <h2 id="detailName">TAOM</h2>
-        <button class="close" data-close-modal>✕</button>
-      </div>
-      <img id="detailImage" alt="" />
-      <p id="detailDescription"></p>
-      <div
-        style="
+</form>
+</section>
+<section aria-modal="true" class="modal product-modal" id="productModal" role="dialog">
+<div class="modal-head">
+<h2 id="detailName">TAOM</h2>
+<button class="close" data-close-modal="">✕</button>
+</div>
+<img alt="" id="detailImage"/>
+<p id="detailDescription"></p>
+<div style="
           display: flex;
           align-items: center;
           justify-content: space-between;
           gap: 15px;
-        "
-      >
-        <b id="detailPrice" style="color: var(--gold)"></b
-        ><button class="btn" id="detailAdd">SAVATGA QO'SHISH</button>
-      </div>
-    </section>
-    <div class="toast" id="toast"></div>
-
-    <script>
+        ">
+<b id="detailPrice" style="color: var(--gold)"></b><button class="btn" id="detailAdd">SAVATGA QO'SHISH</button>
+</div>
+</section>
+<div class="toast" id="toast"></div>
+<script>
       const TELEGRAM_USER = "Bekw_72";
       const products = [
-        {
-          id: 1,
-          name: "Double 571",
-          price: 49000,
-          cat: "burger",
-          tag: "Ko‘p tanlangan",
-          desc: "Ikki qavat go‘sht, pishloq, yangi salat va maxsus sous.",
-          img: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=900&q=85",
-        },
-        {
-          id: 2,
-          name: "Classic Smash",
-          price: 39000,
-          cat: "burger",
-          tag: "Klassik",
-          desc: "Qarsildoq chetli kotlet, pishloq va klassik sous.",
-          img: "https://images.unsplash.com/photo-1553979459-d2229ba7433a?auto=format&fit=crop&w=900&q=85",
-        },
-        {
-          id: 3,
-          name: "Fire Burger",
-          price: 45000,
-          cat: "burger",
-          tag: "Achchiq",
-          desc: "Achchiq sous, piyoz va shirali go‘sht uyg‘unligi.",
-          img: "https://images.unsplash.com/photo-1586190848861-99aa4a171e90?auto=format&fit=crop&w=900&q=85",
-        },
-        {
-          id: 4,
-          name: "571 Lavash",
-          price: 35000,
-          cat: "wrap",
-          tag: "Yangi",
-          desc: "Yumshoq lavash, go‘sht, sabzavot va maxsus sous.",
-          img: "https://images.unsplash.com/photo-1626700051175-6818013e1d4f?auto=format&fit=crop&w=900&q=85",
-        },
-        {
-          id: 5,
-          name: "Doner",
-          price: 33000,
-          cat: "wrap",
-          tag: "Mazali",
-          desc: "Go‘sht, yangi sabzavot va mazali sous bilan.",
-          img: "https://images.unsplash.com/photo-1529006557810-274b9b2fc783?auto=format&fit=crop&w=900&q=85",
-        },
-        {
-          id: 6,
-          name: "Qarsildoq fri",
-          price: 18000,
-          cat: "side",
-          tag: "Garnir",
-          desc: "Oltinrang, qarsildoq kartoshka fri.",
-          img: "https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=900&q=85",
-        },
-        {
-          id: 7,
-          name: "Pishloqli fri",
-          price: 24000,
-          cat: "side",
-          tag: "Maxsus",
-          desc: "Pishloqli sous bilan kartoshka fri.",
-          img: "https://images.unsplash.com/photo-1630384060421-cb20d0e0649d?auto=format&fit=crop&w=900&q=85",
-        },
-        {
-          id: 8,
-          name: "Sovuq ichimlik",
-          price: 12000,
-          cat: "drink",
-          tag: "Salqin",
-          desc: "Taomingizga mos sovuq ichimlik.",
-          img: "https://images.unsplash.com/photo-1544145945-f90425340c7e?auto=format&fit=crop&w=900&q=85",
-        },
-        {
-          id: 9,
-          name: "Limonad",
-          price: 16000,
-          cat: "drink",
-          tag: "Yangi",
-          desc: "Yengil va tetiklantiruvchi limonad.",
-          img: "https://images.unsplash.com/photo-1513558161293-cdaf765edfd4?auto=format&fit=crop&w=900&q=85",
-        },
-        {
-          id: 10,
-          name: "Cheese Smash",
-          price: 44000,
-          cat: "burger",
-          tag: "Pishloqli",
-          desc: "Ikki xil pishloq, shirali kotlet va maxsus sous.",
-          img: "https://images.unsplash.com/photo-1594212699903-ec8a3eca50f5?auto=format&fit=crop&w=900&q=85",
-        },
-        {
-          id: 11,
-          name: "Chicken Burger",
-          price: 37000,
-          cat: "burger",
-          tag: "Tovuq go‘shti",
-          desc: "Qarsildoq tovuq filesi, salat va yumshoq bulochka.",
-          img: "https://images.unsplash.com/photo-1606755962773-d324e0a13086?auto=format&fit=crop&w=900&q=85",
-        },
-        {
-          id: 12,
-          name: "Nuggets",
-          price: 26000,
-          cat: "side",
-          tag: "Qarsildoq",
-          desc: "Sous bilan tortiladigan qarsildoq tovuq bo‘laklari.",
-          img: "https://images.unsplash.com/photo-1562967914-608f82629710?auto=format&fit=crop&w=900&q=85",
-        },
-        {
-          id: 13,
-          name: "Onion Rings",
-          price: 22000,
-          cat: "side",
-          tag: "Garnir",
-          desc: "Qarsildoq piyoz halqalari.",
-          img: "https://images.unsplash.com/photo-1639024471283-03518883512d?auto=format&fit=crop&w=900&q=85",
-        },
-        {
-          id: 14,
-          name: "Ice Tea",
-          price: 14000,
-          cat: "drink",
-          tag: "Salqin",
-          desc: "Yengil muzli choy, taomingizga mos ichimlik.",
-          img: "https://images.unsplash.com/photo-1556679343-c7306c1976bc?auto=format&fit=crop&w=900&q=85",
-        },
-        {
-          id: 15,
-          name: "Combo 571",
-          price: 69000,
-          cat: "burger",
-          tag: "Set",
-          desc: "Burger, fri va ichimlikdan iborat demo to‘plam.",
-          img: "https://images.unsplash.com/photo-1553979459-d2229ba7433a?auto=format&fit=crop&w=900&q=85",
-        },
+        { id: 1, name: "Gamburger", price: 33000, cat: "burger", tag: "Klassik", desc: "Mol go‘shtli kotlet, salat bargi, pomidor va tuzlangan bodring.", img: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=1000&q=88" },
+        { id: 2, name: "Double Burger", price: 46000, cat: "burger", tag: "Ikki kotlet", desc: "Ikki qavat mol go‘shti, yangi sabzavotlar va maxsus sous.", img: "https://images.unsplash.com/photo-1553979459-d2229ba7433a?auto=format&fit=crop&w=1000&q=88" },
+        { id: 3, name: "Chizburger", price: 38000, cat: "burger", tag: "Pishloqli", desc: "Mol go‘shtli kotlet, pishloq, salat va tuzlangan bodring.", img: "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=1000&q=88" },
+        { id: 4, name: "Double Cheese Trio", price: 48000, cat: "burger", tag: "Top tanlov", desc: "Ikki kotlet, ikki hissa pishloq va yangi sabzavotlar.", img: "https://images.unsplash.com/photo-1603064752734-4c48eff53d05?auto=format&fit=crop&w=1000&q=88" },
+        { id: 5, name: "Chicken Cheeseburger", price: 32000, cat: "burger", tag: "Tovuqli", desc: "Tovuq kotleti, pishloq, salat bargi va yumshoq bulochka.", img: "https://images.unsplash.com/photo-1571091718767-18b5b1457add?auto=format&fit=crop&w=1000&q=88" },
+        { id: 6, name: "Tandir Lavash", price: 38000, cat: "wrap", tag: "Mashhur", desc: "Mol go‘shti, pomidor, bodring va maxsus sousli lavash.", img: "https://images.unsplash.com/photo-1626700051175-6818013e1d4f?auto=format&fit=crop&w=1000&q=88" },
+        { id: 7, name: "Klassik Lavash", price: 39000, cat: "wrap", tag: "Klassik", desc: "Mol go‘shti, yangi sabzavotlar va maxsus sous.", img: "https://images.unsplash.com/photo-1562059390-a761a084768e?auto=format&fit=crop&w=1000&q=88" },
+        { id: 8, name: "Pishloqli Lavash", price: 44000, cat: "wrap", tag: "Pishloqli", desc: "Mol go‘shti, pishloq, pomidor, bodring va sous.", img: "https://images.unsplash.com/photo-1606755962773-d324e0a13086?auto=format&fit=crop&w=1000&q=88" },
+        { id: 9, name: "Chili Lavash", price: 39000, cat: "wrap", tag: "Achchiq", desc: "Mol go‘shti, sabzavotlar, achchiq qalampir va sous.", img: "https://images.unsplash.com/photo-1553909489-cd47e0ef937f?auto=format&fit=crop&w=1000&q=88" },
+        { id: 10, name: "Super Lavash", price: 58000, cat: "wrap", tag: "Katta porsiya", desc: "Ko‘proq mol go‘shti, sabzavotlar va maxsus sous.", img: "https://images.unsplash.com/photo-1561758033-d89a9ad46330?auto=format&fit=crop&w=1000&q=88" },
+        { id: 11, name: "Big Lavash", price: 45000, cat: "wrap", tag: "To‘yimli", desc: "Mol go‘shti, pomidor, bodring va maxsus sous.", img: "https://images.unsplash.com/photo-1529006557810-274b9b2fc783?auto=format&fit=crop&w=1000&q=88" },
+        { id: 12, name: "Super Donar", price: 48000, cat: "wrap", tag: "Donar", desc: "Mol go‘shti, pomidor, bodring va maxsus sous.", img: "https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?auto=format&fit=crop&w=1000&q=88" },
+        { id: 13, name: "Big Donar", price: 40000, cat: "wrap", tag: "Donar", desc: "Mol go‘shti va yangi sabzavotlar bilan to‘yimli donar.", img: "https://images.unsplash.com/photo-1612392062631-94dd858cba88?auto=format&fit=crop&w=1000&q=88" },
+        { id: 14, name: "Kebab Donar", price: 53000, cat: "wrap", tag: "Maxsus", desc: "Kebab uslubidagi go‘sht, sabzavotlar va sous.", img: "https://images.unsplash.com/photo-1626700051175-6818013e1d4f?auto=format&fit=crop&w=1000&q=88" },
+        { id: 15, name: "Klassik Hot-Dog", price: 21000, cat: "side", tag: "Hot-dog", desc: "Sosiska, yumshoq bulochka va sabzavotli qo‘shimcha.", img: "https://images.unsplash.com/photo-1619740455993-9e612b1af08a?auto=format&fit=crop&w=1000&q=88" },
+        { id: 16, name: "Super Hot-Dog", price: 28000, cat: "side", tag: "Ikki sosiska", desc: "Ikki sosiska, salat bargi, pomidor, bodring va pishloq.", img: "https://images.unsplash.com/photo-1528735602780-2552fd46c7af?auto=format&fit=crop&w=1000&q=88" },
+        { id: 17, name: "King-Dog", price: 26000, cat: "side", tag: "Maxsus", desc: "Sosiska, bulochka, ketchup va pishloqli sous.", img: "https://images.unsplash.com/photo-1612392062631-94dd858cba88?auto=format&fit=crop&w=1000&q=88" },
+        { id: 18, name: "Kartoshka Fri", price: 22000, cat: "side", tag: "Garnir", desc: "Oltinrang va qarsildoq kartoshka fri.", img: "https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=1000&q=88" },
+        { id: 19, name: "Klab Sendvich", price: 43000, cat: "side", tag: "Sendvich", desc: "Toster noni, tovuq filesi, salat bargi va sous.", img: "https://images.unsplash.com/photo-1629203851122-3726ecdf080e?auto=format&fit=crop&w=1000&q=88" },
+        { id: 20, name: "Set Ananaviy", price: 53000, cat: "set", tag: "Kombo", desc: "Gamburger, kartoshka fri va Coca-Cola.", img: "https://images.unsplash.com/photo-1551782450-a2132b4ba21d?auto=format&fit=crop&w=1000&q=88" },
+        { id: 21, name: "Set Sevimli", price: 53000, cat: "set", tag: "Kombo", desc: "Klassik lavash, kartoshka fri va Coca-Cola.", img: "https://images.unsplash.com/photo-1544145945-f90425340c7e?auto=format&fit=crop&w=1000&q=88" },
+        { id: 22, name: "Set ShirinToy", price: 53000, cat: "set", tag: "Kombo", desc: "Klassik hot-dog, kartoshka fri va Dena sharbati.", img: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=1000&q=88" },
+        { id: 23, name: "Pepsi", price: 18000, cat: "drink", tag: "Ichimlik", desc: "Sovuq gazlangan ichimlik.", img: "https://images.unsplash.com/photo-1629203851122-3726ecdf080e?auto=format&fit=crop&w=1000&q=88" },
+        { id: 24, name: "Dena Sharbat", price: 17000, cat: "drink", tag: "Ichimlik", desc: "Mevali sharbat.", img: "https://images.unsplash.com/photo-1600271886742-f049cd451bba?auto=format&fit=crop&w=1000&q=88" },
+        { id: 25, name: "Bliss Sharbat", price: 17000, cat: "drink", tag: "Ichimlik", desc: "Mevali sharbat.", img: "https://images.unsplash.com/photo-1544145945-f90425340c7e?auto=format&fit=crop&w=1000&q=88" }
       ];
       const fmt = (n) => new Intl.NumberFormat("uz-UZ").format(n) + " so‘m";
       let cart = [],
@@ -4608,8 +4493,12 @@
         detailId = null;
       const $ = (s) => document.querySelector(s);
       const $$ = (s) => document.querySelectorAll(s);
+      function foodIcon(cat) {
+        const icons = { burger: "🍔", lavash: "🌯", doner: "🥙", hotdog: "🌭", set: "🍟", drink: "🥤" };
+        return icons[cat] || "🍽️";
+      }
       function card(p) {
-        return `<article class="food-card reveal"><div class="food-photo"><img loading="lazy" src="${p.img}" alt="${p.name}"><span class="tag">${p.tag}</span><button class="fav" aria-label="Sevimlilarga qo'shish" data-fav="${p.id}">♡</button></div><div class="food-info"><div class="food-title"><h3>${p.name}</h3><span class="price">${fmt(p.price)}</span></div><p>${p.desc}</p><div class="food-actions"><button class="add" data-add="${p.id}">＋ SAVATGA QO‘SHISH</button><button class="details" data-detail="${p.id}">BATAFSIL</button></div></div></article>`;
+        return `<article class="food-card reveal"><div class="food-photo" aria-label="${p.name} rasmi"><img class="product-photo" src="${p.img}" alt="${p.name} — 571 Burger" loading="lazy" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=900&q=80'"><span class="tag">${p.tag}</span><button class="fav" aria-label="Sevimlilarga qo\'shish" data-fav="${p.id}">♡</button></div><div class="food-info"><div class="food-title"><h3>${p.name}</h3><span class="price">${fmt(p.price)}</span></div><p>${p.desc}</p><div class="food-actions"><button class="add" data-add="${p.id}"><span aria-hidden="true">＋</span> SAVATGA QO‘SHISH</button><button class="details" data-detail="${p.id}">BATAFSIL <span aria-hidden="true">↗</span></button></div></div></article>`;
       }
       function observe() {
         document
@@ -4720,7 +4609,10 @@
         detailId = id;
         $("#detailName").textContent = p.name;
         $("#detailImage").src = p.img;
-        $("#detailImage").alt = p.name;
+        $("#detailImage").alt = p.name + " — 571 Burger";
+        $("#detailImage").style.display = "block";
+        const art = $("#detailArt");
+        if (art) art.remove();
         $("#detailDescription").textContent = p.desc;
         $("#detailPrice").textContent = fmt(p.price);
         $("#productModal").classList.add("show");
@@ -4819,7 +4711,6 @@
         "Biz haqimizda": "О нас",
         "Yetkazib berish": "Доставка",
         Galereya: "Галерея",
-        Filiallar: "Филиалы",
         Aloqa: "Контакты",
         Savat: "Корзина",
         "Mazali lahzalar shu yerdan boshlanadi":
@@ -4855,7 +4746,6 @@
         "Taomni tanlang": "Выберите блюдо",
         "Ma'lumot kiriting": "Введите данные",
         "Telegramga yuboring": "Отправьте в Telegram",
-        "Barcha filiallar": "Все филиалы",
         "Buyurtma berish": "Оформить заказ",
         "SAVATGA QO‘SHISH": "В КОРЗИНУ",
         BATAFSIL: "ПОДРОБНЕЕ",
@@ -5001,7 +4891,7 @@
         });
       });
     </script>
-    <script>
+<script>
       // V4 motion: reveal, scroll progress, subtle cursor light and card tilt.
       (() => {
         const d = document,
@@ -5078,8 +4968,7 @@
         );
       })();
     </script>
-
-    <style id="571-media-reliability">
+<style id="571-media-reliability">
       /* Keep media areas visually complete if a remote asset is temporarily unavailable. */
       .v4-world,
       .v4-tile-a,
@@ -5097,63 +4986,377 @@
         padding: 0 !important;
       }
     </style>
-    <script id="571-media-reliability-js">
-      (() => {
-        const burgerFallback =
-          "data:image/svg+xml;charset=UTF-8," +
-          encodeURIComponent(`
-  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 650">
-    <defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#26392e"/><stop offset="1" stop-color="#111a15"/></linearGradient><linearGradient id="bun" x2="0" y2="1"><stop stop-color="#ffc66c"/><stop offset="1" stop-color="#c66a27"/></linearGradient></defs>
-    <rect width="900" height="650" fill="url(#bg)"/><circle cx="720" cy="110" r="190" fill="#ff7138" opacity=".12"/><ellipse cx="450" cy="500" rx="300" ry="34" fill="#050806" opacity=".5"/>
-    <path d="M190 350c0-124 116-210 260-210s260 86 260 210H190Z" fill="url(#bun)" stroke="#8b471d" stroke-width="12"/><g fill="#ffe4a3"><ellipse cx="350" cy="235" rx="9" ry="5"/><ellipse cx="430" cy="190" rx="9" ry="5"/><ellipse cx="520" cy="235" rx="9" ry="5"/><ellipse cx="590" cy="285" rx="9" ry="5"/><ellipse cx="280" cy="290" rx="9" ry="5"/></g>
-    <path d="M180 360q55-45 110 0t110 0t110 0t110 0t110 0" fill="none" stroke="#5d9b42" stroke-width="34" stroke-linecap="round"/><path d="M190 395h520l-28 56H218Z" fill="#f1b832"/><path d="M210 455q240-55 480 0l-25 58H235Z" fill="#60311e"/><path d="M195 515q255 75 510 0l-28 38q-225 65-454 0Z" fill="url(#bun)" stroke="#8b471d" stroke-width="9"/>
-    <text x="450" y="610" text-anchor="middle" fill="#f6eee1" font-family="Arial,sans-serif" font-size="24" font-weight="700" letter-spacing="7">571 BURGER</text>
-  </svg>`);
-        function fixImage(img) {
-          if (!img || img.dataset.fallbackApplied === "1") return;
-          img.dataset.fallbackApplied = "1";
-          img.classList.add("media-fallback");
-          img.src = burgerFallback;
-        }
-        document.addEventListener(
-          "error",
-          (e) => {
-            const el = e.target;
-            if (el && el.tagName === "IMG") fixImage(el);
-            if (el && el.tagName === "VIDEO") {
-              el.classList.add("media-fallback");
-              el.pause?.();
-              el.removeAttribute("autoplay");
-              el.style.background =
-                "radial-gradient(circle at 70% 20%,#6b4728,#17251d 65%)";
-              if (el.poster) el.poster = burgerFallback;
-            }
-          },
-          true,
-        );
-        // Probe CSS background photos too; replace only failed URLs with a rich gradient.
-        function checkBackgrounds() {
-          document
-            .querySelectorAll(".v4-world,.v4-tile-a,.v4-tile-b,.v4-tile-c")
-            .forEach((el) => {
-              const bg = getComputedStyle(el).backgroundImage;
-              const match = bg.match(/url\((.*?)\)/i);
-              if (!match) return;
-              const imageUrl = match[1].replace(/^['\"]|['\"]$/g, "");
-              const probe = new Image();
-              probe.onerror = () => {
-                el.style.backgroundImage =
-                  "linear-gradient(135deg,#26392e,#111a15 70%,#442719)";
-              };
-              probe.src = imageUrl;
-            });
-        }
-        if (document.readyState === "loading")
-          document.addEventListener("DOMContentLoaded", checkBackgrounds, {
-            once: true,
-          });
-        else checkBackgrounds();
-      })();
+<script id="571-media-reliability-js">
+      document.addEventListener("error", (event) => {
+        const image = event.target;
+        if (image && image.tagName === "IMG") image.classList.add("photo-unavailable");
+      }, true);
     </script>
-  </body>
+<style id="571-premium-refresh">
+      :root {
+        --bg: #0b120d;
+        --panel: #142018;
+        --panel2: #1b2b20;
+        --white: #f7f9ef;
+        --muted: #b8c5b6;
+        --orange: #08ad36;
+        --gold: #e5f12b;
+        --line: #c9ed4a2b;
+        --green: #19d34a;
+      }
+      body {
+        background:
+          radial-gradient(ellipse at 82% 8%, #1d572b38, transparent 34%),
+          radial-gradient(ellipse at 8% 52%, #b8d51a0b, transparent 30%),
+          #0b120d;
+        color: var(--white);
+      }
+      .header {
+        min-height: 82px;
+        background: rgba(8, 17, 10, .88);
+        border-bottom: 1px solid #c9ed4a38;
+        box-shadow: 0 12px 42px #0005;
+      }
+      .nav { gap: clamp(10px, 1.5vw, 23px); }
+      .nav button {
+        color: #d5dfd0;
+        font-size: 11px;
+        letter-spacing: .45px;
+        transition: color .25s, transform .25s;
+      }
+      .nav button:hover { color: #e5f12b; transform: translateY(-2px); }
+      .nav button:after { height: 3px; border-radius: 4px; background: #b8e52a; }
+      .utility-btn, .cart-trigger, .mobile-trigger {
+        border-color: #a8d92f65;
+        background: #ffffff0a;
+        transition: .25s ease;
+      }
+      .utility-btn:hover, .cart-trigger:hover, .mobile-trigger:hover {
+        background: #d9ed2b; color: #102012; transform: translateY(-2px);
+      }
+      .hero {
+        min-height: min(850px, calc(100svh - 82px));
+        background: #0c160f;
+      }
+      .hero-video { opacity: .58; filter: brightness(.67) saturate(1.08); }
+      .hero-shade {
+        background: linear-gradient(90deg,#071009f5 0%,#0b160de8 35%,#0b160d30 88%),
+          linear-gradient(0deg,#0b120d 0%,transparent 35%,#0002);
+      }
+      .hero-copy { max-width: 790px; }
+      .hero h1 { letter-spacing: -2.5px; text-wrap: balance; }
+      .hero h1 span, .heading em, .inner-hero h1 span {
+        background: linear-gradient(100deg,#00d342 0%,#9bea24 52%,#f0ed27 100%);
+        background-clip: text; -webkit-background-clip: text; color: transparent;
+        filter: drop-shadow(0 10px 28px #39d52b24);
+      }
+      .eyebrow, .kicker, .price, .stats b, .feature b { color: #e2f12c; }
+      .btn, .floating-order {
+        background: linear-gradient(120deg,#10ce45,#07852b 72%);
+        border: 1px solid #a6f34b55;
+        box-shadow: 0 12px 34px #00bd3c38, inset 0 1px #ffffff35;
+        transition: transform .28s, box-shadow .28s, filter .28s;
+      }
+      .btn:hover, .floating-order:hover {
+        transform: translateY(-4px) scale(1.025);
+        filter: saturate(1.15);
+        box-shadow: 0 18px 44px #00bd3c55;
+      }
+      .btn.outline { border-color: #d7ef4e70; background: #ffffff0b; }
+      .marquee { background: linear-gradient(100deg,#d8ef25,#b4dc20); color: #10200e; }
+      .container { width: min(1220px, 89%); }
+      .section-head { margin-bottom: 38px; }
+      .heading { letter-spacing: -.8px; }
+      .food-grid { gap: 21px; }
+      .food-card, .feature, .step, .contact-card, .review, .experience-card {
+        background: linear-gradient(145deg,#1b2b20,#111c15 78%);
+        border: 1px solid #9edb3a2c;
+        box-shadow: 0 18px 48px #0003;
+        transition: transform .35s cubic-bezier(.2,.8,.2,1), border-color .3s, box-shadow .3s;
+      }
+      .food-card:hover, .review:hover, .step:hover, .feature:hover {
+        transform: translateY(-8px);
+        border-color: #b9e93299;
+        box-shadow: 0 24px 58px #0006, 0 0 28px #83d52a12;
+      }
+      .food-photo { background: #26382a; }
+      .food-photo:after {
+        content: ""; position: absolute; inset: 45% 0 0;
+        background: linear-gradient(0deg,#08120b66,transparent); pointer-events: none;
+      }
+      .tag { background: #e5f12b; color: #10200e; box-shadow: 0 5px 18px #0005; }
+      .fav { z-index: 1; backdrop-filter: blur(12px); }
+      .food-title h3, .step h3, .feature h3 { letter-spacing: .25px; }
+      .add { border-radius: 12px; border-color: #b7df4b50; transition: .25s; }
+      .add:hover, .filter.active, .filter:hover { background: #0bb63a; border-color: #55df63; }
+      .details, .filter { border-color: #b6d94a55; transition: .25s; }
+      .promo {
+        border-block: 1px solid #b7df4b35;
+        background: linear-gradient(120deg,#1c2c20,#0e1811);
+      }
+      .promo-media:after { content:""; position:absolute; inset:0; background:linear-gradient(90deg,transparent,#0e181122); pointer-events:none; }
+      .inner-hero {
+        background: radial-gradient(ellipse at 78% 20%,#8bd52a1c,transparent 44%),
+          radial-gradient(ellipse at 10% 90%,#0bb63a12,transparent 40%), #101b13;
+      }
+      .about-grid video, .gallery img, .branch img { filter: saturate(1.08) contrast(1.03); }
+      .review-grid { gap: 20px; }
+      .review { border-radius: 20px; }
+      .experience-card { border-radius: 24px; }
+      .experience-card img { opacity: .66; }
+      .feature-stack { gap: 17px; }
+      .feature { border-radius: 19px; }
+      .final-call {
+        position: relative; overflow: hidden;
+        background: radial-gradient(ellipse at 75% 35%,#6cbf2528,transparent 40%),
+          linear-gradient(125deg,#17271b,#0a130d 75%);
+        border: 1px solid #b9e93235;
+        border-radius: 28px;
+        box-shadow: 0 25px 80px #0004;
+      }
+      .final-call>a {
+        background: #d9ed2b; color: #10200e;
+        border-radius: 40px; padding: 15px 23px;
+        box-shadow: 0 10px 30px #c7e62a2c;
+      }
+      .footer {
+        background: linear-gradient(180deg,#0d170f,#070c08);
+        border-top: 1px solid #c9ed4a35;
+      }
+      .footer-links a { transition: color .2s, transform .2s; }
+      .footer-links a:hover { color: #e5f12b; transform: translateX(3px); }
+      .cart, .modal {
+        background: linear-gradient(145deg,#1b2b20,#0d160f);
+        border-color: #b8e53265;
+        box-shadow: 0 30px 100px #000b;
+      }
+      .field input, .field textarea, .field select { background: #0b140d; border-color: #b8e5323d; }
+      .toast { background: #e5f12b; color: #10200e; border: 0; box-shadow: 0 12px 35px #0005; }
+      .v4-glow { opacity: .22; }
+      .v4-scrolled { box-shadow: 0 12px 45px #0008; }
+      @media (max-width: 980px) {
+        .header { min-height: 74px; }
+        .nav.open { background: #0b150eF7; border-bottom: 1px solid #b8e53245; box-shadow: 0 18px 35px #0008; }
+        .nav button { padding: 13px 4px; font-size: 12px; }
+        .hero-copy { max-width: 680px; }
+      }
+      @media (max-width: 600px) {
+        .hero { min-height: 690px; }
+        .hero-copy { padding-top: 45px; }
+        .hero h1 { font-size: clamp(64px,16vw,94px); line-height: .9; }
+        .hero-copy p { max-width: 340px; line-height: 1.8; }
+        .actions .btn { min-height: 47px; padding: 14px 18px; }
+        .food-grid { gap: 15px; }
+        .food-card { border-radius: 17px; }
+        .food-photo { height: 230px; }
+        .section-head { margin-bottom: 25px; }
+        .heading { font-size: clamp(39px,11vw,58px); }
+        .container { width: 90%; }
+        .final-call { border-radius: 20px; }
+        .footer-links { width: 100%; justify-content: space-between; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .food-card, .review, .step, .feature, .btn, .floating-order { transition: none !important; }
+      }
+    </style>
+
+<script id="571-original-photo-fallback">
+document.addEventListener('DOMContentLoaded',()=>{
+  document.querySelectorAll('img[src*="eda-dostavka.com/media/137381/"]').forEach(img=>{
+    img.addEventListener('error',()=>{
+      if(img.dataset.thumbFallback) return;
+      img.dataset.thumbFallback='1';
+      img.src=img.src.replace(/\.jpeg(?:\?.*)?$/,'-163x141.jpeg');
+    },{once:true});
+  });
+});
+</script>
+
+
+<style id="571-image-visibility-fix">
+/* 571 Burger — photo visibility and food-first image treatment */
+.hero-photo{background:#17221b!important;overflow:hidden!important}
+.hero-photo img{display:block!important;width:100%!important;height:100%!important;object-fit:cover!important;object-position:center!important;padding:0!important;mix-blend-mode:normal!important;filter:saturate(1.12) contrast(1.04)!important;opacity:1!important}
+.motion-video-wrap .motion-hero-photo{object-fit:cover!important;object-position:center!important;padding:0!important;mix-blend-mode:normal!important;background:#101713!important;filter:brightness(.78) saturate(1.12) contrast(1.05)!important;opacity:1!important}
+.food-photo{background:linear-gradient(145deg,#26352c,#111b15)!important;padding:0!important;overflow:hidden!important}
+.food-photo .product-photo{display:block!important;width:100%!important;height:100%!important;object-fit:cover!important;object-position:center!important;padding:0!important;mix-blend-mode:normal!important;filter:saturate(1.12) contrast(1.04)!important;opacity:1!important}
+.gallery img,.experience-card img,.sig-card img,.rohat-image img{display:block!important;object-fit:cover!important;object-position:center!important;padding:0!important;mix-blend-mode:normal!important;opacity:1!important;filter:saturate(1.1) contrast(1.04)!important;background:#17221b!important}
+.rohat-image{background:#17221b!important}
+@media(max-width:700px){.hero-photo{height:260px!important;bottom:18px!important}.hero-photo img{object-fit:cover!important}.gallery img{min-height:165px}}
+</style>
+</body>
 </html>
+
+<style id="571-premium-polish-v2">
+:root{--bg:#07120b;--panel:#101d13;--panel2:#17291a;--white:#f7f8ef;--muted:#aab7a6;--orange:#a5ed18;--gold:#f1e52a;--green:#12c94b;--line:#b5ed251f;--shadow:0 24px 70px #0008;--cream:#eff5e8;--deep:#040b06}
+body{background:radial-gradient(ellipse at 80% 0%,#12371b 0,transparent 38%),var(--bg)}
+.header{background:#061009eF;border-bottom:1px solid #b5ed2530;backdrop-filter:blur(20px)}
+.brand{background:#fff;border-radius:13px;padding:7px 12px;box-shadow:0 8px 30px #0003}.header-571-logo{width:76px;height:54px;object-fit:contain}
+.nav button{font-size:11px!important;font-weight:800;letter-spacing:.35px;padding:12px 10px!important;transition:.25s}.nav button:hover,.nav button.active{color:#b8f51c!important}
+.nav button:before{display:inline-block;margin-right:7px;font-size:13px;opacity:.95}
+.nav button:nth-child(1):before{content:'⌂'}.nav button:nth-child(2):before{content:'☷'}.nav button:nth-child(3):before{content:'✦'}.nav button:nth-child(4):before{content:'➤'}.nav button:nth-child(5):before{content:'▧'}.nav button:nth-child(6):before{content:'✆'}
+.utility-btn,.btn,.add,.details{transition:transform .22s ease,box-shadow .22s ease,background .22s ease}.utility-btn:hover,.btn:hover,.add:hover,.details:hover{transform:translateY(-3px);box-shadow:0 12px 28px #13d34b2c}
+.btn,.add{background:linear-gradient(135deg,#08b947,#91df12)!important;color:#071309!important;font-weight:900!important;border:1px solid #a8f33a55!important}
+.btn.outline,.details{background:#ffffff08!important;color:var(--white)!important;border:1px solid #a9e92d55!important}
+.hero{min-height:620px!important;display:flex;align-items:center;overflow:hidden;background:radial-gradient(ellipse at 78% 48%,#174e25 0,transparent 38%),linear-gradient(120deg,#061009 0%,#0b1c0e 55%,#102d14 100%)}
+.hero:after{content:'571';position:absolute;right:5vw;top:50%;transform:translateY(-50%) rotate(-8deg);font:900 clamp(170px,30vw,390px)/.8 Oswald,sans-serif;color:#9ded1610;letter-spacing:-.1em;pointer-events:none}
+.hero-video,.motion-video-wrap,.promo-media{display:none!important}.hero-shade{background:linear-gradient(90deg,#061009 0%,#061009dd 48%,#06100930 100%)!important}
+.hero-copy{max-width:590px!important;padding:64px 0!important}.eyebrow{font-size:10px!important;letter-spacing:2px!important;margin-bottom:17px!important;color:#c8f52b!important}
+.hero h1{font-size:clamp(46px,6.3vw,82px)!important;line-height:.94!important;letter-spacing:-1.8px!important;max-width:600px}.hero h1 span{color:#8fe51c!important;text-shadow:0 10px 45px #65e51b25!important}.hero-copy p{font-size:13px!important;line-height:1.75!important;margin:20px 0!important;max-width:390px}
+.hero-seal{border:1px solid #b6ed3655!important;background:#07130bd9!important;backdrop-filter:blur(12px)}
+.heading,.section-head .heading{font-size:clamp(25px,3vw,38px)!important;letter-spacing:-1px!important}.section-head h2,.promo-text h2,.page h2{letter-spacing:-.7px}.kicker{font-size:10px!important;letter-spacing:1.7px!important}.section-head p,.muted{font-size:12px!important;line-height:1.7!important}
+.food-grid{gap:18px!important}.food-card{background:linear-gradient(160deg,#17251a,#0d180f)!important;border:1px solid #a6e82b20!important;border-radius:20px!important;overflow:hidden;box-shadow:0 15px 45px #0003!important;transition:transform .3s,border-color .3s,box-shadow .3s!important}.food-card:hover{transform:translateY(-7px)!important;border-color:#a8ed2b80!important;box-shadow:0 24px 55px #0007!important}
+.food-photo{height:220px!important;position:relative;display:grid;place-items:center;overflow:hidden;background:#f7f7f2!important}.food-info{padding:17px!important}.food-title h3{font-size:16px!important}.food-info p{font-size:11px!important;line-height:1.65!important;color:#b5c2b2!important}.price{color:#c7f329!important;font-size:14px!important;font-weight:900}.tag{background:#b5ee1d!important;color:#0a1709!important;font-weight:900!important}.fav{background:#07120dcc!important;border:1px solid #ffffff2c!important;color:white!important}.food-actions{gap:8px!important}.food-actions button{font-size:10px!important;letter-spacing:.2px!important;border-radius:10px!important;padding:11px 10px!important}
+.feature{border:1px solid #a8ed2b20!important;background:linear-gradient(145deg,#142419,#0b160e)!important;border-radius:17px!important;padding:20px!important}.feature b{color:#b9ee24!important;font-size:10px!important}.feature h3{font-size:16px!important}.feature p{font-size:11px!important;line-height:1.7!important}
+.marquee{background:#a5e91a!important;color:#071209!important}.marquee i{color:#078b32!important}.promo-text h2{font-size:clamp(26px,4vw,46px)!important}.promo-text p{font-size:12px!important;line-height:1.75!important}
+.page h1{font-size:clamp(30px,5vw,58px)!important}.page h2{font-size:clamp(23px,3vw,36px)!important}.page h3{font-size:16px!important}.page p{line-height:1.7}
+.detail-art{height:190px;display:grid;place-items:center;margin:12px 0 18px;border-radius:18px;background:radial-gradient(circle,#315b1e,#0a160d);font-size:76px;color:#c5f62a;font-weight:900}.product-modal #detailImage{display:none!important}
+button:focus-visible,a:focus-visible{outline:2px solid #c5f62a!important;outline-offset:3px}
+@media(max-width:760px){.header-571-logo{width:62px;height:44px}.hero{min-height:560px!important}.hero-copy{padding:46px 0!important;margin-left:22px!important;margin-right:22px!important}.hero h1{font-size:clamp(42px,12vw,62px)!important;line-height:.96!important}.hero:after{right:-6vw;font-size:55vw}.food-photo{height:150px!important}.food-info{padding:12px!important}.food-title h3{font-size:13px!important}.food-actions button{font-size:9px!important;padding:9px 7px!important}.nav button{font-size:10px!important}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+</style>
+
+
+<style id="571-hero-real-photo-fix">
+  /* Real 571 Burger menu photograph in the hero — no illustration or placeholder. */
+  .hero {
+    background-color: #071009 !important;
+    background-image: url("https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=1800&q=90") !important;
+    background-repeat: no-repeat !important;
+    background-size: cover !important;
+    background-position: center 48% !important;
+    position: relative;
+    isolation: isolate;
+  }
+  .hero-shade {
+    background: linear-gradient(90deg, rgba(5,15,8,.96) 0%, rgba(5,15,8,.82) 34%, rgba(5,15,8,.28) 72%, rgba(5,15,8,.12) 100%),
+                linear-gradient(0deg, rgba(5,15,8,.48), transparent 38%) !important;
+    z-index: 0;
+  }
+  .hero-copy, .hero-seal, .hero-meta { z-index: 2; }
+  .hero:after { display: none !important; }
+  @media (min-width: 1100px) {
+    .hero { background-position: center 45% !important; }
+    .hero-copy { max-width: 570px !important; }
+  }
+  @media (max-width: 700px) {
+    .hero { background-size: cover !important; background-position: 58% center !important; }
+    .hero-shade {
+      background: linear-gradient(90deg, rgba(5,15,8,.91), rgba(5,15,8,.58)),
+                  linear-gradient(0deg, rgba(5,15,8,.48), transparent 55%) !important;
+    }
+  }
+</style>
+
+<style id="571-real-food-images-fix">
+/* Hero: real food photography, with a dark green overlay so text stays readable. */
+.hero{
+  background-color:#07120b!important;
+  background-image:linear-gradient(90deg,rgba(4,14,7,.97) 0%,rgba(4,14,7,.88) 32%,rgba(4,14,7,.34) 66%,rgba(4,14,7,.20) 100%),url("https://images.unsplash.com/photo-1553979459-d2229ba7433a?auto=format&fit=crop&w=2000&q=90")!important;
+  background-size:cover!important;background-position:center 54%!important;background-repeat:no-repeat!important;
+}
+.hero:after{z-index:0!important}
+.hero-shade{z-index:1!important;background:linear-gradient(90deg,rgba(4,14,7,.55),rgba(4,14,7,.08) 75%)!important}
+.hero-copy,.hero-seal,.hero-meta{position:relative;z-index:2!important}
+.food-photo{background:#152318!important}
+.food-photo img{display:block!important;width:100%!important;height:100%!important;object-fit:cover!important;opacity:1!important}
+/* Keep real photos visible on small screens too. */
+@media(max-width:760px){.hero{background-position:58% center!important;background-image:linear-gradient(90deg,rgba(4,14,7,.91),rgba(4,14,7,.48)),url("https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=1200&q=88")!important}}
+</style>
+
+<style id="571-premium-visual-upgrade">
+:root{--bg:#07130b;--panel:#102016;--panel2:#172b1b;--white:#f7f8ef;--muted:#b2bcae;--orange:#a7ed25;--gold:#f2e72c;--line:#d5f2a326}
+body{background:radial-gradient(ellipse at 82% 7%,#1b4825 0,transparent 34%),radial-gradient(ellipse at 4% 65%,#102b19 0,transparent 30%),#07130b}
+.header{box-shadow:0 10px 35px #0003}
+.hero{min-height:min(850px,calc(100svh - 78px))!important;background-position:center 48%!important}
+.hero:before{content:"";position:absolute;inset:0;z-index:0;background:radial-gradient(ellipse at 76% 45%,#b4ed201b,transparent 35%);pointer-events:none}
+.hero-copy{max-width:640px!important;margin-left:8vw!important}
+.hero h1{font-size:clamp(56px,8vw,112px)!important;letter-spacing:-2.5px!important;text-shadow:0 12px 45px #0009}
+.hero h1 span{color:#b8f32b!important}
+.hero-photo{border:1px solid #c8f34a55!important;box-shadow:0 35px 100px #0009,0 0 55px #9bea1c16!important}
+.food-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:22px!important}
+.food-card{border:1px solid #b7ee2b28!important;background:linear-gradient(155deg,#182b1c,#0b180f)!important;border-radius:24px!important;box-shadow:0 16px 42px #0005!important}
+.food-photo{height:clamp(210px,22vw,285px)!important;background:linear-gradient(145deg,#233b27,#0c1a10)!important;padding:0!important}
+.food-photo:after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(transparent,#07130b55);pointer-events:none}
+.food-photo img{object-fit:cover!important;transform:scale(1.001);filter:saturate(1.08) contrast(1.04)!important}
+.food-card:hover .food-photo img{transform:scale(1.075)!important}
+.food-info{padding:20px!important;background:linear-gradient(145deg,#14281a,#0b180f)!important}
+.food-title h3{font-size:19px!important;letter-spacing:.1px}
+.food-info p{font-size:12px!important;min-height:42px!important}
+.tag{z-index:2;box-shadow:0 5px 18px #0004}
+.fav{z-index:3;backdrop-filter:blur(12px)}
+.add{box-shadow:0 8px 22px #7bdc2520!important}
+.details{border-radius:10px!important}
+.section,.content-section{scroll-margin-top:95px}
+.marquee{box-shadow:0 8px 35px #0002}
+.gallery img{border-radius:18px!important;filter:saturate(1.1) contrast(1.03);transition:transform .5s,filter .5s}
+.gallery img:hover{transform:scale(1.025);filter:saturate(1.2)}
+.feature,.sig-card,.experience-card{box-shadow:0 18px 45px #0003!important}
+@media(max-width:900px){.food-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}.hero-copy{margin-left:5vw!important}}
+@media(max-width:600px){.hero{min-height:590px!important;background-position:60% center!important}.hero-copy{margin:0 22px!important;padding:54px 0!important}.hero h1{font-size:clamp(48px,13vw,72px)!important}.food-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:11px!important}.food-photo{height:clamp(145px,39vw,205px)!important}.food-info{padding:12px!important}.food-title{display:block!important}.food-title h3{font-size:14px!important;min-height:34px}.price{display:block;margin-top:5px;font-size:12px!important}.food-info p{font-size:10px!important;min-height:50px!important}.food-actions{flex-direction:column!important}.food-actions button{width:100%;font-size:9px!important}.hero-seal{width:88px!important;height:88px!important;right:18px!important;bottom:68px!important;font-size:9px!important}.hero-seal b{font-size:23px!important}}
+</style>
+
+<!-- 571 ULTRA PREMIUM MOTION + GLASS EFFECTS -->
+<style id="571-ultra-premium-motion">
+:root{--glass:rgba(17,34,21,.66);--glow:rgba(177,239,42,.22)}
+html{scroll-behavior:smooth}
+body{background-attachment:fixed}
+.header{background:rgba(5,17,9,.76)!important;backdrop-filter:blur(22px) saturate(150%)!important;-webkit-backdrop-filter:blur(22px) saturate(150%)!important;border-bottom:1px solid rgba(190,241,75,.18)!important;transition:background .35s,box-shadow .35s}
+.header:hover{background:rgba(5,17,9,.9)!important;box-shadow:0 14px 45px #0007}
+.hero{isolation:isolate}
+.hero:before{animation:571-ambient 9s ease-in-out infinite alternate;filter:blur(2px)}
+.hero-copy{animation:571-hero-in 1s cubic-bezier(.2,.8,.2,1) both}
+.hero h1 span{background:linear-gradient(100deg,#c8ff42,#8be51b,#f4ef53);background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent!important;animation:571-shimmer 5s linear infinite}
+.hero-seal{box-shadow:0 15px 50px #0008,0 0 35px var(--glow)!important;animation:571-float 5s ease-in-out infinite}
+.food-card,.feature,.sig-card,.experience-card,.gallery>*{backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.food-card{transform:translateZ(0);transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .45s,border-color .35s!important}
+.food-card:hover{transform:translateY(-12px) scale(1.015)!important;box-shadow:0 30px 75px #0009,0 0 0 1px #b8f32b35!important}
+.food-photo{overflow:hidden!important}
+.food-photo img{transition:transform .8s cubic-bezier(.2,.8,.2,1),filter .5s!important}
+.food-card:hover .food-photo img{transform:scale(1.1)!important;filter:saturate(1.2) contrast(1.08)!important}
+.fav,.tag,.hero-seal,.cart-trigger,.mobile-trigger{backdrop-filter:blur(14px)!important;-webkit-backdrop-filter:blur(14px)!important}
+.feature,.sig-card,.experience-card{border:1px solid #b9ed3826!important;transition:transform .4s,box-shadow .4s,border-color .4s!important}
+.feature:hover,.sig-card:hover,.experience-card:hover{transform:translateY(-7px);border-color:#b9ed3870!important;box-shadow:0 24px 60px #0008,0 0 30px #a7ed2512!important}
+.btn,.add,.details,.utility-btn{position:relative;overflow:hidden;isolation:isolate;transition:transform .28s,box-shadow .28s,filter .28s!important}
+.btn:before,.add:before{content:"";position:absolute;inset:-120% auto -120% -40%;width:28%;transform:rotate(22deg);background:linear-gradient(90deg,transparent,#ffffff80,transparent);transition:left .65s;z-index:-1}
+.btn:hover:before,.add:hover:before{left:130%}
+.btn:hover,.add:hover{transform:translateY(-3px) scale(1.025)!important;filter:brightness(1.08);box-shadow:0 14px 35px #83e51b35!important}
+.gallery img{transition:transform .65s cubic-bezier(.2,.8,.2,1),filter .65s,box-shadow .65s!important}
+.gallery img:hover{transform:scale(1.055) rotate(-.4deg)!important;filter:saturate(1.25) contrast(1.06)!important;box-shadow:0 25px 55px #0008}
+.marquee{position:relative;overflow:hidden}
+.marquee:after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,#fff5 50%,transparent 65%);transform:translateX(-100%);animation:571-sheen 7s ease-in-out infinite;pointer-events:none}
+/* Glass surfaces for floating panels, navigation and dialogs */
+.cart-panel,.cart-drawer,.modal,.product-modal,.order-modal,.mobile-menu{backdrop-filter:blur(24px) saturate(145%)!important;-webkit-backdrop-filter:blur(24px) saturate(145%)!important}
+input,textarea,select{transition:border-color .25s,box-shadow .25s,background .25s}
+input:focus,textarea:focus,select:focus{outline:none!important;border-color:#b5ef36!important;box-shadow:0 0 0 4px #a7ed2520!important}
+/* Scroll reveal: only elements marked visible by the small script below animate in. */
+.reveal-571{opacity:0;transform:translateY(28px) scale(.985);filter:blur(7px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1),filter .8s ease}
+.reveal-571.is-visible{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}
+.reveal-571.reveal-left{transform:translateX(-30px);}
+.reveal-571.reveal-left.is-visible{transform:translateX(0)}
+.reveal-571.reveal-right{transform:translateX(30px)}
+.reveal-571.reveal-right.is-visible{transform:translateX(0)}
+@keyframes 571-ambient{0%{transform:translate3d(-1%,0,0) scale(.96);opacity:.45}100%{transform:translate3d(2%,2%,0) scale(1.08);opacity:1}}
+@keyframes 571-hero-in{from{opacity:0;transform:translateY(32px);filter:blur(10px)}to{opacity:1;transform:translateY(0);filter:blur(0)}}
+@keyframes 571-float{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-11px) rotate(2deg)}}
+@keyframes 571-shimmer{to{background-position:200% center}}
+@keyframes 571-sheen{0%,65%{transform:translateX(-120%)}85%,100%{transform:translateX(120%)}}
+@media(max-width:760px){.food-card:hover{transform:translateY(-4px)!important}.reveal-571{transform:translateY(18px);filter:blur(4px)}.hero-seal{animation-duration:6s}.header{backdrop-filter:blur(18px)!important}}
+@media(prefers-reduced-motion:reduce){.reveal-571,.hero-copy,.hero-seal,.hero h1 span,.marquee:after{animation:none!important;transition:none!important;transform:none!important;filter:none!important}.reveal-571{opacity:1!important}}
+</style>
+<script id="571-ultra-motion-js">
+(()=>{
+  const init=()=>{
+    const selectors=['.section','.content-section','.section-head','.food-card','.feature','.sig-card','.experience-card','.gallery > *','.promo-text','.page'];
+    const nodes=[...new Set(selectors.flatMap(sel=>Array.from(document.querySelectorAll(sel))))];
+    if(!('IntersectionObserver' in window)){nodes.forEach(el=>el.classList.add('is-visible'));return;}
+    const io=new IntersectionObserver(entries=>entries.forEach(entry=>{
+      if(entry.isIntersecting){entry.target.classList.add('is-visible');io.unobserve(entry.target);}
+    }),{threshold:.10,rootMargin:'0px 0px -45px 0px'});
+    nodes.forEach((el,i)=>{el.classList.add('reveal-571');if(i%7===2)el.classList.add('reveal-left');else if(i%7===5)el.classList.add('reveal-right');io.observe(el)});
+    document.querySelectorAll('.food-card').forEach((card,i)=>{card.style.transitionDelay=(i%3)*70+'ms'});
+  };
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
+})();
+</script>
+
