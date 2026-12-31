@@ -5,7 +5,7 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width,initial-scale=1" name="viewport"/>
 <meta content="#11110f" name="theme-color"/>
-<meta content="571 Burger — menyu, taomlar va buyurtma." name="description"/>
+<menu content="571 Burger — menyu, taomlar va buyurtma." name="description"/>
 <title>571 Burger | Ta'mni his qil</title>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
@@ -3798,49 +3798,159 @@ button:hover,.btn:hover{transform:translateY(-3px);box-shadow:0 10px 28px rgba(3
 
 
 <style id="571-day-mode-premium-fix">
-/* Premium light/day theme: override dark-only premium layer while preserving layout and effects. */
+/* 571 Burger — warm premium daylight palette */
 body.light{
- --bg:#f6f3e9!important;--panel:#fffdf6!important;--panel2:#eee9dc!important;
- --white:#17251b!important;--muted:#647267!important;--line:#233d2b24!important;
- --cream:#203328!important;--deep:#fffdf6!important;
- background:radial-gradient(ellipse at 82% 0%,#f4d99a66,transparent 36%),linear-gradient(145deg,#faf8f0,#f0eee4 58%,#e9eee5)!important;
- color:#17251b!important;
+ --bg:#fff8ed!important;--panel:#fffdf8!important;--panel2:#f4e7d4!important;
+ --white:#2c1b12!important;--muted:#806b5d!important;--line:#6f3b2024!important;
+ --cream:#3a2418!important;--deep:#fffdf8!important;
+ --orange:#e85b24!important;--gold:#e5a52f!important;
+ background:
+ radial-gradient(ellipse at 82% 0%,#f5c66b55,transparent 35%),
+ radial-gradient(ellipse at 5% 38%,#e96b3420,transparent 32%),
+ linear-gradient(145deg,#fffaf1 0%,#f8eddb 58%,#f4e2c9 100%)!important;
+ color:#2c1b12!important;
 }
 body.light .header,body.light .mobile-nav,body.light .nav-panel{
- background:rgba(255,253,246,.91)!important;color:#17251b!important;
- border-color:#b9c9b6!important;box-shadow:0 10px 35px #263b2812!important;
+ background:rgba(255,250,241,.96)!important;color:#2c1b12!important;
+ border-color:#e5c9a7!important;box-shadow:0 10px 35px #5a2d1718!important;
 }
-body.light .brand,body.light .nav button,body.light .header a,body.light .header button{color:#203328!important}
-body.light .nav button.active,body.light .nav button:hover{color:#087b36!important;background:#e4f1e5!important}
-body.light .hero{background:linear-gradient(115deg,#f6f3e9,#e9efe4)!important}
-body.light .hero-shade{background:linear-gradient(90deg,#f6f3e9 0%,#f6f3e9ed 22%,#f6f3e9a8 48%,#f6f3e922 78%)!important}
-body.light .hero h1,body.light .hero-copy,body.light .hero-copy p{color:#17251b!important;text-shadow:none!important}
-body.light .hero h1 span{color:#078b3c!important;text-shadow:0 4px 22px #078b3c20!important}
-body.light .hero-photo{box-shadow:0 25px 65px #344b3226,0 0 0 1px #5a8b5b35!important}
-body.light .food-card,body.light .menu-card,body.light .product-card,body.light .sig-card,body.light .experience-card,
-body.light .feature,body.light .step,body.light .review,body.light .branch{
- background:linear-gradient(145deg,#fffef9,#f0f3e9)!important;color:#17251b!important;
- border:1px solid #cbd9c7!important;box-shadow:0 12px 35px #243d2810!important;
+body.light .brand,body.light .nav button,body.light .header a,body.light .header button{color:#402719!important}
+body.light .nav button.active,body.light .nav button:hover{
+ color:#b94318!important;background:#fbe5cf!important
+}
+body.light .hero{
+ background:radial-gradient(ellipse at 78% 45%,#f3c36a55,transparent 35%),
+ linear-gradient(115deg,#fff5e5 0%,#f7e5c9 52%,#f2d8b5 100%)!important
+}
+body.light .hero-shade{
+ background:linear-gradient(90deg,#fff5e5 0%,#fff5e5ed 22%,#fff5e5a8 48%,#fff5e522 78%)!important
+}
+body.light .hero h1,body.light .hero-copy,body.light .hero-copy p{
+ color:#321e13!important;text-shadow:none!important
+}
+body.light .hero h1 span{
+ color:#df5a25!important;text-shadow:0 4px 22px #df5a2522!important
+}
+body.light .hero-photo{
+ box-shadow:0 25px 65px #6b351d30,0 0 0 1px #d58c4b55!important
+}
+body.light .food-card,body.light .menu-card,body.light .product-card,body.light .sig-card,
+body.light .experience-card,body.light .feature,body.light .step,body.light .review,body.light .branch{
+ background:linear-gradient(145deg,#fffefa,#f8eddd)!important;color:#2c1b12!important;
+ border:1px solid #e8d2b5!important;box-shadow:0 12px 35px #6b351d13!important;
+}
+body.light .food-card:hover,body.light .menu-card:hover,body.light .product-card:hover,
+body.light .sig-card:hover,body.light .experience-card:hover{
+ border-color:#e7a24a!important;box-shadow:0 20px 45px #a84c2022!important
 }
 body.light .food-info,body.light .food-info h3,body.light .food-info strong,body.light .food-info span,
-body.light .section-heading h2,body.light .heading,body.light .page h1,body.light .page h2,body.light .page h3{color:#17251b!important}
-body.light .food-info p,body.light .review p,body.light .page p,body.light .muted{color:#617064!important}
-body.light .food-photo,body.light .gallery img,body.light .sig-card img,body.light .experience-card img{background:radial-gradient(ellipse at center,#fff 0%,#edf2e8 78%,#e1eadf 100%)!important}
-body.light .inner-hero,body.light .v4-world{background-color:#e9eee4!important;color:#17251b!important}
-body.light .footer{background:linear-gradient(145deg,#e7ecdf,#f5f1e7)!important;color:#17251b!important;border-top:1px solid #cbd8c5!important}
-body.light .footer p,body.light .footer-links a{color:#59695d!important}
-body.light .modal,body.light .cart{background:#fffdf6!important;color:#17251b!important;border:1px solid #d1ddcb!important;box-shadow:0 25px 80px #17251b30!important}
-body.light .field input,body.light .field textarea,body.light .field select{background:#f4f5ed!important;color:#17251b!important;border:1px solid #c5d2c0!important}
-body.light .close,body.light .qty button,body.light .utility-btn,body.light .cart-trigger{color:#203328!important;background:#fffdf6!important;border-color:#c4d2bf!important}
-body.light .marquee{color:#203328!important;background:#e8eee3!important}
-body.light .map-label{background:#fffdf6!important;color:#17251b!important}
-body.light .tag{background:#d7ef83!important;color:#18321e!important}
-body.light .btn,body.light .primary-btn,body.light .order-float{color:#fff!important;background:linear-gradient(115deg,#087c39,#39a94e)!important}
-body.light .btn:hover,body.light .primary-btn:hover,body.light .order-float:hover{box-shadow:0 16px 38px #087c3933!important}
-body.light .page{color:#17251b!important}
-@media(max-width:760px){body.light .hero-shade{background:linear-gradient(180deg,#f6f3e9 0%,#f6f3e9ed 35%,#f6f3e985 65%,#f6f3e922 100%)!important}}
+body.light .section-heading h2,body.light .heading,body.light .page h1,body.light .page h2,
+body.light .page h3{color:#2c1b12!important}
+body.light .food-info p,body.light .review p,body.light .page p,body.light .muted{color:#806b5d!important}
+body.light .food-photo,body.light .gallery img,body.light .sig-card img,body.light .experience-card img{
+ background:radial-gradient(ellipse at center,#fffefa 0%,#f8ead7 78%,#efd9bd 100%)!important
+}
+body.light .inner-hero,body.light .v4-world{
+ background:linear-gradient(135deg,#f7e7d0,#fff7e9)!important;color:#2c1b12!important
+}
+body.light .footer{
+ background:linear-gradient(145deg,#3a2418,#24160f)!important;color:#fff4e5!important;
+ border-top:1px solid #9b5b32!important
+}
+body.light .footer p,body.light .footer-links a{color:#f1d9bd!important}
+body.light .modal,body.light .cart{
+ background:#fffaf1!important;color:#2c1b12!important;border:1px solid #e5c9a7!important;
+ box-shadow:0 25px 80px #42231335!important
+}
+body.light .field input,body.light .field textarea,body.light .field select{
+ background:#fffdf8!important;color:#2c1b12!important;border:1px solid #dfc5a5!important
+}
+body.light .close,body.light .qty button,body.light .utility-btn,body.light .cart-trigger{
+ color:#48291a!important;background:#fffaf1!important;border-color:#dfc5a5!important
+}
+body.light .marquee{color:#fff3df!important;background:#4a2a19!important}
+body.light .map-label{background:#fffaf1!important;color:#2c1b12!important}
+body.light .tag{background:#f7cf70!important;color:#422514!important}
+body.light .btn,body.light .primary-btn,body.light .order-float{
+ color:#fff!important;background:linear-gradient(115deg,#d94e1d,#f08a27)!important;
+ box-shadow:0 10px 25px #d94e1d28!important
+}
+body.light .btn:hover,body.light .primary-btn:hover,body.light .order-float:hover{
+ box-shadow:0 16px 38px #d94e1d44!important;filter:saturate(1.12)
+}
+body.light .page{color:#2c1b12!important}
+@media(max-width:760px){
+ body.light .hero-shade{
+  background:linear-gradient(180deg,#fff5e5 0%,#fff5e5ed 35%,#fff5e585 65%,#fff5e522 100%)!important
+ }
+}
 </style>
 
+
+<style id="571-clean-redesign-v2">
+:root{--bg:#17120f!important;--panel:#211a15!important;--panel2:#2b211a!important;--white:#fff4e5!important;--muted:#c8b9a7!important;--orange:#e45b32!important;--gold:#f2b84b!important;--line:#f2b84b30!important;--cream:#fff0d8!important;--deep:#100c09!important}
+html{scroll-behavior:smooth;background:#17120f}body{background:#17120f!important;color:#fff4e5!important;overflow-x:hidden}
+.header{position:sticky!important;top:0!important;z-index:1000!important;min-height:78px!important;background:rgba(19,15,12,.96)!important;border-bottom:1px solid #f2b84b45!important;box-shadow:0 8px 28px #0005!important;backdrop-filter:blur(18px)!important}
+.header a,.header button{color:#fff0d8!important}.header a:hover,.header button:hover{color:#f2b84b!important}
+/* Desktop hero: one compact, aligned composition. */
+.hero{box-sizing:border-box!important;position:relative!important;isolation:isolate!important;display:flex!important;align-items:center!important;justify-content:flex-start!important;width:100%!important;height:min(760px,calc(100svh - 78px))!important;min-height:570px!important;max-height:760px!important;margin:0!important;padding:0!important;overflow:hidden!important;background:radial-gradient(ellipse at 78% 48%,#71391f55 0,transparent 42%),linear-gradient(115deg,#17120f 0%,#211710 55%,#302015 100%)!important}
+.hero:before{content:""!important;position:absolute!important;inset:0!important;z-index:0!important;pointer-events:none!important;background:radial-gradient(ellipse at 12% 15%,#f2b84b13,transparent 35%),linear-gradient(90deg,#100c09aa,transparent 78%)!important;animation:571Glow 12s ease-in-out infinite alternate!important}
+.hero:after{content:""!important;display:none!important}
+.hero-photo{position:absolute!important;z-index:1!important;top:7%!important;right:5%!important;bottom:7%!important;left:auto!important;width:53%!important;height:auto!important;min-height:0!important;margin:0!important;border-radius:30px!important;overflow:hidden!important;background:#30241b!important;border:1px solid #f2b84b55!important;box-shadow:0 28px 75px #0009,0 0 0 7px #f2b84b0b!important;transform:none!important}
+.hero-photo:before{content:"571  •  FRESH BURGER"!important;left:20px!important;top:20px!important;padding:10px 14px!important;border-radius:30px!important;background:#17120feF!important;color:#f2b84b!important;font-size:10px!important;font-weight:900!important;letter-spacing:1.8px!important}
+.hero-photo img{display:block!important;width:100%!important;height:100%!important;object-fit:cover!important;object-position:center!important;padding:0!important;margin:0!important;mix-blend-mode:normal!important;filter:saturate(1.08) contrast(1.03)!important;transition:transform .8s ease!important}
+.hero:hover .hero-photo img{transform:scale(1.045)!important}
+.hero-shade{position:absolute!important;inset:0!important;z-index:2!important;pointer-events:none!important;background:linear-gradient(90deg,#17120f 0%,#17120feF 28%,#17120f9c 48%,#17120f15 76%,transparent 100%),linear-gradient(0deg,#17120f55,transparent 30%)!important}
+.hero-copy{position:relative!important;z-index:3!important;width:43%!important;max-width:590px!important;margin:0 0 0 8%!important;padding:0!important;animation:571Rise .8s ease both!important}
+.hero .eyebrow{color:#f2b84b!important;font-size:10px!important;letter-spacing:2.2px!important;margin-bottom:18px!important}
+.hero h1{font-size:clamp(54px,6.2vw,92px)!important;line-height:.91!important;letter-spacing:-2px!important;color:#fff4e5!important;text-shadow:0 8px 32px #0008!important}
+.hero h1 span{display:inline-block!important;background:linear-gradient(100deg,#e45b32,#f2b84b,#e45b32)!important;background-size:200% auto!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important;animation:571Shine 6s linear infinite!important}
+.hero-copy p{max-width:410px!important;color:#d4c4b1!important;font-size:14px!important;line-height:1.75!important;margin:20px 0 24px!important}
+.hero .actions{gap:12px!important}.hero .btn,.btn,.add{background:linear-gradient(135deg,#e45b32,#bd3e22)!important;color:#fff!important;border:1px solid #f07b4d!important;border-radius:999px!important;box-shadow:0 10px 28px #e45b3230!important;transition:transform .25s ease,box-shadow .25s ease,filter .25s ease!important}.hero .btn:hover,.btn:hover,.add:hover{transform:translateY(-3px)!important;filter:brightness(1.1)!important;box-shadow:0 15px 34px #e45b3255!important}.hero .btn.outline{background:#211a15d9!important;border:1px solid #f2b84b75!important;color:#f2b84b!important;box-shadow:none!important}
+.hero-seal{z-index:4!important;right:4%!important;bottom:9%!important;background:#17120feF!important;border:1px solid #f2b84b80!important;color:#fff0d8!important;box-shadow:0 15px 40px #0008!important}
+.hero-meta{z-index:4!important;left:8%!important;right:8%!important;bottom:20px!important;color:#d9c7b1!important;font-size:10px!important;letter-spacing:1px!important}
+.marquee{background:#e45b32!important;color:#fff7e9!important;border:0!important}.marquee i{color:#f8d17d!important}
+.container{color:#fff4e5!important}.section-head .heading,.heading{color:#fff4e5!important}.heading em,.section-head em{color:#f2b84b!important}.kicker{color:#e99a55!important}
+.food-card,.feature,.sig-card,.experience-card,.contact-card,.branch,.review{background:linear-gradient(150deg,#2a211a,#1d1712)!important;border:1px solid #f2b84b25!important;border-radius:20px!important;box-shadow:0 12px 35px #0004!important;transition:transform .35s ease,border-color .35s ease,box-shadow .35s ease!important}.food-card:hover,.feature:hover,.sig-card:hover,.experience-card:hover{transform:translateY(-7px)!important;border-color:#e45b3290!important;box-shadow:0 22px 45px #0007!important}
+.food-photo{background:linear-gradient(145deg,#fff1d9,#e7d2b4)!important}.food-photo img.product-photo{object-fit:contain!important;background:transparent!important;filter:none!important}.food-info{background:transparent!important}.food-title h3{color:#fff2df!important}.food-info p,.muted{color:#c7b8a7!important}.price{color:#f2b84b!important}.tag{background:#e45b32!important;color:#fff!important}
+.promo{background:linear-gradient(130deg,#211710,#3a2115)!important}.promo-text h2 span{color:#f2b84b!important}.review .stars{color:#f2b84b!important}
+.footer{background:#100c09!important;border-top:1px solid #f2b84b30!important}
+@keyframes 571Rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}@keyframes 571Shine{to{background-position:200% center}}@keyframes 571Glow{from{opacity:.55}to{opacity:1}}
+@media(max-width:900px){.hero{height:auto!important;min-height:650px!important;max-height:none!important;display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important;padding:42px 6vw 26px!important;gap:24px!important}.hero-copy{order:1!important;width:100%!important;max-width:650px!important;margin:0!important;padding:0!important}.hero h1{font-size:clamp(48px,10vw,76px)!important}.hero-photo{position:relative!important;order:2!important;top:auto!important;right:auto!important;bottom:auto!important;left:auto!important;width:100%!important;height:clamp(250px,48vw,390px)!important;min-height:0!important;border-radius:22px!important}.hero-shade{background:linear-gradient(180deg,#17120f 0%,#17120fdd 38%,#17120f30 100%)!important}.hero-seal{display:none!important}.hero-meta{position:relative!important;order:3!important;left:auto!important;right:auto!important;bottom:auto!important;margin-top:-8px!important}.hero-copy p{max-width:560px!important}}
+@media(max-width:600px){.header{min-height:64px!important}.hero{min-height:0!important;padding:30px 20px 22px!important;gap:20px!important}.hero h1{font-size:clamp(42px,12vw,64px)!important;letter-spacing:-1.2px!important}.hero-copy p{font-size:12px!important;margin:14px 0 18px!important}.hero-photo{height:245px!important}.hero-meta{font-size:8px!important;gap:8px!important}.food-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}.food-photo{height:155px!important}.food-info{padding:12px!important}.food-actions{gap:6px!important}.food-actions button{font-size:9px!important}.container{width:90%!important;padding:38px 0!important}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;scroll-behavior:auto!important;transition:none!important}}
+</style>
+
+<style id="571-final-redesign">
+/* 571 BURGER — complete visual correction */
+:root{--bg:#130d09!important;--panel:#21150f!important;--panel2:#302016!important;--white:#fff4e3!important;--muted:#c8b49c!important;--orange:#f47721!important;--gold:#ffc247!important;--line:#ffc24735!important;--green:#f5a623!important;--cream:#fff0d8!important;--deep:#0b0705!important;--shadow:0 22px 65px #0009!important}
+html{background:#130d09!important}body{background:radial-gradient(ellipse at 80% 10%,#382012 0,transparent 35%),#130d09!important;color:#fff4e3!important}
+.header{background:#100a07f2!important;border-bottom:1px solid #f5a62355!important;box-shadow:0 8px 35px #0007!important}
+.brand svg{filter:drop-shadow(0 5px 15px #f4772160)!important}.nav button.active,.nav button:hover{color:#ffc247!important}.nav button:after{background:#f47721!important}
+.cart-trigger,.mobile-trigger,.utility-btn{border-color:#f5a62366!important;background:#2a190f!important;color:#fff4e3!important}.count{background:#f47721!important;color:#fff!important}
+main{padding-top:78px!important}.hero{height:clamp(620px,calc(100svh - 78px),790px)!important;min-height:620px!important;max-height:790px!important;display:block!important;position:relative!important;overflow:hidden!important;background:radial-gradient(ellipse at 78% 48%,#6b3518 0,#2b170d 32%,#130d09 72%)!important;isolation:isolate!important}
+.hero-photo{position:absolute!important;display:block!important;top:7%!important;right:5%!important;bottom:9%!important;left:auto!important;width:49%!important;height:auto!important;z-index:1!important;border:2px solid #f5a6238c!important;border-radius:32px!important;overflow:hidden!important;background:radial-gradient(ellipse,#fff1d8,#d8b58b)!important;box-shadow:0 30px 90px #000b,0 0 45px #f4772125!important;transform:none!important}
+.hero-photo:before{content:'571 • FRESH BURGERS'!important;background:#241309!important;color:#ffc247!important;border:1px solid #f5a62377!important}
+.hero-photo img{width:100%!important;height:100%!important;object-fit:cover!important;object-position:center!important;padding:0!important;mix-blend-mode:normal!important}
+.hero-shade{z-index:2!important;background:linear-gradient(90deg,#130d09 0%,#130d09 28%,#130d09dd 43%,#130d0940 70%,transparent 100%),linear-gradient(0deg,#130d0980,transparent 25%)!important}
+.hero-copy{position:absolute!important;z-index:4!important;left:7.5%!important;top:50%!important;transform:translateY(-50%)!important;margin:0!important;padding:0!important;width:43%!important;max-width:560px!important;animation:burgerEnter .8s ease both!important}
+.hero .eyebrow{color:#ffc247!important;font-size:11px!important;letter-spacing:2.5px!important}.hero .eyebrow:before{background:#f47721!important}
+.hero h1{font-size:clamp(55px,7vw,105px)!important;line-height:.91!important;letter-spacing:-2px!important;color:#fff4e3!important}.hero h1 span{color:#f47721!important;text-shadow:0 8px 35px #f4772140!important}
+.hero-copy p{color:#d9c4aa!important;max-width:420px!important;font-size:15px!important}.btn{background:linear-gradient(135deg,#ff922e,#e95616)!important;color:#fff!important;border:1px solid #ffb04b!important;box-shadow:0 10px 28px #e9561640!important}.btn.outline{background:#2a1a10cc!important;border:1px solid #ffc24780!important;color:#ffe5bb!important}
+.hero-seal{right:4%!important;bottom:5%!important;border-color:#ffc24799!important;background:#1a100bbd!important;color:#fff1d6!important}.hero-seal b{color:#ffc247!important}.hero-meta{left:7.5%!important;right:7.5%!important;bottom:22px!important;color:#d6bda0!important}
+.marquee{background:#f47721!important;color:#1b0e07!important}.marquee i{color:#fff4e3!important}
+.container{color:#fff4e3!important}.section-head h2,.heading,.section-title{color:#fff0d8!important}.section-head h2 span,.heading span{color:#f47721!important}
+.food-card,.feature,.sig-card,.experience-card{background:linear-gradient(150deg,#2b1b12,#170e09)!important;border:1px solid #f5a62345!important;box-shadow:0 15px 40px #0007!important}.food-card:hover,.feature:hover,.sig-card:hover,.experience-card:hover{border-color:#f47721!important;box-shadow:0 24px 60px #0009,0 0 28px #f4772120!important}
+.food-photo{background:linear-gradient(145deg,#fff1d8,#d7b58d)!important}.food-info{background:linear-gradient(145deg,#2a1a10,#180f0a)!important}.food-title h3{color:#fff1dc!important}.food-info p{color:#c9b49a!important}.tag{background:#f47721!important;color:#fff!important}.add{background:#f47721!important;color:#fff!important}.details{border-color:#f5a62370!important;color:#ffc247!important}
+.feature,.sig-card,.experience-card{color:#fff1dc!important}.feature p,.sig-card p,.experience-card p{color:#c9b49a!important}
+footer,.footer{background:#0d0805!important;border-top:1px solid #f5a62340!important}a:hover{color:#ffc247!important}
+input,textarea,select{background:#21150f!important;color:#fff1dc!important;border-color:#a77a4c!important}input:focus,textarea:focus,select:focus{border-color:#f47721!important;box-shadow:0 0 0 3px #f4772125!important}
+@keyframes burgerEnter{from{opacity:0;translate:0 24px}to{opacity:1;translate:0 0}}
+@media(max-width:760px){.hero{height:auto!important;min-height:0!important;max-height:none!important;padding:30px 18px 22px!important;display:flex!important;flex-direction:column!important;gap:20px!important}.hero-copy{position:relative!important;left:auto!important;top:auto!important;transform:none!important;width:100%!important;max-width:none!important;padding:15px 0 0!important;margin:0!important;order:1!important}.hero h1{font-size:clamp(48px,13vw,76px)!important}.hero-photo{position:relative!important;inset:auto!important;width:100%!important;height:clamp(230px,62vw,360px)!important;min-height:0!important;order:2!important;border-radius:22px!important}.hero-meta{position:relative!important;left:auto!important;right:auto!important;bottom:auto!important;order:3!important;display:flex!important;gap:8px!important;flex-wrap:wrap!important}.hero-shade{display:none!important}.hero-seal{display:none!important}.food-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}.food-photo{height:clamp(140px,40vw,190px)!important;min-height:0!important}}
+@media(max-width:390px){.food-grid{grid-template-columns:1fr!important}.hero h1{font-size:46px!important}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important;transition:none!important}}
+
+</style>
 </head>
 <body class="lock">
 <div class="loader" id="loader">
@@ -4259,7 +4369,7 @@ body.light .page{color:#17251b!important}
 </div>
 <div class="container">
 <div class="gallery">
-<img alt="Burger" loading="lazy" src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=1800&q=90"/><img alt="Kartoshka fri" loading="lazy" src="https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=1600&q=90"/><img alt="Burger taomi" loading="lazy" src="https://images.unsplash.com/photo-1553979459-d2229ba7433a?auto=format&fit=crop&w=1600&q=90"/><img alt="Pishloqli burger" loading="lazy" src="https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=1600&q=90"/><img alt="Sovuq ichimlik" loading="lazy" src="https://images.unsplash.com/photo-1513558161293-cdeb7e8e09c8?auto=format&fit=crop&w=1600&q=90"/>
+<img alt="Burger" loading="lazy" src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=1800&q=90"/><img alt="Kartoshka fri" loading="lazy" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSHmXi18ws8vNJxwV-PyIDrqsZ3shJczekQHjMWnWVRIw&s=10"/><img alt="Burger taomi" loading="lazy" src="https://images.unsplash.com/photo-1553979459-d2229ba7433a?auto=format&fit=crop&w=1600&q=90"/><img alt="Pishloqli burger" loading="lazy" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcROlNWSREvNntR1AGuSEZEYe-tj0iicjKQP1QkBRWLqVRWW16auFeJTl6mt&s=10"/><img alt="Sovuq ichimlik" loading="lazy" src="https://images.unsplash.com/photo-1513558161293-cdeb7e8e09c8?auto=format&fit=crop&w=1600&q=90"/>
 </div>
 <p class="muted" style="margin-top: 18px">
             571 Burger menyusida e'lon qilingan taom fotosuratlari.
